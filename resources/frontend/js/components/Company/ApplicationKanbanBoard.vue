@@ -45,12 +45,7 @@
                                         <span>{{ __('download_cv') }}</span>
                                     </a>
                                 </div>
-                                <div class="download-cv-btn" v-if="application.candidate_resume_id">
-                                    <a @click="downloadCv(application.candidate_resume_id)" href="javascript:void(0)"
-                                        class="btn">
-                                        <span>{{ __('download_cv') }}</span>
-                                    </a>
-                                </div>
+                                
                             </div>
                         </div>
                     </draggable>
