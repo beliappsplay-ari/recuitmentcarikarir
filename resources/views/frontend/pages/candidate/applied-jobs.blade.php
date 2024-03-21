@@ -24,16 +24,6 @@
                         </div>
                         <div>
                             <div class="accordion ll-accordion" id="accordionExample">
-                                {{-- <table>
-                                    <thead>
-                                        <tr>
-                                            <th>{{ __('job') }}</th>
-                                            <th>{{ __('date_applied') }}</th>
-                                            <th>{{ __('status') }}</th>
-                                            <th>{{ __('action') }}</th>
-                                        </tr>
-                                    </thead>
-                                </table> --}}
                                 <div>
                                     @if ($appliedJobs->count() > 0)
                                         @foreach ($appliedJobs as $job)

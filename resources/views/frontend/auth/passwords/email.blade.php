@@ -82,68 +82,7 @@
         <div class="auth-right-sidebar col-12 order-0 order-lg-1 rt-mb-lg-30">
             <div class="auth-right-sidebar order-lg-1 order-0">
                 <div class="sidebar-bg" style="background-image: url({{ asset($cms_setting->login_page_image) }})">
-                    <!-- <div class="sidebar-content">
-                        <h4 class="text-gray-10 rt-mb-50">{{ openJobs() }} {{ __('open_jobs_waiting_for_you') }}
-                        </h4>
-                        <div class="d-flex">
-                            <div class="flex-grow-1 rt-mb-24">
-                                <div class="card jobcardStyle1 counterbox4">
-                                    <div class="card-body">
-                                        <div class="rt-single-icon-box icon-center2">
-                                            <div class="icon-thumb">
-                                                <div class="icon-64">
-                                                    <x-svg.livejob-icon />
-                                                </div>
-                                            </div>
-                                            <div class="iconbox-content">
-                                                <div class="f-size-20 ft-wt-5"><span
-                                                        class="counter">{{ livejob() }}</span></div>
-                                                <span class=" f-size-14">{{ __('live_job') }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex-grow-1  rt-mb-24">
-                                <div class="card jobcardStyle1 counterbox4">
-                                    <div class="card-body">
-                                        <div class="rt-single-icon-box icon-center2">
-                                            <div class="icon-thumb">
-                                                <div class="icon-64">
-                                                    <x-svg.thumb-icon />
-
-                                                </div>
-                                            </div>
-                                            <div class="iconbox-content">
-                                                <div class="f-size-20 ft-wt-5"><span
-                                                        class="counter">{{ companies() }}</span></div>
-                                                <span class=" f-size-14">{{ __('companies') }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex-grow-1 rt-mb-24">
-                                <div class="card jobcardStyle1 counterbox4">
-                                    <div class="card-body">
-                                        <div class="rt-single-icon-box icon-center2">
-                                            <div class="icon-thumb">
-                                                <div class="icon-64">
-                                                    <x-svg.newjobs-icon />
-                                                </div>
-                                            </div>
-                                            <div class="iconbox-content">
-                                                <div class="f-size-20 ft-wt-5"><span
-                                                        class="counter">{{ $candidates }}</span>
-                                                </div>
-                                                <span class=" f-size-14">{{ __('candidates') }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
+                   
                 </div>
             </div>
         </div>

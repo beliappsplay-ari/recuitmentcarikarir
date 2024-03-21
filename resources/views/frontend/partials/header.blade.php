@@ -47,16 +47,7 @@
                                                 stroke-linecap="round" stroke-linejoin="round" />
                                         </svg>
                                     </div>
-                                    <div class="mblTogglesearch bg-primary-500 rounded">
-                                        <form action="{{ route('website.job') }}" method="GET" id="search-form"
-                                            class="shadow px-md-5 py-md-3 p-3 !tw-bg-white rounded w-sm-75 w-100">
-                                            <div class="form-item">
-                                                <input name="keyword" class="search-input w-100" type="text"
-                                                    placeholder="{{ __('job_title_keyword') }}"
-                                                    value="{{ request('keyword') }}" id="global_search">
-                                            </div>
-                                        </form>
-                                    </div>
+                                    
                                     @auth('user')
                                         <ul
                                             class="custom-border list-unstyled d-flex align-items-center justify-content-end">
@@ -233,7 +224,7 @@
                         <a href="{{ route('website.home') }}" class="brand-logo">
                             <img src="{{ $setting->dark_logo_url }}" alt="">
                         </a>
-                        <form action="{{ route('website.job') }}" method="GET" id="search-form"
+                        <!--<form action="{{ route('website.job') }}" method="GET" id="search-form"
                             class="mx-width-300 d-lg-block d-none">
                             <div class="search-box form-item position-relative">
                                 <input name="keyword" class="global_header_search search-input w-100" type="text"
@@ -251,7 +242,7 @@
                                 <span id="autocomplete_job_results"></span>
 
                             </div>
-                        </form>
+                        </form> -->
                     </div>
 
                     <div class="n-header--bottom__right">
@@ -356,18 +347,11 @@
                                                     {{ __('dashboard') }}
                                                 </a>
                                             </li>
-                                            <li>
+                                            <!-- <li>
                                                 <a class="dropdown-item {{ request()->routeIs('company.myjob') ? 'active' : '' }}"
                                                     href="{{ route('company.myjob') }}">
                                                     <i class="ph-suitcase-simple"></i>
                                                     {{ __('my_jobs') }}
-                                                </a>
-                                            </li>
-                                            <!-- <li>
-                                                <a class="dropdown-item {{ request()->routeIs('company.plan') ? 'active' : '' }}"
-                                                    href="{{ route('company.plan') }}">
-                                                    <i class="ph-notebook"></i>
-                                                    {{ __('plans_billing') }}
                                                 </a>
                                             </li> -->
                                             <li>

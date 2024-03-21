@@ -104,15 +104,8 @@
             localStorage.setItem("formSubmitted", "true");
         }
     </script>
-    <script type="text/javascript" src="https://pbj887.infusionsoft.app/app/webTracking/getTrackingCode"></script>
-    <script type="text/javascript"
-        src="https://pbj887.infusionsoft.com/resources/external/recaptcha/production/recaptcha.js?b=1.70.0.599909"></script>
     <script src="https://www.google.com/recaptcha/api.js?onload=onloadInfusionRecaptchaCallback&render=explicit"
         async="async" defer="defer"></script>
-    <script  type="text/javascript"
-        src="https://pbj887.infusionsoft.com/app/timezone/timezoneInputJs?xid=86d6318cd6b32c5421941abb0c4ac7cb"></script>
-    <script type="text/javascript" src="https://pbj887.infusionsoft.com/js/jquery/jquery-3.3.1.js"></script>
-    <script type="text/javascript" src="https://pbj887.infusionsoft.app/app/webform/overwriteRefererJs"></script>
     <script>
         window.onload = function() {
             document.querySelector('.preloader').style.display = 'none';

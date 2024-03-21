@@ -762,10 +762,7 @@
 
                                     <hr>
                                     <div class="dashboard-account-setting-item setting-border">
-                                        {{-- <h6>{{ __('notification') }}</h6> --}}
-                                        {{-- <form action="{{ route('candidate.settingUpdate') }}" --}}
-                                        {{-- <form id="alert" action="{{ route('candidate.settingUpdate') }}" --}}
-
+                                        
                                         <div class="row">
                                             <form id="alert" action="{{ route('candidate.settingUpdate') }}"
                                                 method="POST">
