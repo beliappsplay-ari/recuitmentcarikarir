@@ -109,13 +109,18 @@
                                                     <div class="col-lg-6 mb-3">
                                                         <x-forms.label :required="false" name="professional_title_tagline"
                                                             class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
-                                                        <div class="fromGroup">
-                                                            <div class="form-control-icon">
-                                                                <x-forms.input type="text" name="title"
-                                                                    value="{{ $candidate->title ?? '' }}"
-                                                                    placeholder="{{ __('title') }}" class="" />
-                                                            </div>
-                                                        </div>
+                                                        <select name="title" class="select2-taggable w-100-p">
+                                                            <option value="Software Engineer">Software Engineer</option>
+                                                            <option value="Data Analyst">Data Analyst</option>
+                                                            <option value="Marketing Specialist">Marketing Specialist</option>
+                                                            <option value="Project Manager">Project Manager</option>
+                                                            <option value="Content Writer">Content Writer</option>
+                                                            <option value="Graphic Designer">Graphic Designer</option>
+                                                            <option value="Sales Representative">Sales Representative</option>
+                                                            <option value="Customer Success Manager">Customer Success Manager</option>
+                                                            <option value="Financial Analyst">Financial Analyst</option>
+                                                            <option value="Operations Manager">Operations Manager</option>
+                                                        </select>
                                                     </div>
                                                     <div class="col-lg-6 mb-3">
                                                         <x-forms.label :required="true" name="experience_level"
