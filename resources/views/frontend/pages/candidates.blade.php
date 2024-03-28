@@ -284,7 +284,7 @@
         // candidate profile modal data by ajax
         function showCandidateProfileModal(username) {
             $.ajax({
-                url: "{{ route('website.candidate.profile.details') }}",
+                url: "@secure{{ route('website.candidate.profile.details') }}",
                 type: "GET",
                 data: {
                     username: username,
@@ -542,7 +542,7 @@
         // company bookmarked data by ajax
         function CompanyBookmark(candidate) {
             $.ajax({
-                url: "{{ route('company.bookmark.category.index', ['ajax' => 1]) }}",
+                url: "@secure{{ route('company.bookmark.category.index', ['ajax' => 1]) }}",
                 type: "GET",
                 data: {
                     _token: '{{ csrf_token() }}'
@@ -570,7 +570,7 @@
         };
         // candidate bookmarked data by ajax
         function BookmarkCanidate(id, cat) {
-            var url = "{{ route('company.companybookmarkcandidate', ':id') }}";
+            var url = "@secure{{ route('company.companybookmarkcandidate', ':id') }}";
             url = url.replace(':id', id);
 
             $.ajax({
@@ -611,7 +611,7 @@
         }
         // remove bookmark data by ajax
         $('#removeBookmakCandidate').on('click', function() {
-            var url = "{{ route('company.companybookmarkcandidate', ':id') }}";
+            var url = "@secure{{ route('company.companybookmarkcandidate', ':id') }}";
             url = url.replace(':id', $('#candidate_id').val());
             // alert($('#candidate_id').val())
             $.ajax({

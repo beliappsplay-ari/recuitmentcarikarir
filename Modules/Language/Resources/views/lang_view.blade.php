@@ -141,7 +141,7 @@
             $('.lang-btn').prop('disabled', true);
 
             $.ajax({
-                url: "{{ route('translation.update.auto') }}",
+                url: "@secure{{ route('translation.update.auto') }}",
                 type: "POST",
                 data: {
                     lang: lang,

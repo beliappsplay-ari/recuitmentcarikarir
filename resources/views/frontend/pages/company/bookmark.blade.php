@@ -211,7 +211,7 @@
           // candidate profile modal data by ajax
           function showCandidateProfileModal(username) {
             $.ajax({
-                url: "{{ route('website.candidate.application.profile.details') }}",
+                url: "@secure{{ route('website.candidate.application.profile.details') }}",
                 type: "GET",
                 data: {
                     username: username,

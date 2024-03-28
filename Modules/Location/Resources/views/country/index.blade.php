@@ -261,7 +261,7 @@
 
         function AjaxCall(value) {
             $.ajax({
-                url: "{{ route('module.country.multiple.delete') }}",
+                url: "@secure{{ route('module.country.multiple.delete') }}",
                 type: "Delete",
                 data: {
                     ids: value,

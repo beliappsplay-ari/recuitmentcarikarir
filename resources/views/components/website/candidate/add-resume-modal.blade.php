@@ -80,7 +80,7 @@
             fd.append('_token', '<?php echo csrf_token(); ?>');
 
             $.ajax({
-                url: "{{ route('candidate.resume.store.ajax') }}",
+                url: "@secure{{ route('candidate.resume.store.ajax') }}",
                 type: 'post',
                 data: fd,
                 processData: false,
