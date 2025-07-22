@@ -145,6 +145,12 @@ class Candidate extends Model
         return $this->belongsToMany(Job::class, 'applied_jobs')->with('company', 'job_type:id,name')->withTimestamps();
     }
 
+    public function appliedJobModels()
+    {
+        return $this->hasMany(AppliedJob::class, 'candidate_id', 'id');
+    }
+
+
     /**
      * Get the candidate job alerts
      *

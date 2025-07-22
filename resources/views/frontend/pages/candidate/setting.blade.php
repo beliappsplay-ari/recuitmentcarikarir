@@ -119,7 +119,8 @@
                                                             <option value="Sales Representative">Sales Representative</option>
                                                             <option value="Customer Success Manager">Customer Success Manager</option>
                                                             <option value="Financial Analyst">Financial Analyst</option>
-                                                            <option value="Operations Manager">Operations Manager</option>
+                                                            <option value="Operations Manager">Operations Manager</option>                                                            
+                                                            <option value="Other">Other</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-lg-6 mb-3">
@@ -1126,18 +1127,29 @@
                         </div>
                         <div class="row rt-mb-18">
                             <div class="col-lg-6">
-                                <x-forms.label name="degree" class="rt-mb-8" />
-                                <input type="text" name="degree" required
+                                <x-forms.label :required="true" name="degree" class="rt-mb-8" />
+                                <select name="degree" class="select2-taggable w-100-p" placeholder="{{ __('enter') }} {{ __('degree') }}">
+                                    <option value="SMA/SMK">SMA/SMK</option>
+                                    <option value="Diploma">Diploma</option>
+                                    <option value="Bachelor">Bachelor</option>
+                                    <option value="Master">Master</option>
+                                </select>
+                                <!-- <input type="text" name="degree" required
                                     class="@error('degree') is-invalid @enderror"
                                     placeholder="{{ __('enter') }} {{ __('degree') }}">
                                 @error('degree')
                                     <span class="error invalid-feedback">{{ $message }}</span>
-                                @enderror
+                                @enderror -->
                             </div>
                             <div class="col-lg-6">
                                 <x-forms.label name="year" class="rt-mb-8" />
                                 <input type="text" name="year" value="{{ old('year') }}" placeholder="year"
                                     class="year_picker form-control border-cutom @error('year') is-invalid @enderror">
+                            </div>
+                            <div class="col-lg-6">
+                                <x-forms.label name="year_end" class="rt-mb-8" />
+                                <input type="text" name="year_end" value="{{ old('year_end') }}" placeholder="year_end"
+                                    class="year_end_picker form-control border-cutom @error('year_end') is-invalid @enderror">
                             </div>
                         </div>
                         <div class="row rt-mb-18">
@@ -1205,6 +1217,13 @@
                                 <input id="education-modal-year" type="text" name="year"
                                     value="{{ old('year') }}" placeholder="d/m/y"
                                     class="year_picker form-control border-cutom @error('year') is-invalid @enderror"
+                                    required>
+                            </div>
+                            <div class="col-lg-6">
+                                <x-forms.label name="year_end" class="rt-mb-8" />
+                                <input id="education-modal-year_end" type="text" name="year_end"
+                                    value="{{ old('year_end') }}" placeholder="d/m/y"
+                                    class="year_end_picker form-control border-cutom @error('year_end') is-invalid @enderror"
                                     required>
                             </div>
                         </div>
@@ -1298,6 +1317,13 @@
                                     placeholder="{{ __('enter') }} {{ __('responsibilities') }}" name="responsibilities" rows="5"></textarea>
                             </div>
                         </div>
+                        <div class="row rt-mb-18">
+                            <div class="col-lg-12">
+                                <x-forms.label name="resign_reason" class="rt-mb-8" :required="false" />
+                                <textarea class="form-control @error('resign_reason') is-invalid @enderror"
+                                    placeholder="{{ __('enter') }} {{ __('resign_reason') }}" name="resign_reason" rows="5"></textarea>
+                            </div>
+                        </div>
                         <div class="d-flex tw-flex-wrap tw-gap-4 justify-content-between">
                             <button type="button" class="bg-priamry-50 btn btn-primary-50"
                                 onclick="closeAddExperienceModal()">{{ __('cancel') }}</button>
@@ -1380,6 +1406,13 @@
                                 <x-forms.label name="responsibilities" class="rt-mb-8" :required="false" />
                                 <textarea id="experience-responsibilities" class="form-control @error('responsibilities') is-invalid @enderror"
                                     placeholder="{{ __('enter') }} {{ __('responsibilities') }}" name="responsibilities" rows="5"></textarea>
+                            </div>
+                        </div>
+                        <div class="row rt-mb-18">
+                            <div class="col-lg-12">
+                                <x-forms.label name="resign_reason" class="rt-mb-8" :required="false" />
+                                <textarea id="experience-resign_reason" class="form-control @error('resign_reason') is-invalid @enderror"
+                                    placeholder="{{ __('enter') }} {{ __('resign_reason') }}" name="resign_reason" rows="5"></textarea>
                             </div>
                         </div>
                         <div class="d-flex tw-flex-wrap tw-gap-4 justify-content-between">

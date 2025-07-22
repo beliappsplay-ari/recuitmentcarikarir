@@ -137,6 +137,7 @@
             $('#experience-modal-start').val(start);
             $('#experience-modal-end').val(end);
             $('#experience-responsibilities').val(experience.responsibilities);
+            $('#experience-resign_reason').val(experience.resign_reason);
             $('#experience-modal-checkbox_edit').prop("checked", experience.currently_working ? true:false);
 
             $('#editExperienceModal').modal('show');

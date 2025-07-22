@@ -80,6 +80,30 @@
                                     </a>
                                 </div>
                             </div>
+                        @elseif ($hasGroup5 && empty($empno))
+                            <div class="dashboaed-profile-wrap">
+                                <div class="dashboaed-profile-left">
+                                    <div class="dashboaed-profile-thumb">
+                                        <img src="{{ asset($candidate->photo) }}" alt="">
+                                    </div>
+                                    <div class="dashboaed-profile-data">
+                                        <h6>Congratulations you've been hire as {{$group5JobTitles->implode(', ')}}</h6>
+                                        <p>Welcome aboard! Your skills and experience will be a valuable asset to our team. Please fill out the employee form</p>
+                                    </div>
+                                </div>
+                                <div class="dashboaed-profile-right">
+                                    <a href="{{ route('candidate.employeedetails') }}" class="btn bg-white text-danger-500">
+                                        <div class="button-content-wrapper ">
+                                            <span class="button-icon align-icon-right">
+                                                <i class="ph-arrow-right"></i>
+                                            </span>
+                                            <span class="button-text">
+                                                Fill the Form
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
                         @endif
                         <div class="recently-applied-wrap d-flex justify-content-between align-items-center rt-mb-15">
                             <h3 class="f-size-16 lh-1 m-0">{{ __('recently_applied') }}</h3>

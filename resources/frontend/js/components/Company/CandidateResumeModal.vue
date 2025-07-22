@@ -288,6 +288,9 @@
                                                                         <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5"
                                                                             id="candidate-edu-year">
                                                                             {{ education.year }}</p>
+                                                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5"
+                                                                            id="candidate-edu-year_end">
+                                                                            {{ education.year_end }}</p>
                                                                         <h4
                                                                             class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">
                                                                             {{ education.degree }}</h4>

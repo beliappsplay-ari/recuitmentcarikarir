@@ -4,6 +4,9 @@
     </IfModule>
 
     RewriteEngine On
+	
+	# 1. Jangan izinkan akses HTTP langsung ke subfolder manapun
+    #RewriteRule ^[^/]+/ - [F,L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

@@ -19,7 +19,10 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Services\Website\Candidate\CandidateSettingUpdateService;
 use App\Services\Website\Candidate\DashboardService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use GuzzleHttp\Client;
+use App\Models\User;
 
 class CandidateController extends Controller
 {
@@ -43,6 +46,24 @@ class CandidateController extends Controller
     {
         try {
             $data = (new DashboardService())->execute();
+            $userCandidateId = Auth::user()->candidate->id;
+            $userEmpno = Auth::user()->empno;
+            $hasGroup5 = AppliedJob::where('candidate_id', $userCandidateId) // or another foreign key
+            ->where('application_group_id', 5)
+            ->exists();
+
+            $data['empno'] = $userEmpno;
+
+            $data['hasGroup5'] = $hasGroup5;
+
+            if ($hasGroup5) {
+                $jobTitles = AppliedJob::where('candidate_id', $userCandidateId)
+                    ->where('application_group_id', 5)
+                    ->join('jobs', 'applied_jobs.job_id', '=', 'jobs.id')
+                    ->pluck('jobs.title'); // ambil hanya kolom title
+
+                $data['group5JobTitles'] = $jobTitles;
+            }
 
             return view('frontend.pages.candidate.dashboard', $data);
         } catch (\Exception $e) {
@@ -135,6 +156,133 @@ class CandidateController extends Controller
 
             return back();
         }
+    }
+
+    public function employeedetails(Request $request)
+    {
+        $user = Auth::user();
+
+        $empno = $user->empno;
+        if (!empty($empno)) {
+            $client = new Client();
+            $response = $client->request('POST', env('API_URL').'employee/get', [
+                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
+                'form_params' => [
+                    'empno' => $empno
+                ]
+            ]);
+            // $response = $client->request('POST', 'http://192.168.10.99:1234/apiconnect/APIHS.php?function=get_karyawan_id', [
+            //     'form_params' => [
+            //         'empno' => $empno
+            //     ],
+            //     'auth' => ['APIHS', 'rZ4qX5bA0yP6iD6yT1lK4bC1jN7cG9cC0hV8wH9t']
+            // ]);
+            $statusCode = $response->getStatusCode();
+            $body = $response->getBody()->getContents();
+
+            $data = json_decode($body, true);
+            // dd($data);
+
+            return view('frontend.pages.candidate.employeedetails',compact('user'), ['data' => $data]);
+
+        } else {
+            // $userCandidateId = Auth::user()->candidate->id;
+            // $hasGroup5 = AppliedJob::where('candidate_id', $userCandidateId) // or another foreign key
+            // ->where('application_group_id', 5)
+            // ->exists();
+            $client = new Client();
+            $response = $client->request('POST', env('API_URL').'employee/generateEmpno', [
+                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],]);
+            $body = $response->getBody()->getContents();
+
+            $data = json_decode($body, true);
+            return view('frontend.pages.candidate.newemployeedetails',compact('user'), ['data' => $data]);
+        }
+    }
+
+    public function employeedetailscreate(Request $request)
+    {
+        $request->validate([
+            'empno' => 'required|string|unique:users,empno',
+        ]);
+
+        $user = Auth::user();
+        // dd($request->all());
+
+
+        // 1. Simpan ke database lokal
+        $user = User::updateOrCreate(['email' => $user->email],[
+            'empno' => $request->empno,
+            'name' => $user->name,
+            'email' => $user->email
+            // tambahkan kolom lain jika perlu
+        ]);
+        $client = new Client();
+        $response = $client->request('POST', env('API_URL').'employee/create', [
+            'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
+            'form_params' => [
+                'empno' => $request->empno,
+                'fullname' => $user->name,
+                'email' => $user->email,
+                'ktp' => $request->ktp,
+                'NPWPNo' => $request->NPWPNo,
+                'JamsostekNo' => $request->JamsostekNo,
+                'dateOfBirth' => $request->dateOfBirth,
+                'PlaceOfBirth' => $request->PlaceOfBirth,
+                'Sex' => $request->Sex,
+                'MaritalStatus' => $request->MaritalStatus,
+                'Religion' => $request->Religion,
+                'Nationality' => $request->Nationality,
+                'PermanentAddress' => $request->PermanentAddress,
+                'PermanentCity' => $request->PermanentCity,
+                'CorrespondenceAddress' => $request->CorrespondenceAddress,
+                'CorrespondenceCity' => $request->CorrespondenceCity,
+                'TelephoneNo' => $request->TelephoneNo
+            ],
+        ]);
+
+        return \Redirect::route('candidate.employeedetails');
+
+        // if ($response->successful()) {
+        //     return redirect()->back()->with('success', 'Data berhasil dikirim!');
+        // } else {
+        //     return back()->withErrors(['msg' => 'Gagal mengirim data.']);
+        // }
+    }
+    public function employeedetailsupdate(Request $request)
+    {
+        $request->validate([
+            'empno' => 'required|string:users,empno',
+        ]);
+
+        $user = Auth::user();
+        // dd($request->all());
+
+        $client = new Client();
+        $response = $client->request('POST', env('API_URL').'employee/update', [
+            'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
+            'form_params' => [
+                'empno' => $user->empno,
+                'fullname' => $user->name,
+                'email' => $user->email,
+                'ktp' => $request->ktp,
+                'NPWPNo' => $request->NPWPNo,
+                'JamsostekNo' => $request->JamsostekNo,
+                'dateOfBirth' => $request->dateOfBirth,
+                'PlaceOfBirth' => $request->PlaceOfBirth,
+                'Sex' => $request->Sex,
+                'MaritalStatus' => $request->MaritalStatus,
+                'Religion' => $request->Religion,
+                'Nationality' => $request->Nationality,
+                'PermanentAddress' => $request->PermanentAddress,
+                'PermanentCity' => $request->PermanentCity,
+                'CorrespondenceAddress' => $request->CorrespondenceAddress,
+                'CorrespondenceCity' => $request->CorrespondenceCity,
+                'TelephoneNo' => $request->TelephoneNo
+            ],
+        ]);
+
+        return \Redirect::route('candidate.employeedetails');
     }
 
     /**

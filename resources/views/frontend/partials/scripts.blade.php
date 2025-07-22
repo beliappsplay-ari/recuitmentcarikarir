@@ -31,7 +31,7 @@
 
         function loadUnreadMessageCount(){
             $.ajax({
-                url: "@secure{{ route('load.unread.count') }}",
+                url: "{{ route('load.unread.count') }}",
                 type: "GET",
                 success: function (response) {
                     if (response > 0) {
@@ -45,7 +45,7 @@
     }
 
     // autocomplete
-    var path = "@secure{{ route('website.job.autocomplete') }}";
+    var path = "{{ route('website.job.autocomplete') }}";
 
     $('.global_header_search').keyup(function(e) {
         var keyword = $(this).val();

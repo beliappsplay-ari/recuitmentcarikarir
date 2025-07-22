@@ -41,7 +41,7 @@ class StateController extends Controller
     public function create()
     {
         $countries = SearchCountry::all();
-        return view('backend.settings.pages.location.state.create', ['countries' => $countries]);
+        return view('backend.settings.pages.location.state.create', ['countries' => $countries]); 
     }
 
     /**

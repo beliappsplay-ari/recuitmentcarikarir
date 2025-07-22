@@ -12,6 +12,7 @@
                 <th class="!tw-text-base !tw-font-medium">{{ __('education_level') }}</th>
                 <th class="!tw-text-base !tw-font-medium">{{ __('degree') }}</th>
                 <th class="!tw-text-base !tw-font-medium">{{ __('year') }}</th>
+                <th class="!tw-text-base !tw-font-medium">{{ __('year_end') }}</th>
                 <th class="!tw-text-base !tw-font-medium tw-text-right">{{ __('action') }}</th>
             </tr>
         </thead>
@@ -21,6 +22,7 @@
                     <td>{{ $education->level }}</td>
                     <td>{{ $education->degree }}</td>
                     <td>{{ $education->year }}</td>
+                    <td>{{ $education->year_end }}</td>
                     <td>
                         <div class="d-flex justify-content-end">
                             <button type="button" class="btn btn-icon" id="dropdownMenuButton5"
@@ -119,6 +121,12 @@
             minViewMode: "years",
             autoclose: true
         });
+        $('.year_end_picker').datepicker({
+            format: 'yyyy',
+            viewMode: "years",
+            minViewMode: "years",
+            autoclose: true
+        });
 
         function closeAddEducationModal() {
             $('#addEducationModal').find('form')[0].reset();
@@ -135,6 +143,7 @@
             $('#education-modal-level').val(education.level);
             $('#education-modal-degree').val(education.degree);
             $('#education-modal-year').val(education.year);
+            $('#education-modal-year_end').val(education.year_end);
             $('#education-notes').val(education.notes);
 
             $('#editEducationModal').modal('show');

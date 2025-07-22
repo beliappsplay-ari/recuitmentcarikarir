@@ -94,6 +94,7 @@
                                                             class="text-primary-500 hoverbg-primary-50 plain-button icon-button">
                                                             <x-svg.bookmark2-icon />
                                                         </button>
+                                                        
                                                     </form>
                                                 </div>
                                                 <div>
@@ -211,7 +212,7 @@
           // candidate profile modal data by ajax
           function showCandidateProfileModal(username) {
             $.ajax({
-                url: "@secure{{ route('website.candidate.application.profile.details') }}",
+                url: "{{ route('website.candidate.application.profile.details') }}",
                 type: "GET",
                 data: {
                     username: username,
@@ -329,6 +330,7 @@
                                     <td>${value.level}</td>
                                     <td>${value.degree}</td>
                                     <td>${value.year}</td>
+                                    <td>${value.year_end}</td>
                                 </tr>`
                             )
                         });
@@ -386,6 +388,7 @@
                                     <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${experience.company}/${experience.department}</p>
                                 </div>
                                 <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.responsibilities}</p>
+                                <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.resign_reason}</p>
                             </li>
                             `;
                         }
@@ -409,6 +412,7 @@
                                 <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
                                     <div class="tw-flex tw-flex-col tw-gap-1">
                                         <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year">${education.year}</p>
+                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year_end">${education.year_end}</p>
                                         <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${education.degree}</h4>
                                         <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${education.degree} / ${education.level}</p>
                                     </div>

@@ -134,7 +134,7 @@ class AdminController extends Controller
     public function downloadTransactionInvoice(Earning $transaction)
     {
         $transaction = $transaction->load('plan', 'company.user.contactInfo');
-        $pdf = PDF::loadView('frontend.pages.invoice.download-invoice', compact('transaction'))->setOptions(['defaultFont' => 'sans-serif']);
+        $pdf = PDF::loadView('frontend.pages.invoice.download-invoice', compact('transaction'))->setOptions(['defaultFont' => 'sans-serif']); 
 
         return $pdf->stream();
 

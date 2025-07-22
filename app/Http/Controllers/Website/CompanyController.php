@@ -28,6 +28,7 @@ use App\Models\Tag;
 use App\Models\TeamSize;
 use App\Models\User;
 use App\Models\UserPlan;
+use App\Models\AppliedJob;
 use App\Notifications\Website\Company\CandidateBookmarkNotification;
 use App\Services\Midtrans\CreateSnapTokenService;
 use App\Services\Website\Company\CompanyAccountProgressService;
@@ -250,7 +251,7 @@ class CompanyController extends Controller
     public function storePayPerJob(JobCreateRequest $request)
     {
         try {
-            
+
             $location = session()->get('location');
             if (!$location) {
                 $request->validate([
@@ -575,7 +576,72 @@ class CompanyController extends Controller
      *
      * @return Response
      */
+
+     public function hires()
+    {
+        $hiredCandidates = Candidate::whereHas('appliedJobModels', function ($query) {
+            $query->where('application_group_id', 5);
+        })
+        ->with(['user', 'appliedJobModels.job']) // ini penting
+        ->get();
+
+        return view('frontend.pages.company.hire', compact('hiredCandidates'));
+    }
+
+    /**
+     * Company bookmark candidate
+     *
+     * @return Response
+     */
     public function companyBookmarkCandidate(Request $request, Candidate $candidate)
+    {
+        try {
+        $company = currentCompany();
+
+        if ($request->cat) {
+            $user_plan = $company->userPlan;
+
+            if (isset($user_plan) && $user_plan->candidate_cv_view_limit <= 0) {
+                return response()->json([
+                    'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
+                    'success' => false,
+                    'redirect_url' => route('website.plan'),
+                ]);
+            }
+
+            isset($user_plan) ? $user_plan->decrement('candidate_cv_view_limit') : '';
+        }
+
+        $check = $company->bookmarkCandidates()->toggle($candidate->id);
+
+        if ($check['attached'] == [$candidate->id]) {
+            DB::table('bookmark_company')
+                ->where('company_id', currentCompany()->id)
+                ->where('candidate_id', $candidate->id)
+                ->update(['category_id' => $request->cat]);
+
+            // make notification to candidate
+            $user = Auth::user('user');
+            if ($candidate->user->shortlisted_alert) {
+                Notification::send($candidate->user, new CandidateBookmarkNotification($user, $candidate));
+            }
+            // notify to company
+            Notification::send(auth()->user(), new CandidateBookmarkNotification($user, $candidate));
+
+            flashSuccess(__(fuck));
+        } else {
+            flashSuccess(__('candidate_removed_from_bookmark_list'));
+        }
+
+        return back();
+        } catch (\Exception $e) {
+            flashError('An error occurred: '.$e->getMessage());
+
+            return back();
+        }
+    }
+
+    public function companyHireCandidate(Request $request, Candidate $candidate)
     {
         try {
         $company = currentCompany();

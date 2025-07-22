@@ -96,6 +96,19 @@
                     </span>
                 </a>
             </li>
+            <li>
+                <a href="{{ route('company.hire') }}"
+                    class="{{ request()->routeIs('company.hire') || request()->routeIs('company.hire.category.index') ? 'active' : '' }} ">
+                    <span class="button-content-wrapper tw-items-center">
+                        <span class="button-icon align-icon-left tw-flex tw-items-center">
+                            <i class="ph-bookmark-simple"></i>
+                        </span>
+                        <span class="button-text">
+                            Hired Candidates
+                        </span>
+                    </span>
+                </a>
+            </li>
             <!-- <li>
                 <a href="{{ route('company.questions.manage') }}"
                     class="{{ linkActive('company.questions.manage') }}">

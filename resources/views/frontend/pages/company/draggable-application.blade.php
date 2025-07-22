@@ -89,7 +89,7 @@
         function createColumn() {
             var name = $('#name').val();
             $.ajax({
-                url: "@secure{{ route('company.applications.column.store') }}",
+                url: "{{ route('company.applications.column.store') }}",
                 type: "POST",
                 data: {
                     name: name,
@@ -215,6 +215,7 @@
                                     <td>${value.level}</td>
                                     <td>${value.degree}</td>
                                     <td>${value.year}</td>
+                                    <td>${value.year_end}</td>
                                 </tr>`
                             )
                         });

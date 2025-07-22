@@ -39,7 +39,7 @@
                                                 <a href="{{ route('login') }}">{{ __('log_in') }}</a>
                                             </span>
                                         </span>
-                                    </div>                                    
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-12">
@@ -140,11 +140,11 @@
                     </div>
                 </div>
             </div>
-            <div class="rt-spacer-100 rt-spacer-md-50"></div>
+        <div class="rt-spacer-100 rt-spacer-md-50"></div>
         </div>
         <div class="auth-right-sidebar reg-sidebar order-1 order-lg-0">
             <div class="sidebar-bg" style="background-image: url({{ asset($cms_setting->register_page_image) }})">
-                
+
             </div>
         </div>
     </div>

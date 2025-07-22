@@ -14,6 +14,7 @@ class CandidateEducation extends Model
         'level',
         'degree',
         'year',
+        'year_end',
         'notes',
     ];
 }

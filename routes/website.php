@@ -108,6 +108,9 @@ Route::middleware('auth:user', 'verified')->group(function () {
     Route::controller(CandidateController::class)->prefix('candidate')->middleware('candidate')->name('candidate.')->group(function () {
         Route::get('dashboard', 'dashboard')->name('dashboard');
         Route::get('applied-jobs', 'appliedjobs')->name('appliedjob');
+        Route::get('employeedetails', 'employeedetails')->name('employeedetails');
+        Route::post('employeedetails/create', 'employeedetailscreate')->name('employeedetailscreate');
+        Route::post('employeedetails/update', 'employeedetailsupdate')->name('employeedetailsupdate');
         Route::get('bookmarks', 'bookmarks')->name('bookmark');
         Route::get('settings', 'setting')->name('setting');
         Route::put('settings/update', 'settingUpdate')->name('settingUpdate');
@@ -156,6 +159,7 @@ Route::middleware('auth:user', 'verified')->group(function () {
             Route::put('applications/group/update', 'applicationColumnUpdate')->name('applications.column.update');
             Route::delete('delete/{job:id}/application', 'destroyApplication')->name('application.delete');
             Route::get('bookmarks', 'bookmarks')->name('bookmark');
+            Route::get('hire', 'hires')->name('hire');
             Route::get('settings', 'setting')->name('setting')->withoutMiddleware('has_plan');
             Route::put('settings/update', 'settingUpdateInformation')->name('settingUpdateInformation')->withoutMiddleware('has_plan');
             Route::get('/all/notifications', 'allNotification')->name('allNotification');
@@ -177,6 +181,7 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::put('/bookmark/categories/update/{category}', 'bookmarkCategoriesUpdate')->name('bookmark.category.update');
         Route::delete('/bookmark/categories/destroy/{category}', 'bookmarkCategoriesDestroy')->name('bookmark.category.destroy');
         Route::post('username/change', 'usernameUpdate')->name('username.change');
+        Route::post('/company/hire/{candidate}', 'companyHireCandidate')->name('companyhirecandidate')->middleware('user_active');
     });
 
     Route::prefix('company')->middleware(['company', 'has_plan'])->group(function () {

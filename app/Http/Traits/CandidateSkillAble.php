@@ -31,6 +31,7 @@ trait CandidateSkillAble
             'start' => $start_date,
             'end' => $end_date,
             'responsibilities' => $request->responsibilities,
+            'resign_reason' => $request->resign_reason,
             'currently_working' => $request->currently_working ?? 0,
         ]);
 
@@ -63,6 +64,7 @@ trait CandidateSkillAble
             'start' => $start_date,
             'end' => $end_date,
             'responsibilities' => $request->responsibilities,
+            'resign_reason' => $request->resign_reason,
             'currently_working' => $request->currently_working ?? 0,
         ]);
 
@@ -86,6 +88,7 @@ trait CandidateSkillAble
             'level' => 'required',
             'degree' => 'required',
             'year' => 'required',
+            'year_end' => 'required',
         ]);
 
         CandidateEducation::create([
@@ -93,6 +96,7 @@ trait CandidateSkillAble
             'level' => $request->level,
             'degree' => $request->degree,
             'year' => $request->year,
+            'year_end' => $request->year_end,
             'notes' => $request->notes,
         ]);
 

@@ -3,6 +3,8 @@
 namespace App\View\Components\Website\Candidate;
 
 use Illuminate\View\Component;
+use App\Models\AppliedJob;
+use Illuminate\Support\Facades\Auth;
 
 class Sidebar extends Component
 {
@@ -23,6 +25,10 @@ class Sidebar extends Component
      */
     public function render()
     {
-        return view('components.website.candidate.sidebar');
+        $userCandidateId = Auth::user()->candidate->id;
+        $hasGroup5 = AppliedJob::where('candidate_id', $userCandidateId) // or another foreign key
+        ->where('application_group_id', 5)
+        ->exists();
+        return view('components.website.candidate.sidebar', compact('hasGroup5'));
     }
 }

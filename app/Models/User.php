@@ -19,6 +19,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $guarded = [];
 
+
     protected $appends = ['image_url'];
 
     /**

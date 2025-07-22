@@ -15,6 +15,21 @@
                     </span>
                 </a>
             </li>
+            @if($hasGroup5)
+            <li>
+                <a class="{{ request()->routeIs('candidate.employeedetails') ? 'active' : '' }}"
+                    href="{{ route('candidate.employeedetails') }}">
+                    <span class="button-content-wrapper ">
+                        <span class="button-icon align-icon-left tw-flex tw-items-center">
+                            <i class="ph-suitcase-simple"></i>
+                        </span>
+                        <span class="button-text">
+                            Employee Details
+                        </span>
+                    </span>
+                </a>
+            </li>
+            @else
             <li>
                 <a class="{{ request()->routeIs('candidate.appliedjob') ? 'active' : '' }}"
                     href="{{ route('candidate.appliedjob') }}">
@@ -41,6 +56,7 @@
                     </span>
                 </a>
             </li>
+            @endif
             <!-- <li>
                 <a class="{{ request()->routeIs('candidate.job.alerts') ? 'active' : '' }}"
                     href="{{ route('candidate.job.alerts') }}">

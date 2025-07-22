@@ -17,6 +17,7 @@ class CandidateExperience extends Model
         'end',
         'designation',
         'responsibilities',
+        'resign_reason',
         'currently_working',
     ];
 

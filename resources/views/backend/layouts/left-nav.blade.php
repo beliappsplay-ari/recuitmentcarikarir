@@ -112,7 +112,7 @@
             $('#searchcontainer').addClass('sidebar-search-open');
 
             $.ajax({
-                url: "@secure{{ route('admin.search') }}",
+                url: "{{ route('admin.search') }}",
                 type: "POST",
                 data: {
                     data: $('#search').val(),

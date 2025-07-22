@@ -40,7 +40,7 @@
                                                         <img src="{{ $candidate->photo }}" alt="{{ __('candidate_image') }}">
                                                     @else
                                                         <img src="default1.jpg" alt="{{ __('candidate_image') }}">
-                                                    @endif                                                    
+                                                    @endif
                                                 </div>
                                                 <div class="tw-absolute tw-top-0 tw-left-1">
                                                     @if ($candidate->status == 'available')
@@ -55,7 +55,7 @@
                                                     @endif
                                                 </div>
                                             </div>
-                                            
+
                                             <div class="iconbox-content !tw-m-0">
                                                 <div class="job-mini-title">
                                                     @if (auth('user')->check())
@@ -77,7 +77,7 @@
                                                         {{ __('i_am_available') }}
                                                     </span>
                                                 @endif
-                                                
+
                                                 <div class="bottom-link mt-1">
                                                     @if (auth('user')->check())
                                                         <span class="body-font-4 text-primary-500">{{ __('view_resume') }}
@@ -141,7 +141,7 @@
 
     <div class="rt-spacer-100 rt-spacer-md-50"></div>
 
-   
+
 
     <!-- ===================================== -->
     <div class="modal fade cadidate-modal" id="aemploye-profile" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -284,7 +284,7 @@
         // candidate profile modal data by ajax
         function showCandidateProfileModal(username) {
             $.ajax({
-                url: "@secure{{ route('website.candidate.profile.details') }}",
+                url: "{{ route('website.candidate.profile.details') }}",
                 type: "GET",
                 data: {
                     username: username,
@@ -410,6 +410,7 @@
                                     <td>${value.level}</td>
                                     <td>${value.degree}</td>
                                     <td>${value.year}</td>
+                                    <td>${value.year_end}</td>
                                 </tr>`
                             )
                         });
@@ -455,6 +456,7 @@
                                     <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${experience.company}/${experience.department}</p>
                                 </div>
                                 <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.responsibilities}</p>
+                                <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.resign_reason}</p>
                             </li>
                             `;
                         }
@@ -478,6 +480,7 @@
                                 <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
                                     <div class="tw-flex tw-flex-col tw-gap-1">
                                         <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year">${education.year}</p>
+                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year_end">${education.year_end}</p>
                                         <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${education.degree}</h4>
                                         <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${education.degree} / ${education.level}</p>
                                     </div>
@@ -542,7 +545,7 @@
         // company bookmarked data by ajax
         function CompanyBookmark(candidate) {
             $.ajax({
-                url: "@secure{{ route('company.bookmark.category.index', ['ajax' => 1]) }}",
+                url: "{{ route('company.bookmark.category.index', ['ajax' => 1]) }}",
                 type: "GET",
                 data: {
                     _token: '{{ csrf_token() }}'
@@ -570,7 +573,7 @@
         };
         // candidate bookmarked data by ajax
         function BookmarkCanidate(id, cat) {
-            var url = "@secure{{ route('company.companybookmarkcandidate', ':id') }}";
+            var url = "{{ route('company.companybookmarkcandidate', ':id') }}";
             url = url.replace(':id', id);
 
             $.ajax({
@@ -611,7 +614,7 @@
         }
         // remove bookmark data by ajax
         $('#removeBookmakCandidate').on('click', function() {
-            var url = "@secure{{ route('company.companybookmarkcandidate', ':id') }}";
+            var url = "{{ route('company.companybookmarkcandidate', ':id') }}";
             url = url.replace(':id', $('#candidate_id').val());
             // alert($('#candidate_id').val())
             $.ajax({
