@@ -56,7 +56,7 @@
                                 </div>
                             </div>
                         </div>
-                        @if ($candidate->profile_complete != 0)
+                        @if ($candidate->profile_complete == 100)
                             <div class="dashboaed-profile-wrap">
                                 <div class="dashboaed-profile-left">
                                     <div class="dashboaed-profile-thumb">

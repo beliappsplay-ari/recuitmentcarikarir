@@ -985,7 +985,7 @@ trait JobAble
             return back();
         }
 
-        if (currentCandidate()->profile_complete != 0) {
+        if (currentCandidate()->profile_complete == 100) {
             flashError(__('complete_your_profile_before_applying_to_jobs_add_your_information_resume_and_profile_picture_for_a_better_chance_of_getting_hired'));
 
             return redirect()->route('candidate.dashboard');

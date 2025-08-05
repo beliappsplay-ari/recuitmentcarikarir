@@ -35,7 +35,7 @@ class CandidateSettingUpdateService
 
         if ($request->type == 'basic') {
             $this->candidateBasicInfoUpdate($request, $user, $candidate);
-            $candidate->update(['profile_complete' => $candidate->profile_complete != 0 ? $candidate->profile_complete - 25 : 0]);
+            $candidate->update(['profile_complete' => $candidate->profile_complete == 100 ? $candidate->profile_complete - 25 : 0]);
             flashSuccess(__('profile_updated'));
 
             return back();
@@ -43,7 +43,7 @@ class CandidateSettingUpdateService
 
         if ($request->type == 'profile') {
             $this->candidateProfileInfoUpdate($request, $candidate);
-            $candidate->update(['profile_complete' => $candidate->profile_complete != 0 ? $candidate->profile_complete - 25 : 0]);
+            $candidate->update(['profile_complete' => $candidate->profile_complete == 100 ? $candidate->profile_complete - 25 : 0]);
             flashSuccess(__('profile_updated'));
 
             return back();
@@ -51,7 +51,7 @@ class CandidateSettingUpdateService
 
         if ($request->type == 'social') {
             $this->socialUpdate($request);
-            $candidate->update(['profile_complete' => $candidate->profile_complete != 0 ? $candidate->profile_complete - 25 : 0]);
+            $candidate->update(['profile_complete' => $candidate->profile_complete == 100 ? $candidate->profile_complete - 25 : 0]);
             flashSuccess(__('profile_updated'));
 
             return back();
@@ -59,7 +59,7 @@ class CandidateSettingUpdateService
 
         if ($request->type == 'contact') {
             $this->contactUpdate($request, $candidate);
-            $candidate->update(['profile_complete' => $candidate->profile_complete != 0 ? $candidate->profile_complete - 25 : 0]);
+            $candidate->update(['profile_complete' => $candidate->profile_complete == 100 ? $candidate->profile_complete - 25 : 0]);
             flashSuccess(__('profile_updated'));
 
             return back();

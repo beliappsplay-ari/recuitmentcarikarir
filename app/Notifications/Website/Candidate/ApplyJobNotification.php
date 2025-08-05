@@ -70,9 +70,9 @@ class ApplyJobNotification extends Notification
     public function toArray($notifiable)
     {
         return [
-            'title' => ucfirst($this->user->name).' has applied your job',
+            'title' => ucfirst($this->user->name).' has applied '.$this->job->title,
             'url' => route('company.myjob'),
-            'title2' => 'You have applied the job of '.$this->company->name,
+            'title2' => 'You have applied '.$this->job->title.' at '.$this->company->name,
             'url2' => route('company.myjob'),
         ];
     }
