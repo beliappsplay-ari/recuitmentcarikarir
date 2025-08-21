@@ -3,115 +3,128 @@
 @section('title', __('applications'))
 
 @section('main')
-    <div class="dashboard-wrapper tw-min-h-screen tw-flex tw-flex-col tw-justify-between">
-        <div class="container-fluid">
+    <div class="dashboard-wrapper">
+        <div class="container">
             <div class="row">
-                <div class="col-lg-12">
-                    <div class="dashboard-right">
-                        <div class="custom-breadcrumb">
-                            <p>
-                                <span class="inactive">{{ __('home') }}</span>
-                                <span>/</span>
-                                <span class="inactive">{{ __('my_jobs') }}</span>
-                                <span>/</span>
-                                <span class="inactive">{{ $job->title }}</span>
-                                <span>/</span>
-                                <span class="active">{{ __('applications') }}</span>
-                            </p>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h3 class="card-title">{{ __('applications') }} - {{ $job->title }}</h3>
+                            <a href="{{ route('company.myjob') }}" class="btn btn-outline-primary">
+                                {{ __('back') }}
+                            </a>
                         </div>
-                        <div class="application-wrapper">
-                            <div class="application-wrapper-top">
-                                <h2 class="title">{{ __('applications') }}</h2>
-                                <div class="filter-sort">
-                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newColumnModal">
-                                        {{ __('create_new') }}
-                                    </button>
-                                    <a href="{{ route('company.myjob') }}" class="btn">
-                                        {{ __('back') }}
-                                    </a>
-                                </div>
-                            </div>
-                            <div id="app">
-                                <application-kanban-board :application-groups="{{ $application_groups }}" :job="{{ $job }}"/>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>{{ __('candidate') }}</th>
+                                            <th>{{ __('applied_date') }}</th>
+                                            <th>{{ __('current_status') }}</th>
+                                            <th>{{ __('actions') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($application_groups as $group)
+                                            @foreach($group->applications as $application)
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <img src="{{ $application->candidate->user->image }}" 
+                                                                class="rounded-circle me-2" 
+                                                                width="40" 
+                                                                alt="candidate photo">
+                                                            <div>
+                                                                <h6 class="mb-0">{{ $application->candidate->user->name }}</h6>
+                                                                <small>{{ $application->candidate->profession->name ?? '' }}</small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ $application->created_at->format('d M, Y') }}</td>
+                                                    <td>
+                                                        <select class="form-select form-select-sm status-select" 
+                                                                onchange="updateStatus({{ $application->id }}, this.value)">
+                                                            @foreach($application_groups as $status_group)
+                                                                <option value="{{ $status_group->id }}" 
+                                                                    {{ $application->application_group_id == $status_group->id ? 'selected' : '' }}>
+                                                                    {{ $status_group->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <div class="btn-group">
+                                                            <button type="button" 
+                                                                    class="btn btn-sm btn-primary" 
+                                                                    onclick="showCandidateProfileModal('{{ $application->candidate->user->username }}')">
+                                                                <i class="fas fa-file-alt"></i> {{ __('view_cv') }}
+                                                            </button>
+                                                            <button type="button" 
+                                                                    class="btn btn-sm btn-info ms-1" 
+                                                                    onclick="sendEmailCandidate('{{ $application->candidate->user->username }}')">
+                                                                <i class="fas fa-envelope"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="text-center">{{ __('no_applications_found') }}</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="dashboard-footer text-center body-font-4 text-gray-500">
-            <x-website.footer-copyright />
-        </div>
     </div>
 
-
-    <!-- Modal -->
-    <div class="modal fade cadidate-modal" id="aemploye-profile" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-modal="true" role="dialog">
-        <div class="modal-dialog  modal-wrapper">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <h5 class="text-center">
-                        {{ __('save_to') }}
-                    </h5>
-                    <div class="row mb-5 border-top">
-                        <div class="col-md-12" id="categoryList">
-                        </div>
-
-                    </div>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('close') }}"></button>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Modal -->
     <x-website.modal.candidate-profile-modal />
-    <x-website.modal.new-column-modal />
 @endsection
 
-@section('frontend_links')
-    <style>
-        #aemploye-profile .modal-wrapper {
-            width: 30% !important;
-        }
-
-        #aemploye-profile .modal-body {
-            overflow-x: hidden !important;
-            overflow-y: scroll !important;
-        }
-    </style>
+@section('style')
+<style>
+    .status-select {
+        min-width: 140px;
+    }
+    .table td {
+        vertical-align: middle;
+    }
+</style>
 @endsection
 
 @section('script')
-    <script type="text/javascript">
-        function createColumn() {
-            var name = $('#name').val();
-            $.ajax({
-                url: "{{ route('company.applications.column.store') }}",
-                type: "POST",
-                data: {
-                    name: name,
-                    _token: '{{ csrf_token() }}'
-                },
-                dataType: 'json',
-                success: function(res) {
-                    if (res.success) {
-                        $('#newColumnModal').modal('hide')
-                        window.location.reload()
-                    }
-                },
-                error: function(response) {
-                    for (const [key, value] of Object.entries(response.responseJSON.errors)) {
-                        $('#err' + key).text(value);
-                        $(`input[name="${key}"]`).addClass('is-invalid');
-                    }
-                }
-            });
+<script>
+function updateStatus(applicationId, groupId) {
+    $.ajax({
+        url: "{{ route('company.applications.move') }}",
+        type: "POST",
+        data: {
+            application_id: applicationId,
+            group_id: groupId,
+            _token: '{{ csrf_token() }}'
+        },
+        success: function(response) {
+            if (response.success) {
+                toastr.success('{{ __("status_updated_successfully") }}');
+            } else {
+                toastr.error(response.message);
+            }
+        },
+        error: function(xhr) {
+            toastr.error('{{ __("something_went_wrong") }}');
+            console.error('Error:', xhr);
         }
-        $(document).ready(function() {
-            function showCandidateProfileModal(username) {
+    });
+}
+
+// Keep existing showCandidateProfileModal and sendEmailCandidate functions
+function showCandidateProfileModal(username) {
                 $.ajax({
                     url: "{{ route('website.candidate.application.profile.details') }}",
                     type: "GET",
@@ -290,6 +303,5 @@
                 $('#candidate_username').val(username)
                 $('#send_message_modal').modal('show');
             }
-        });
-    </script>
+</script>
 @endsection

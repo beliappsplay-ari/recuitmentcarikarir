@@ -72,7 +72,7 @@ trait HasCompanyApplication
         $job = Job::findOrFail($request->job, ['id', 'title', 'company_id']);
         abort_if(currentCompany()->id != $job->company_id, 404);
 
-        return view('frontend.pages.company.draggable-application', compact('application_groups', 'job'));
+        return view('frontend.pages.company.mycandidates', compact('application_groups', 'job'));
     }
 
     /**

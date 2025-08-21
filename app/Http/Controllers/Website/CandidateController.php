@@ -192,7 +192,7 @@ class CandidateController extends Controller
             // ->exists();
             $client = new Client();
             $response = $client->request('POST', env('API_URL').'employee/generateEmpno', [
-                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],]);
+                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],'form_params' => ['project' => 'CMI-DGE']]);
             $body = $response->getBody()->getContents();
 
             $data = json_decode($body, true);

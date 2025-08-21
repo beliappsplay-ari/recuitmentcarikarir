@@ -1,35 +1,44 @@
 import './bootstrap';
-
 import Vue from 'vue/dist/vue.js';
-import '../app.css'
+import '../app.css';
 
-import KanbanBoard from './components/Company/ApplicationKanbanBoard.vue';
+// Import components
 import ChatBox from './components/Company/ChatBox.vue';
 
-Vue.component("application-kanban-board", KanbanBoard);
+// Register components
 Vue.component("chat-box", ChatBox);
 
-// const app2 = new Vue({
-//     el: '#companyChatBox'
-// });
-// const app = new Vue({
-//     el: '#app'
-// });
+// Initialize Vue instances after DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize chat box if element exists
     const companyChatBox = document.getElementById('companyChatBox');
-    const appElement = document.getElementById('app');
-
     if (companyChatBox) {
-        const app2 = new Vue({
-            el: '#companyChatBox'
-            // Add other options as needed
+        new Vue({
+            el: '#companyChatBox',
+            data() {
+                return {
+                    // Add any chat-specific data here
+                }
+            },
+            methods: {
+                // Add any chat-specific methods here
+            }
         });
     }
 
+    // Initialize main app if element exists
+    const appElement = document.getElementById('app');
     if (appElement) {
-        const app = new Vue({
-            el: '#app'
-            // Add other options as needed
+        new Vue({
+            el: '#app',
+            data() {
+                return {
+                    // Add any app-specific data here
+                }
+            },
+            methods: {
+                // Add any app-specific methods here
+            }
         });
     }
 });

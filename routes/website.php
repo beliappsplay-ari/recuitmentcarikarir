@@ -153,6 +153,7 @@ Route::middleware('auth:user', 'verified')->group(function () {
             Route::post('make/job/active/{job}', 'makeJobActive')->name('job.make.active');
             Route::put('/update/{job:slug}/job', 'updateJob')->name('job.update')->withoutMiddleware('has_plan');
             Route::get('job/applications', 'jobApplications')->name('job.application');
+            Route::post('applications/move', 'moveApplication')->name('applications.move');
             Route::put('applications/sync', 'applicationsSync')->name('application.sync');
             Route::post('applications/column/store', 'applicationColumnStore')->name('applications.column.store');
             Route::delete('applications/group/delete/{group}', 'applicationColumnDelete')->name('applications.column.delete');
@@ -182,6 +183,7 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::delete('/bookmark/categories/destroy/{category}', 'bookmarkCategoriesDestroy')->name('bookmark.category.destroy');
         Route::post('username/change', 'usernameUpdate')->name('username.change');
         Route::post('/company/hire/{candidate}', 'companyHireCandidate')->name('companyhirecandidate')->middleware('user_active');
+        Route::post('/company/hire-candidate', [CompanyController::class, 'hireCandidate'])->name('hire.candidate');
     });
 
     Route::prefix('company')->middleware(['company', 'has_plan'])->group(function () {

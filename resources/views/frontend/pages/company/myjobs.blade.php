@@ -65,10 +65,10 @@
                                     @if ($myJobs->count() > 0)
                                         @foreach ($myJobs as $job)
                                             <tr>
-                                                <td>
+                                                <td class="job-info-cell">
                                                     <div class="iconbox-content">
                                                         <div class="post-info2">
-                                                            <div class="post-main-title">
+                                                            <div class="post-main-title text-wrap">
                                                                 <a href="{{ route('website.job.details', $job->slug) }}"
                                                                     class="text-gray-900 f-size-16  ft-wt-5">
                                                                     {{ $job->title }}
@@ -315,6 +315,14 @@
 <style>
     .select2-container--default .select2-selection--single .select2-selection__rendered {
         line-height: 46px;
+    }
+    .job-info-cell {
+        max-width: 350px;
+        min-width: 250px;
+    }
+    .text-wrap {
+        white-space: normal;
+        word-wrap: break-word;
     }
 </style>
 @endsection

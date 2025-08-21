@@ -1,149 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="@yield('description')">
     <meta property="og:image" content="@yield('og:image')">
-    {{-- <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" /> --}}
     <title>@yield('title') - {{ config('app.name') }}</title>
 
     @yield('ld-data')
 
-       
+    {{-- Core styles --}}
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    @include('frontend.partials.analytics')
+    @include('frontend.partials.styles')
+    @include('frontend.partials.preloader')
+    @yield('css')
 
-        {{-- Style --}}
-        @include('frontend.partials.analytics')
-        @include('frontend.partials.styles')
-        @include('frontend.partials.preloader') <!-- Include the preloader -->
-        @yield('css')
-
-        {{-- Custome css and js  --}}
-        {!! $setting->header_css !!}
-        {!! $setting->header_script !!}
-
-    {{-- Custome css and js  --}}
+    {{-- Custom css and js --}}
     {!! $setting->header_css !!}
     {!! $setting->header_script !!}
-
 </head>
 
 <body dir="{{ langDirection() }}">
+    {{-- Hidden inputs for JS --}}
     <input type="hidden" value="{{ current_country_code() }}" id="current_country_code">
     <input type="hidden" id="auth_user" value="{{ auth()->check() ? 1:0 }}">
     <input type="hidden" id="auth_user_id" value="{{ auth()->check() ? auth()->id():0 }}">
 
+    {{-- App mode alert --}}
     <x-admin.app-mode-alert />
+
     {{-- Header --}}
     @include('frontend.partials.header')
 
-    {{-- Main --}}
+    {{-- Main content --}}
     @yield('main')
 
-    {{-- footer --}}
+    {{-- Footer --}}
     @if (!Route::is('candidate.*') && !Route::is('company.*'))
         @include('frontend.partials.footer')
     @endif
 
-    <!-- PWA Button Start -->
-    <button class="pwa-install-btn bg-white position-fixed d-none" id="installApp">
-        <img src="{{ asset('pwa-btn.png') }}" alt="Install App">
-    </button>
-    <!-- PWA Button End -->
-
-    <!-- Theme Switcher -->
+    {{-- Theme Switcher --}}
     @themeSwitcherWidget()
 
-    <!-- scripts -->
+    {{-- Core Scripts --}}
+    <script src="{{ asset('js/app.js') }}" defer></script>
     @include('frontend.partials.scripts')
 
-    <!-- Custom js -->
+    {{-- Custom JavaScript --}}
     {!! $setting->body_script !!}
 
+    {{-- Cookies allowance --}}
     <x-frontend.cookies-allowance :cookies="$cookies" />
+
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            if (shouldShowPopup()) {
-                setTimeout(function() {
-                    document.getElementById("popup").classList.add("active");
-                    document.getElementsByTagName("body")[0].style.overflow = "hidden";
-                }, 30000);
+            // Hide preloader
+            const preloader = document.querySelector('.preloader');
+            if (preloader) {
+                preloader.style.display = 'none';
             }
+
+            // Initialize popup functionality
+            initializePopup();
         });
 
-        document.getElementById("close-popup").addEventListener("click", function() {
+        function initializePopup() {
+            if (shouldShowPopup()) {
+                setTimeout(showPopup, 30000);
+            }
 
-            document.getElementById("popup").classList.remove("active");
-            document.getElementsByTagName("body")[0].style.overflow = "auto";
+            const closeButton = document.getElementById("close-popup");
+            if (closeButton) {
+                closeButton.addEventListener("click", closePopup);
+            }
 
-            setPopupClosedFlag();
-        });
+            const formButton = document.querySelector(".form-btn");
+            if (formButton) {
+                formButton.addEventListener("click", setFormSubmittedFlag);
+            }
+        }
 
-        document.getElementsByClassName("form-btn")[0].addEventListener("click", function() {
-            setFormSubmittedFlag();
-        });
+        function showPopup() {
+            const popup = document.getElementById("popup");
+            if (popup) {
+                popup.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function closePopup() {
+            const popup = document.getElementById("popup");
+            if (popup) {
+                popup.classList.remove("active");
+                document.body.style.overflow = "auto";
+                setPopupClosedFlag();
+            }
+        }
 
         function shouldShowPopup() {
             const now = Date.now();
             const lastClosed = localStorage.getItem("popupLastClosed");
             const formSubmitted = localStorage.getItem("formSubmitted");
 
-            if (!formSubmitted && (!lastClosed || now - lastClosed > 3600000)) {
-                return true;
-            }
-            return false;
+            return !formSubmitted && (!lastClosed || now - lastClosed > 3600000);
         }
 
         function setPopupClosedFlag() {
-            const now = Date.now();
-            localStorage.setItem("popupLastClosed", now);
+            localStorage.setItem("popupLastClosed", Date.now());
         }
 
         function setFormSubmittedFlag() {
             localStorage.setItem("formSubmitted", "true");
         }
     </script>
-    <script src="https://www.google.com/recaptcha/api.js?onload=onloadInfusionRecaptchaCallback&render=explicit"
-        async="async" defer="defer"></script>
-    <script>
-        window.onload = function() {
-            document.querySelector('.preloader').style.display = 'none';
-        };
-    </script>
 
-    <!-- PWA Script Start -->
-    @if ($setting->pwa_enable)
-        <script src="{{ asset('/sw.js') }}"></script>
-        <script>
-            if (!navigator.serviceWorker) {
-                navigator.serviceWorker.register("/sw.js").then(function(reg) {
-                    console.log("Service worker has been registered for scope: " + reg);
-                });
-            }
-
-            let deferredPrompt;
-            window.addEventListener('beforeinstallprompt', (e) => {
-                $('#installApp').removeClass('d-none');
-                deferredPrompt = e;
-            });
-
-            const installApp = document.getElementById('installApp');
-            installApp.addEventListener('click', async () => {
-                if (deferredPrompt !== null) {
-                    deferredPrompt.prompt();
-                    const {
-                        outcome
-                    } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        deferredPrompt = null;
-                    }
-                }
-            });
-        </script>
-    @endif
-    <!-- PWA Script End -->
-
+    {{-- Additional scripts --}}
+    @stack('scripts')
 </body>
-
 </html>

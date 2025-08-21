@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', __('bookmarks'))
+@section('title', __('Hire Candidates'))
 
 @section('main')
     <div class="dashboard-wrapper">
@@ -96,34 +96,29 @@
                                             </div>
                                             <div class="iconbox-extra align-self-center">
                                                 <div>
-                                                    @if (auth()->user()->status)
-                                                        <!-- || -->
-                                                        <!-- Check auth candidate account is active -->
-                                                        <a onclick="showCandidateProfileModal('{{ $candidate->user->username }}')"
-                                                            class="btn btn-primary2-50" href="javascript:void(0)">
-                                                            <span class="button-content-wrapper ">
-                                                                <span class="button-icon align-icon-right">
-                                                                    <i class="ph-arrow-right"></i>
-                                                                </span>
-                                                                <span class="button-text">
-                                                                    {{ __('view_profile') }}
-                                                                </span>
+                                                    <a onclick="hireCandidateWithProject('{{ $candidate->id }}', '{{ $candidate->user->username }}')"
+                                                    class="btn btn-primary2-50" href="javascript:void(0)">
+                                                        <span class="button-content-wrapper">
+                                                            <span class="button-icon align-icon-right">
+                                                                <i class="ph-check"></i>
                                                             </span>
-                                                        </a>
-                                                    @else
-                                                        <!-- auth candidate account isnot active -->
-                                                        <a onclick="toastr.warning('{{ __('your_account_is_not_active_please_wait_until_the_account_is_activated_by_admin') }}')"
-                                                            class="btn btn-primary2-50" href="javascript:void(0)">
-                                                            <span class="button-content-wrapper ">
-                                                                <span class="button-icon align-icon-right">
-                                                                    <i class="ph-arrow-right"></i>
-                                                                </span>
-                                                                <span class="button-text">
-                                                                    {{ __('view_profile') }}
-                                                                </span>
+                                                            <span class="button-text">
+                                                                Hire
                                                             </span>
-                                                        </a>
-                                                    @endif
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                                
+                                                <!-- Project Select -->
+                                                <div style="min-width: 150px;">
+                                                    <select class="select2-taggable form-control" 
+                                                            id="projectDropdown{{ $candidate->id }}" 
+                                                            style="width: 100%;">
+                                                        <option value="">Select Project</option>
+                                                        <option value="CMI-DGE">CMI-DGE</option>
+                                                        <option value="NSN-DGE">NSN-DGE</option>
+                                                        <option value="NSN-ERAJASA">NSN-ERAJASA</option>
+                                                    </select>
                                                 </div>
                                                 <div class="rt">
                                                     <button type="button" class="btn btn-icon hover:bg-gray-50"
@@ -144,6 +139,20 @@
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-menu-end company-dashboard-dropdown"
                                                         aria-labelledby="dropdownMenuButton1">
+                                                        <li>
+                                                            <a class="dropdown-item" href="javascript:void(0)"
+                                                                onclick="showCandidateProfileModal('{{ $candidate->user->username }}')">
+                                                                <svg width="20" height="20" fill="none"
+                                                                    stroke="currentColor" viewBox="0 0 24 24"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                                                    </path>
+                                                                </svg>
+                                                                {{ __('view_profile') }}
+                                                            </a>                                                                                                                      
+                                                        </li>
                                                         <li>
                                                             <a target="__blank" class="dropdown-item"
                                                                 href="mailto:{{ $candidate->user->email }}">
@@ -201,6 +210,125 @@
 
 @section('script')
     <script>
+        $(document).ready(function() {
+    // Initialize Select2 for all project dropdowns
+    $('[id^="projectDropdown"]').select2({
+        placeholder: "Select Project",
+        allowClear: true,
+        width: '100%'
+    });
+    
+    // Handle project selection change
+    $('[id^="projectDropdown"]').on('change', function() {
+        const candidateId = this.id.replace('projectDropdown', '');
+        const selectedProject = $(this).val();
+        
+        if (selectedProject) {
+            // Store selected project
+            selectedProjects[candidateId] = selectedProject;
+            toastr.success(`Project "${selectedProject}" selected for candidate`);
+        } else {
+            // Remove from selected projects if deselected
+            delete selectedProjects[candidateId];
+        }
+    });
+});
+
+// Global variable to store selected projects
+let selectedProjects = {};
+
+// Updated hire function
+function hireCandidateWithProject(candidateId, username) {
+    const selectedProject = selectedProjects[candidateId];
+    
+    if (!selectedProject) {
+        toastr.error('Please select a project first before hiring the candidate');
+        
+        // Highlight the select box
+        const selectElement = $('#projectDropdown' + candidateId);
+        selectElement.next('.select2-container').find('.select2-selection').addClass('border-danger');
+        
+        setTimeout(() => {
+            selectElement.next('.select2-container').find('.select2-selection').removeClass('border-danger');
+        }, 3000);
+        
+        return;
+    }
+
+    Swal.fire({
+        title: 'Hire Candidate',
+        html: `
+            <p>Are you sure you want to hire this candidate?</p>
+            <div class="alert alert-info mt-3">
+                <strong>Selected Project:</strong> ${selectedProject}
+            </div>
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#28a745',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Hire!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // AJAX call to hire candidate
+            $.ajax({
+                url: "{{ route('company.hire.candidate') }}",
+                type: "POST",
+                data: {
+                    candidate_id: candidateId,
+                    username: username,
+                    project: selectedProject,
+                    _token: "{{ csrf_token() }}"
+                },
+                beforeSend: function() {
+                    // Show loading
+                    Swal.fire({
+                        title: 'Processing...',
+                        text: 'Hiring candidate, please wait.',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                },
+                success: function(response) {
+                    Swal.close();
+                    
+                    if (response.success) {
+                        toastr.success(response.message || `Candidate hired successfully for project: ${selectedProject}`);
+                        
+                        // Reset selected project
+                        delete selectedProjects[candidateId];
+                        
+                        // Reset select2
+                        $('#projectDropdown' + candidateId).val(null).trigger('change');
+                        
+                        // Optionally disable the hire button or reload page
+                        // $(`a[onclick*="${candidateId}"]`).addClass('disabled').off('click');
+                        // location.reload();
+                        
+                    } else {
+                        toastr.error(response.message || 'Failed to hire candidate');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    Swal.close();
+                    console.log('Error:', xhr.responseText);
+                    
+                    let errorMessage = 'An error occurred while hiring the candidate';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    
+                    toastr.error(errorMessage);
+                }
+            });
+        }
+    });
+}       
+
         function CategoryForm() {
             $('#categoryForm').on('change', function() {
                 $(this).submit();

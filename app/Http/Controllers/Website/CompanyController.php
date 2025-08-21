@@ -588,6 +588,76 @@ class CompanyController extends Controller
         return view('frontend.pages.company.hire', compact('hiredCandidates'));
     }
 
+    public function hireCandidate(Request $request)
+    {
+        try {
+            $candidateId = $request->candidate_id;
+            $username = $request->username;
+            $project = $request->project;
+            
+            // Find user by candidate relationship
+            $user = User::where('username', $username)
+                   ->where('role', 'candidate')
+                   ->first();
+            
+            if ($user) {
+                // Update project field in users table
+                $user->update(['project' => $project]);
+                
+                return response()->json([
+                    'success' => true,
+                    'message' => "Candidate hired successfully for project: {$project}"
+                ]);
+            }
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Candidate not found'
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error occurred: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function moveApplication(Request $request)
+    {
+        try {
+            $request->validate([
+                'application_id' => 'required|exists:applied_jobs,id',
+                'group_id' => 'required|exists:application_groups,id'
+            ]);
+
+            $application = AppliedJob::findOrFail($request->application_id);
+            
+            // Check if application belongs to company
+            if ($application->job->company_id != auth()->user()->company->id) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('unauthorized_action')
+                ], 403);
+            }
+
+            $application->update([
+                'application_group_id' => $request->group_id
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => __('status_updated_successfully')
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => __('something_went_wrong')
+            ], 500);
+        }
+    }
+
     /**
      * Company bookmark candidate
      *
