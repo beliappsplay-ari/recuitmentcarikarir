@@ -76,7 +76,8 @@ class NewPlanPurchaseNotification extends Notification implements ShouldQueue
     {
         return [
             'title' => ucfirst($this->user->name).' has purchased the '.ucfirst($this->plan->label).' plan!',
-            'url' => route('order.show', $this->order->id),
+            // DISABLED: Order route removed with payment system
+            'url' => route('admin.dashboard'), // route('order.show', $this->order->id),
         ];
     }
 }

@@ -90,7 +90,29 @@
                                         </div>
                                     </div>
 
-
+                                    <!-- Project Selection -->
+                                    <div class="row form-group">
+                                        <div class="col-md-12">
+                                            <label for="project_id">
+                                                {{ __('Project') }}
+                                                <small class="text-muted">({{ __('Optional') }})</small>
+                                            </label>
+                                            <select name="project_id"
+                                                class="form-control select2bs4 @error('project_id') is-invalid @enderror"
+                                                id="project_id">
+                                                <option value=""> {{ __('Select Project') }}</option>
+                                                @foreach ($projects as $project)
+                                                    <option {{ old('project_id', $job->project_id) == $project->id ? 'selected' : '' }}
+                                                        value="{{ $project->id }}"> {{ $project->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('project_id')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ __($message) }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
+                                    </div>
 
                                     <div class="row form-group">
                                         <div class="col-md-12">

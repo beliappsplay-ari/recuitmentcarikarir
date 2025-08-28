@@ -43,6 +43,7 @@ class JobCreateRequest extends FormRequest
             'is_remote' => 'nullable|numeric',
             'apply_on' => 'required',
             'location' => $this->method() == 'PUT' ? '' : Rule::requiredIf(! session('location')),
+            'project_id' => 'nullable|exists:projects,id',
         ];
     }
 }

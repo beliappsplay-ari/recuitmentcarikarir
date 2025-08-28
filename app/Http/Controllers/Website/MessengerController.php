@@ -12,6 +12,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\MessengerUser;
+use App\Services\MessageCountService;
 use App\Http\Controllers\Controller;
 
 class MessengerController extends Controller
@@ -137,16 +138,27 @@ class MessengerController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function loadUnreadMessageCount(){
-        if (auth()->check()) {
-            $unread_message = Messenger::where('to', auth()->id())
-            ->where('read', 0)
-            ->count();
-        }else{
-            $unread_message = 0;
+    public function loadUnreadMessageCount(MessageCountService $messageCountService){
+        if (!auth()->check()) {
+            return response()->json(['count' => 0]);
         }
 
-        return $unread_message;
+        try {
+            $unread_message = $messageCountService->getUnreadCount(auth()->id());
+            
+            return response()->json([
+                'count' => $unread_message,
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Failed to load unread message count: ' . $e->getMessage());
+            
+            return response()->json([
+                'count' => 0,
+                'success' => false,
+                'error' => 'Failed to load unread count'
+            ], 500);
+        }
     }
 
     public function syncUserList(){

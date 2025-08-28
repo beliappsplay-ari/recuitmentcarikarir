@@ -51,11 +51,21 @@ class Candidate extends Model
      */
     public function getFullAddressAttribute()
     {
-        $country = $this->country;
-        $region = $this->region;
-        $extra = $region != null ? ' , ' : '';
-
-        return $region.$extra.$country;
+        $parts = [];
+        
+        if ($this->cityRelation) {
+            $parts[] = $this->cityRelation->name;
+        }
+        
+        if ($this->stateRelation) {
+            $parts[] = $this->stateRelation->name;
+        }
+        
+        if ($this->countryRelation) {
+            $parts[] = $this->countryRelation->name;
+        }
+        
+        return implode(', ', $parts);
     }
 
     /**
@@ -279,5 +289,35 @@ class Candidate extends Model
     public function jobRoleAlerts()
     {
         return $this->hasMany(CandidateJobAlert::class, 'candidate_id', 'id');
+    }
+
+    /**
+     * Get the candidate country
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function countryRelation()
+    {
+        return $this->belongsTo(SearchCountry::class, 'country_id');
+    }
+
+    /**
+     * Get the candidate state
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function stateRelation()
+    {
+        return $this->belongsTo(State::class, 'state_id');
+    }
+
+    /**
+     * Get the candidate city
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function cityRelation()
+    {
+        return $this->belongsTo(City::class, 'city_id');
     }
 }

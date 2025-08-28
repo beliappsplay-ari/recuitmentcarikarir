@@ -38,6 +38,13 @@ class ResetDB extends Command
      */
     public function handle()
     {
+        // SECURITY: This command has been disabled to prevent unauthorized database resets
+        $this->error('This command has been disabled for security reasons.');
+        $this->error('It was previously causing automatic creation of spam users every 30 minutes.');
+        return 1;
+        
+        // DISABLED CODE BELOW:
+        /*
         // Switch to maintenance mode
         info('maintenance mode');
         Artisan::call('down');
@@ -53,5 +60,6 @@ class ResetDB extends Command
         // Switch to live mode
         info('back to normal mode');
         Artisan::call('up');
+        */
     }
 }

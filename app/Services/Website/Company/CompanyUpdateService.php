@@ -110,6 +110,7 @@ class CompanyUpdateService
                 'apply_url' => $request->apply_url ?? null,
                 'description' => $request->description,
                 'is_remote' => $request->is_remote ?? 0,
+                'project_id' => $request->project_id ?? null,
             ]);
             $main_job = $job;
         } else {
@@ -140,6 +141,7 @@ class CompanyUpdateService
                     'apply_url' => $request->apply_url ?? null,
                     'description' => $request->description,
                     'is_remote' => $request->is_remote ?? 0,
+                    'project_id' => $request->project_id ?? null,
                     'waiting_for_edit_approval' => 1,
                     'status' => 'pending',
                 ]);
@@ -166,6 +168,7 @@ class CompanyUpdateService
                     'apply_url' => $request->apply_url ?? null,
                     'description' => $request->description,
                     'is_remote' => $request->is_remote ?? 0,
+                    'project_id' => $request->project_id ?? null,
                     'company_id' => currentCompany()->id,
                     'parent_job_id' => $job->id,
                     'waiting_for_edit_approval' => 1,

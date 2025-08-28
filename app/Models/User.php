@@ -2,7 +2,8 @@
 
 namespace App\Models;
 
-use App\Models\UserPlan;
+// DISABLED: Plan system removed
+// use App\Models\UserPlan;
 use App\Models\ApplicationGroup;
 use App\Models\VerificationCode;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -131,12 +132,13 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * User Pricing Plan
+     * User Pricing Plan - DISABLED
      */
-    public function userPlan(): HasOne
-    {
-        return $this->hasOne(UserPlan::class, 'company_id');
-    }
+    // DISABLED: Plan system removed
+    // public function userPlan(): HasOne
+    // {
+    //     return $this->hasOne(UserPlan::class, 'company_id');
+    // }
 
     /**
      * Get the user's application groups.

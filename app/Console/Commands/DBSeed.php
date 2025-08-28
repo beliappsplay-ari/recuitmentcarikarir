@@ -27,6 +27,13 @@ class DBSeed extends Command
      */
     public function handle()
     {
+        // SECURITY: This command has been disabled to prevent unauthorized database operations
+        $this->error('This command has been disabled for security reasons.');
+        $this->error('It was part of a system that was creating spam users automatically.');
+        return Command::FAILURE;
+        
+        // DISABLED CODE BELOW:
+        /*
         $this->info('Dropping Database');
         \Artisan::call('db:wipe');
 
@@ -43,6 +50,7 @@ class DBSeed extends Command
         exec("mysql --user={$db['username']} --password={$db['password']} --host={$db['host']} --database {$db['database']} < $sql");
 
         $this->info('Completed Importing Database');
+        */
 
         return Command::SUCCESS;
     }

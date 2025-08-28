@@ -114,6 +114,91 @@
                                     </a>
                                 </li>
                             @endif
+                            @if ($noti->type == 'App\Notifications\Website\Candidate\ApplicationStatusChangedNotification')
+                                <li>
+                                    <a onclick="readSingleNotification('{{ $noti->data['url'] ?? route('candidate.dashboard') }}', '{{ $noti->id }}')"
+                                        href="javascript:void(0)" class="d-flex">
+                                        <div class="notification-thumb">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                                                fill="#22c55e" viewBox="0 0 256 256">
+                                                <rect width="256" height="256" fill="none"></rect>
+                                                <circle cx="128" cy="128" r="96" fill="none" stroke="#22c55e"
+                                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </circle>
+                                                <polyline points="88,136 112,160 168,104" fill="none" stroke="#22c55e"
+                                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </polyline>
+                                            </svg>
+                                        </div>
+                                        <div class="">
+                                            <h4>{{ $noti->data['title'] ?? 'Application Status Updated' }}</h4>
+                                            <p class="text-sm text-gray-600">{{ Str::limit($noti->data['message'] ?? 'Your application status has been updated', 50) }}</p>
+                                            @if(isset($noti->data['status']))
+                                                <span class="badge bg-success text-white text-xs">{{ $noti->data['status'] }}</span>
+                                            @endif
+                                            <p class="text-xs text-gray-400">{{ $noti->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
+                            @if ($noti->type == 'App\Notifications\Website\Candidate\CandidateHiredNotification')
+                                <li>
+                                    <a onclick="readSingleNotification('{{ $noti->data['url'] ?? route('candidate.dashboard') }}', '{{ $noti->id }}')"
+                                        href="javascript:void(0)" class="d-flex">
+                                        <div class="notification-thumb">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                                                fill="#f59e0b" viewBox="0 0 256 256">
+                                                <rect width="256" height="256" fill="none"></rect>
+                                                <path d="M128,16l30.05,60.94L220,87.69l-44.55,43.39L186.1,192,128,160.56,69.9,192l10.65-60.92L36,87.69l61.95-10.75Z" 
+                                                    fill="none" stroke="#f59e0b" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </path>
+                                            </svg>
+                                        </div>
+                                        <div class="">
+                                            <h4>{{ $noti->data['title'] ?? 'Congratulations! You are hired!' }}</h4>
+                                            <p class="text-sm text-gray-600">{{ Str::limit($noti->data['message'] ?? 'You have been hired for this position', 50) }}</p>
+                                            <span class="badge bg-warning text-white text-xs">HIRED</span>
+                                            <p class="text-xs text-gray-400">{{ $noti->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
+                            @if ($noti->type == 'App\Notifications\Website\Candidate\ProjectAssignedNotification')
+                                <li>
+                                    <a onclick="readSingleNotification('{{ route('candidate.dashboard') }}', '{{ $noti->id }}')"
+                                        href="javascript:void(0)" class="d-flex">
+                                        <div class="notification-thumb">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                                                fill="#10b981" viewBox="0 0 256 256">
+                                                <rect width="256" height="256" fill="none"></rect>
+                                                <rect x="40" y="64" width="176" height="128" rx="8" 
+                                                    fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </rect>
+                                                <circle cx="68" cy="100" r="12" fill="#10b981"></circle>
+                                                <line x1="92" y1="100" x2="180" y2="100" 
+                                                    fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </line>
+                                                <line x1="92" y1="132" x2="180" y2="132" 
+                                                    fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </line>
+                                                <line x1="92" y1="164" x2="140" y2="164" 
+                                                    fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+                                                </line>
+                                            </svg>
+                                        </div>
+                                        <div class="">
+                                            <h4>{{ $noti->data['message'] ?? 'Project Assignment' }}</h4>
+                                            <p class="text-sm text-gray-600">
+                                                Project: <strong>{{ $noti->data['project_name'] ?? 'Unknown Project' }}</strong><br>
+                                                Job: {{ $noti->data['job_title'] ?? 'Unknown Job' }}<br>
+                                                Company: {{ $noti->data['company_name'] ?? 'Unknown Company' }}
+                                            </p>
+                                            <span class="badge bg-success text-white text-xs">PROJECT ASSIGNED</span>
+                                            <p class="text-xs text-gray-400">{{ $noti->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
                         @endforeach
                     @else
                         <div class="text-center">{{ __('no_notification') }}</div>
@@ -122,7 +207,7 @@
             </div>
             @if (candidateNotificationsCount() > 1)
                 <div class="text-center bg-gray-50 p-2">
-                    <a href="{{ route('company.allNotification') }}">
+                    <a href="{{ route('candidate.allNotification') }}">
                         <span class="body-font-1 ft-wt-5 m-2 underCs">{{ __('view_all_notifications') }}</span>
                     </a>
                 </div>

@@ -3,7 +3,10 @@
 <script src="{{ asset('backend/plugins/toastr/toastr.min.js') }}"></script>
 <script src="{{ asset('backend/js/ckeditor.js') }}"></script>
 <script src="{{ asset('backend/js/adminlte.min.js') }}"></script>
+{{-- reCAPTCHA - only load when actually needed --}}
+@if(config('captcha.active'))
 <script src='https://www.google.com/recaptcha/api.js'></script>
+@endif
 <script src="{{ asset('frontend') }}/assets/js/axios.min.js"></script>
 <script src="{{ asset('backend/plugins/select2/js/select2.full.min.js') }}"></script>
 <script src="{{ asset('frontend/assets/js/bootstrap-datepicker.min.js') }}"></script>

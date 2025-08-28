@@ -62,8 +62,9 @@ Route::controller(WebsiteController::class)->name('website.')->group(function ()
     Route::get('/', 'index')->name('home');
     Route::get('/about', 'about')->name('about');
     Route::get('/contact', 'contact')->name('contact');
-    Route::get('/plans', 'pricing')->name('plan');
-    Route::get('/plans/{label}', 'planDetails')->name('plan.details');
+    // DISABLED: Plan functionality removed
+    // Route::get('/plans', 'pricing')->name('plan');
+    // Route::get('/plans/{label}', 'planDetails')->name('plan.details');
     Route::get('/faq', 'faq')->name('faq');
     Route::get('/terms-condition', 'termsCondition')->name('termsCondition');
     Route::get('/privacy-policy', 'privacyPolicy')->name('privacyPolicy');
@@ -130,28 +131,28 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::post('/cv/show', 'cvShow')->name('cv.show');
     });
 
-    // Company Routes
-    Route::controller(CompanyController::class)->prefix('company')->middleware(['company', 'has_plan'])->name('company.')->group(function () {
+    // Company Routes - Plan middleware removed
+    Route::controller(CompanyController::class)->prefix('company')->middleware(['company'])->name('company.')->group(function () {
         Route::middleware('company.profile')->group(function () {
             Route::get('dashboard', 'dashboard')->name('dashboard');
-            Route::get('plans', 'plan')->name('plan')->middleware('user_active');
-            Route::post('download/transaction/invoice/{transaction}', 'downloadTransactionInvoice')->name('transaction.invoice.download');
-            Route::get('view/transaction/invoice/{transaction:order_id}', 'viewTransactionInvoice')->name('transaction.invoice.view');
-            Route::get('my-jobs', 'myjobs')->name('myjob')->withoutMiddleware('has_plan');
+            // DISABLED: Plan functionality removed
+            // Route::get('plans', 'plan')->name('plan')->middleware('user_active');
+            // Payment routes removed: downloadTransactionInvoice, viewTransactionInvoice
+            Route::get('my-jobs', 'myjobs')->name('myjob');
             Route::get('pending-edited-jobs', 'pendingEditedJobs')->name('pending.edited.jobs');
-            Route::get('create/pay-per-job', 'payPerJob')->name('job.payPerJobCreate')->withoutMiddleware('has_plan');
-            Route::post('/store/payper/job', 'storePayPerJob')->name('payperjob.store')->withoutMiddleware('has_plan');
+            Route::get('create/pay-per-job', 'payPerJob')->name('job.payPerJobCreate');
+            Route::post('/store/payper/job', 'storePayPerJob')->name('payperjob.store');
             Route::get('create/job', 'createJob')->name('job.create')->middleware('user_active');
             Route::post('/store/job', 'storeJob')->name('job.store');
-            Route::get('/job/payment', 'payPerJobPayment')->name('payperjob.payment')->withoutMiddleware('has_plan');
+            // Payment route removed: payPerJobPayment
             Route::get('/promote/job/{job:slug}', 'showPromoteJob')->name('job.promote.show');
             Route::get('/promote/{job:slug}', 'jobPromote')->name('promote');
             Route::get('/clone/{job:slug}', 'jobClone')->name('clone');
             Route::post('/promote/job/{jobCreated}', 'promoteJob')->name('job.promote');
-            Route::get('edit/{job:slug}/job', 'editJob')->name('job.edit')->withoutMiddleware('has_plan');
+            Route::get('edit/{job:slug}/job', 'editJob')->name('job.edit');
             Route::post('make/job/expire/{job}', 'makeJobExpire')->name('job.make.expire');
             Route::post('make/job/active/{job}', 'makeJobActive')->name('job.make.active');
-            Route::put('/update/{job:slug}/job', 'updateJob')->name('job.update')->withoutMiddleware('has_plan');
+            Route::put('/update/{job:slug}/job', 'updateJob')->name('job.update');
             Route::get('job/applications', 'jobApplications')->name('job.application');
             Route::post('applications/move', 'moveApplication')->name('applications.move');
             Route::put('applications/sync', 'applicationsSync')->name('application.sync');
@@ -161,8 +162,8 @@ Route::middleware('auth:user', 'verified')->group(function () {
             Route::delete('delete/{job:id}/application', 'destroyApplication')->name('application.delete');
             Route::get('bookmarks', 'bookmarks')->name('bookmark');
             Route::get('hire', 'hires')->name('hire');
-            Route::get('settings', 'setting')->name('setting')->withoutMiddleware('has_plan');
-            Route::put('settings/update', 'settingUpdateInformation')->name('settingUpdateInformation')->withoutMiddleware('has_plan');
+            Route::get('settings', 'setting')->name('setting');
+            Route::put('settings/update', 'settingUpdateInformation')->name('settingUpdateInformation');
             Route::get('/all/notifications', 'allNotification')->name('allNotification');
             Route::post('applications/group/store', 'applicationsGroupStore')->name('applications.group.store');
             Route::put('applications/group/update/{group}', 'applicationsGroupUpdate')->name('applications.group.update');
@@ -174,8 +175,8 @@ Route::middleware('auth:user', 'verified')->group(function () {
         });
 
         Route::post('/company/bookmark/{candidate}', 'companyBookmarkCandidate')->name('companybookmarkcandidate')->middleware('user_active');
-        Route::get('account-progress', 'accountProgress')->name('account-progress')->withoutMiddleware('has_plan');
-        Route::put('/profile/complete/{id}', 'profileCompleteProgress')->name('profile.complete')->withoutMiddleware('has_plan');
+        Route::get('account-progress', 'accountProgress')->name('account-progress');
+        Route::put('/profile/complete/{id}', 'profileCompleteProgress')->name('profile.complete');
         Route::get('/bookmark/categories', 'bookmarkCategories')->name('bookmark.category.index');
         Route::post('/bookmark/categories/store', 'bookmarkCategoriesStore')->name('bookmark.category.store');
         Route::get('/bookmark/categories/edit/{category}', 'bookmarkCategoriesEdit')->name('bookmark.category.edit');
@@ -183,10 +184,10 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::delete('/bookmark/categories/destroy/{category}', 'bookmarkCategoriesDestroy')->name('bookmark.category.destroy');
         Route::post('username/change', 'usernameUpdate')->name('username.change');
         Route::post('/company/hire/{candidate}', 'companyHireCandidate')->name('companyhirecandidate')->middleware('user_active');
-        Route::post('/company/hire-candidate', [CompanyController::class, 'hireCandidate'])->name('hire.candidate');
+        Route::post('/hire-candidate', [CompanyController::class, 'hireCandidate'])->name('hire.candidate');
     });
 
-    Route::prefix('company')->middleware(['company', 'has_plan'])->group(function () {
+    Route::prefix('company')->middleware(['company'])->group(function () {
         Route::get('verify-documents', [CompanyVerifyDocuments::class, 'index'])->name('company.verify.documents.index');
         Route::post('verify-documents', [CompanyVerifyDocuments::class, 'store'])->name('company.verify.documents.store');
     });

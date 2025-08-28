@@ -5,28 +5,20 @@ namespace App\Services\Website\Company;
 class CompanyPromoteJobService
 {
     /**
-     * Promote job
+     * Promote job - DISABLED (Plan system removed)
      */
     public function execute($request, $jobCreated): mixed
     {
-        $userplan = currentCompany()->userplan ?? abort(403);
-
-        if (! auth('user')->check() || authUser()->role != 'company' || ! $userplan) {
+        // DISABLED: Plan system removed - all jobs can be promoted
+        
+        if (! auth('user')->check() || authUser()->role != 'company') {
             return abort(403);
         }
 
         $setting = loadSetting();
 
         if ($request->badge == 'featured') {
-            if ($userplan->featured_job_limit) {
-                $userplan->featured_job_limit = $userplan->featured_job_limit - 1;
-                $userplan->save();
-            } else {
-                flashError(__('you_have_no_featured_job_limit'));
-
-                return redirect()->route('website.plan');
-            }
-
+            // No plan limits - feature directly
             $featured_days = $setting->featured_job_days > 0 ? now()->addDays($setting->featured_job_days)->format('Y-m-d') : null;
 
             $jobCreated->update([
@@ -36,15 +28,7 @@ class CompanyPromoteJobService
                 'highlight_until' => null,
             ]);
         } else {
-            if ($userplan->highlight_job_limit) {
-                $userplan->highlight_job_limit = $userplan->highlight_job_limit - 1;
-                $userplan->save();
-            } else {
-                flashError(__('you_have_no_highlight_job_limit'));
-
-                return redirect()->route('website.plan');
-            }
-
+            // No plan limits - highlight directly
             $highlight_days = $setting->highlight_job_days > 0 ? now()->addDays($setting->highlight_job_days)->format('Y-m-d') : null;
 
             $jobCreated->update([

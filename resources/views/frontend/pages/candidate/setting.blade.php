@@ -623,7 +623,9 @@
                                                 <div class="row">
 
                                                     <div class="col-lg-12 mb-3">
-                                                        <x-website.map.map-warning />
+                                                        @if(config('diangraha.map_show'))
+                                                            <x-website.map.map-warning />
+                                                        @endif
                                                         @php
                                                             $map = $setting->default_map;
                                                         @endphp
@@ -675,10 +677,16 @@
                                                         'selectedStateId' => null,
                                                         'selectedCityId' => null,
                                                     ]);
+                                                    
+                                                    // Use relationship names instead of old field names
+                                                    $selectedCountry = $candidate->countryRelation ? $candidate->countryRelation->name : $candidate->country;
+                                                    $selectedState = $candidate->stateRelation ? $candidate->stateRelation->name : $candidate->region;
+                                                    $selectedCity = $candidate->cityRelation ? $candidate->cityRelation->name : $candidate->district;
+                                                    
                                                     session([
-                                                        'selectedCountryId' => $candidate->country,
-                                                        'selectedStateId' => $candidate->region,
-                                                        'selectedCityId' => $candidate->district,
+                                                        'selectedCountryId' => $selectedCountry,
+                                                        'selectedStateId' => $selectedState,
+                                                        'selectedCityId' => $selectedCity,
                                                     ]);
                                                 @endphp
                                                 @livewire('country-state-city')
@@ -1446,9 +1454,11 @@
 @section('frontend_links')
     <link rel="stylesheet" href="{{ asset('frontend') }}/assets/css/bootstrap-datepicker.min.css">
     <!-- >=>Leaflet Map<=< -->
-    <x-map.leaflet.map_links />
-    <x-map.leaflet.autocomplete_links />
-    @include('map::links')
+    @if(config('diangraha.map_show'))
+        <x-map.leaflet.map_links />
+        <x-map.leaflet.autocomplete_links />
+        @include('map::links')
+    @endif
     <style>
         .ck-editor__editable_inline {
             min-height: 300px;
@@ -1642,11 +1652,14 @@
     </script>
 
     {{-- Leaflet  --}}
-    @include('map::set-edit-leafletmap', ['lat' => $candidate->lat, 'long' => $candidate->long])
-
+    @if(config('diangraha.map_show'))
+        @include('map::set-edit-leafletmap', ['lat' => $candidate->lat, 'long' => $candidate->long])
+    @endif
 
     <!-- ============== google map ========= -->
-    <x-website.map.google-map-check />
+    @if(config('diangraha.map_show'))
+        <x-website.map.google-map-check />
+    @endif
     <script>
         function initMap() {
             var token = "{{ $setting->google_map_key }}";

@@ -210,7 +210,24 @@
                                             <span class="error invalid-feedback">{{ $message }}</span>
                                         @enderror
                                     </div>
-                                    <div class="col-lg-6 col-md-6 rt-mb-20">
+                                    <div class="col-lg-4 col-md-6 rt-mb-20">
+                                        <x-forms.label name="project_id" class="tw-text-sm tw-mb-2" />
+                                        <select
+                                            class="rt-selectactive form-control @error('project_id') is-invalid @enderror "
+                                            name="project_id">
+                                            <option value="">{{ __('Select Project') }}</option>
+                                            @foreach ($projects as $project)
+                                                <option {{ old('project_id') == $project->id ? 'selected' : '' }}
+                                                    value="{{ $project->id }}">
+                                                    {{ $project->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('project_id')
+                                            <span class="error invalid-feedback">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                    <div class="col-lg-4 col-md-6 rt-mb-20">
                                         <x-forms.label name="vacancies" :required="true" class="tw-text-sm tw-mb-2" />
                                         <input value="{{ old('vacancies', 1) }}" name="vacancies" type="text"
                                             placeholder="{{ __('vacancies') }}"
@@ -219,7 +236,7 @@
                                             <span class="error invalid-feedback">{{ $message }}</span>
                                         @enderror
                                     </div>
-                                    <div class="col-lg-6 col-md-6 rt-mb-20">
+                                    <div class="col-lg-4 col-md-6 rt-mb-20">
                                         <x-forms.label name="deadline_expired" :required="true"
                                             class="tw-text-sm tw-mb-2" />
                                         <div class="fromGroup">

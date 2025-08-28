@@ -122,8 +122,9 @@
                     </span>
                 </a>
             </li> -->
-            <!-- <li>
-                <a href="{{ route('company.plan') }}" class="{{ linkActive('company.plan') }}">
+            {{-- Plan section removed - disabling plan functionality
+            <li>
+                <a href="{{ route('company.dashboard') }}" class="{{ linkActive('company.dashboard') }}" style="display: none;">
                     <span class="button-content-wrapper tw-items-center">
                         <span class="button-icon align-icon-left tw-flex tw-items-center">
                             <i class="ph-notebook"></i>
@@ -133,7 +134,8 @@
                         </span>
                     </span>
                 </a>
-            </li> -->
+            </li>
+            --}}
             <li>
                 <a href="{{ route('company.messages') }}" class="{{ linkActive('company.messages') }}">
                     <span class="button-content-wrapper tw-items-center">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
 use App\Notifications\SendProfileVerificationDocumentSubmittedNotification;
+use App\Services\SecureImageUploadService;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
@@ -13,9 +14,11 @@ class CompanyVerifyDocuments extends Controller
     {
         try {
             $company = auth()->user()->company->load('media');
-            if (! auth()->user()->company->userPlan->plan->profile_verify) {
-                abort(403);
-            }
+            
+            // DISABLED: Plan verification check removed
+            // if (! auth()->user()->company->userPlan->plan->profile_verify) {
+            //     abort(403);
+            // }
 
             return view('frontend.pages.company.verify-documents', [
                 'company' => $company,
@@ -44,12 +47,32 @@ class CompanyVerifyDocuments extends Controller
         try {
             // validation permission
             $company = auth()->user()->company->load('media');
+            
+            // Use secure image upload validation
             $request->validate([
-                'document' => 'required|image|max:2000',
+                'document' => [
+                    'required',
+                    'file',
+                    'image',
+                    'mimes:jpg,jpeg,png,webp', // Only safe image formats
+                    'max:3072', // 3MB max for documents
+                    'dimensions:min_width=200,min_height=200,max_width=4000,max_height=4000'
+                ]
+            ], [
+                'document.required' => 'Please select a document image.',
+                'document.image' => 'The document must be an image file.',
+                'document.mimes' => 'The document must be a JPG, JPEG, PNG, or WebP file.',
+                'document.max' => 'The document size cannot exceed 3MB.',
+                'document.dimensions' => 'The document image must be between 200x200 and 4000x4000 pixels.',
             ]);
 
+            // Use secure image upload service
+            $uploadService = new \App\Services\SecureImageUploadService();
+            $filePath = $uploadService->uploadImage($request->file('document'), 'documents/verification');
+
+            // Store using media library with secure path
             $company
-                ->addMedia($request->file('document'))
+                ->addMediaFromUrl(asset($filePath))
                 ->toMediaCollection('document');
 
             // send notification to admins
@@ -63,8 +86,8 @@ class CompanyVerifyDocuments extends Controller
 
             return redirect()->back();
         } catch (\Exception $e) {
-
-            flashError('An error occurred: '.$e->getMessage());
+            \Log::error('Document upload failed: ' . $e->getMessage());
+            flashError('Document upload failed: ' . $e->getMessage());
 
             return back();
         }

@@ -5,7 +5,7 @@
     "Testimonial": true,
     "Newsletter": true,
     "Tag": true,
-    "Plan": true,
+    "Plan": false,
     "Candidate": true,
     "Contact": true,
     "Location": true,
@@ -13,7 +13,7 @@
     "Seo": true,
     "SetupGuide": true,
     "MobileApp": true,
-    "Map": true,
+    "Map": false,
     "ThemeSwitcherWidget": true
 }
 

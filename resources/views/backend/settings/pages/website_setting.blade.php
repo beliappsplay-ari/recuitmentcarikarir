@@ -68,10 +68,11 @@
                             <a class="nav-link {{ $tab_part == 'maintenance' ? 'active' : '' }}" data-toggle="tab"
                                 href="#maintenance_mode">{{ __('maintenance_mode') }}</a>
                         </li>
-                        <li class="nav-item border rounded mb-1">
+                        {{-- DISABLED: Pricing plan tab removed with payment system --}}
+                        {{-- <li class="nav-item border rounded mb-1">
                             <a class="nav-link {{ $tab_part == 'pricing_plan' ? 'active' : '' }}" data-toggle="tab"
                                 href="#pricing_plan">{{ __('pricing_plan') }}</a>
-                        </li>
+                        </li> --}}
                         <li class="nav-item border rounded mb-1">
                             <a class="nav-link {{ $tab_part == 'others' ? 'active' : '' }}" data-toggle="tab"
                                 href="#others">{{ __('others') }}</a>
@@ -863,111 +864,10 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- pricing plan --}}
-                        <div class="tab-pane {{ $tab_part == 'pricing_plan' ? 'show active' : '' }}" id="pricing_plan">
-                            <form class="form-horizontal" action="{{ route('settings.paymentupdate') }}" method="POST"
-                                enctype="multipart/form-data">
-                                @method('PUT')
-                                @csrf
-                                <div class="card">
-                                    <div class="card-header">{{ __('payment_logo') }}</div>
-                                    <div class="card-body">
-                                        <div class="row row-cols-md-3">
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo1" type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo1) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo1)
-                                                        <a href="{{ route('settings.paymentLogo.delete','payment_logo1') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo2"
-                                                        type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo2) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo2)
-                                                        <a href="{{ route('settings.paymentLogo.delete','payment_logo2') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo3"
-                                                        type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo3) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo3)
-                                                        <a href="{{ route('settings.paymentLogo.delete','payment_logo3') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo4"
-                                                        type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo4) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo4)
-                                                        <a href="{{ route('settings.paymentLogo.delete','payment_logo4') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo5"
-                                                        type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo5) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo5)
-                                                        <a href="{{ route('settings.paymentLogo.delete','payment_logo5') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="card-body">
-                                                    <input name="payment_logo6"
-                                                        type="file" class="form-control dropify"
-                                                        data-default-file="{{ asset($cms_setting->payment_logo6) }}"
-                                                        data-allowed-file-extensions='["jpg", "jpeg","png"]'>
-                                                        <p class="tw-text-gray-500 tw-text-xs tw-text-left mt-2 recommended-img-note mb-0">Recommended Image Size: 198x45</p>
-                                                        @if ($cms_setting->payment_logo6)
-                                                        <a href="{{ route('settings.aboutLogo.delete','payment_logo6') }}" onclick="return confirm('{{ __('are_you_sure') }}')" class="tw-underline">
-                                                            <small>{{ __('delete_image') }}</small>
-                                                        </a>
-                                                        @endif
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @if (userCan('setting.update'))
-                                    <div class="row mt-3 mx-auto justify-content-center">
-                                        <button type="submit" class="btn btn-success"><i class="fas fa-sync"></i>
-                                            {{ __('update') }}
-                                        </button>
-                                    </div>
-                                @endif
-                            </form>
-                        </div>
+                        {{-- DISABLED: Pricing plan content removed with payment system --}}
+                        {{-- <div class="tab-pane {{ $tab_part == 'pricing_plan' ? 'show active' : '' }}" id="pricing_plan">
+                            ... [PRICING PLAN CONTENT DISABLED] ...
+                        </div> --}}
                         {{-- others --}}
                         <div class="tab-pane {{ $tab_part == 'others' ? 'show active' : '' }}" id="others">
                             <form class="form-horizontal" action="{{ route('settings.others.update') }}" method="POST"

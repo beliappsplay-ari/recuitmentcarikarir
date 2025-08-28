@@ -378,6 +378,11 @@ class CandidateController extends Controller
             $languages = CandidateLanguage::all(['id', 'name']);
             $candidate->load('skills', 'languages', 'experiences', 'educations', 'jobRoleAlerts:id,candidate_id,job_role_id');
 
+            // Load location data for dropdown
+            $countries = \App\Models\SearchCountry::all();
+            $states = \App\Models\State::all();
+            $cities = \App\Models\City::all();
+
             return view('frontend.pages.candidate.setting', [
                 'candidate' => $candidate->load('skills', 'languages'),
                 'contact' => $contact,
@@ -389,6 +394,9 @@ class CandidateController extends Controller
                 'resumes' => $resumes,
                 'skills' => $skills,
                 'candidate_languages' => $languages,
+                'countries' => $countries,
+                'states' => $states,
+                'cities' => $cities,
             ]);
         } catch (\Exception $e) {
             flashError('An error occurred: '.$e->getMessage());

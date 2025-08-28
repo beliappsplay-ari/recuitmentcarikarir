@@ -57,5 +57,8 @@
 @endsection
 
 @section('backend_auth_script')
+    {{-- reCAPTCHA - only load when actually needed --}}
+    @if(config('captcha.active'))
     <script src='https://www.google.com/recaptcha/api.js'></script>
+    @endif
 @endsection

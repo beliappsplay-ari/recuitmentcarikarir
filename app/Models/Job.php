@@ -273,6 +273,16 @@ class Job extends Model
     }
 
     /**
+     * Get the project that owns the Job
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
+
+    /**
      * Get all of the bookmarkedCandidates for the Job
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany

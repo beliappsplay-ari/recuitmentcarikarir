@@ -4,7 +4,8 @@ namespace App\Http;
 
 use App\Http\Middleware\AutoSetCountryLanguageCurrency;
 use App\Http\Middleware\EmailVerifiedMiddleware;
-use App\Http\Middleware\HasPlanMiddleware;
+// DISABLED: HasPlanMiddleware removed with plan system
+// use App\Http\Middleware\HasPlanMiddleware;
 use App\Http\Middleware\UserActiveMiddleware;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
@@ -74,6 +75,8 @@ class Kernel extends HttpKernel
         'check_mode' => \App\Http\Middleware\CheckForAppMode::class,
         'access_limitation' => \App\Http\Middleware\AccessLimitation::class,
         'auto_set_country_language_currency' => AutoSetCountryLanguageCurrency::class,
-        'has_plan' => HasPlanMiddleware::class,
+        // DISABLED: has_plan middleware removed with plan system
+        // 'has_plan' => HasPlanMiddleware::class,
+        'secure_upload' => \App\Http\Middleware\SecureFileUploadMiddleware::class,
     ];
 }

@@ -46,6 +46,19 @@
                                             value="custom_url">{{ __('custom_url') }}</option>
                                     </select>
                                 </div>
+                                <div class="rt-ml-6 header-dropdown">
+                                    <h4 class="f-size-14 text-gray-900 m-0">
+                                        {{ __('Project') }}
+                                    </h4>
+                                    <select name="project_id" class="rt-selectactive">
+                                        <option value="">{{ __('all') }}</option>
+                                        @foreach ($projects as $project)
+                                            <option {{ request('project_id') == $project->id ? 'selected' : '' }} value="{{ $project->id }}">
+                                                {{ $project->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                                 <span class="sidebar-open-nav">
                                     <i class="ph-list"></i>
                                 </span>
@@ -56,6 +69,7 @@
                                 <thead>
                                     <tr>
                                         <th>{{ __('job') }}</th>
+                                        <th>{{ __('Project') }}</th>
                                         <th>{{ __('status') }}</th>
                                         <th>{{ __('applications') }}</th>
                                         <th>{{ __('action') }}</th>
@@ -107,6 +121,18 @@
                                                             @endif
                                                         </div>
                                                     </div>
+                                                </td>
+                                                <td>
+                                                    @if($job->project)
+                                                        <div class="text-gray-900 ft-wt-5">
+                                                            {{ $job->project->name }}
+                                                        </div>
+                                                        <div class="body-font-4 text-gray-600">
+                                                            {{ ucfirst($job->project->status) }}
+                                                        </div>
+                                                    @else
+                                                        <span class="text-gray-400">{{ __('No Project') }}</span>
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     @if ($job->status == 'active')

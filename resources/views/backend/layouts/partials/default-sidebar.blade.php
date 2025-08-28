@@ -1,5 +1,13 @@
-<aside id="sidebar" class="main-sidebar sidebar-dark-primary elevation-4">
-    <!-- Brand Logo -->
+<aside id="sidebar" class="main-sidebar sidebar-dark-primary elevation-4"                    {{-- DISABLED: Plan functionality removed --}}
+                    @if (false && Module::collections()->has('Plan') && userCan('plan.view'))
+                        <x-admin.sidebar-list :linkActive="Route::is('module.plan.index') ||
+                        Route::is('module.plan.create') ||
+                        Route::is('module.plan.edit')
+                        ? true 
+                            : false" route="module.plan.index"  path="module.plan.create" plus_icon="fa fa-plus-circle"  icon="fas fa-credit-card">
+                            {{ __('price_plan') }}
+                        </x-admin.sidebar-list>
+                    @endif-- Brand Logo -->
     <a href="{{ route('admin.dashboard') }}" class="brand-link">
         <img src="{{ $setting->favicon_image_url }}" alt="{{ __('logo') }}" class="elevation-3">
         <span class="brand-text font-weight-light">{{ config('app.name') }}</span>
@@ -16,14 +24,15 @@
                         {{ __('dashboard') }}
                     </x-admin.sidebar-list>
                     <!-- ======= Order ======== -->
-                    @if (userCan('order.view'))
+                    {{-- DISABLED: Order functionality removed with payment system --}}
+                    @if (false && userCan('order.view'))
                         <li class="nav-header">
                             {{ __('order') }}
                         </li>
-                        <x-admin.sidebar-list :linkActive="request()->routeIs('order.index') ? true : false" route="order.index" icon="fas fa-money-bill"
+                        {{-- <x-admin.sidebar-list :linkActive="request()->routeIs('order.index') ? true : false" route="order.index" icon="fas fa-money-bill"
                              path="order.index" plus_icon="" >
                             {{ __('order') }}
-                        </x-admin.sidebar-list>
+                        </x-admin.sidebar-list> --}}
                     @endif
                     <!-- ======= Company ======== -->
                     @if (userCan('company.view'))
@@ -55,6 +64,12 @@
                             ? true
                             : false" route="job.index"  path="job.create" plus_icon="fa fa-plus-circle"  icon="fas fa-briefcase">
                             {{ __('jobs') }}
+                        </x-admin.sidebar-list>
+                    @endif
+                    <!-- ======= Projects ======== -->
+                    @if (userCan('job.view'))
+                        <x-admin.sidebar-list :linkActive="Request::is('admin/projects*') ? true : false" route="admin.projects.index"  path="admin.projects.create" plus_icon="fa fa-plus-circle"  icon="fas fa-project-diagram">
+                            {{ __('Projects') }}
                         </x-admin.sidebar-list>
                     @endif
                     <!-- ======= Job Category ======== -->

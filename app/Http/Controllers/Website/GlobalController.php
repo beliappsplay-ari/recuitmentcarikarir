@@ -69,31 +69,54 @@ class GlobalController extends Controller
     }
 
     /**
-     * Ckeditor image upload
+     * Ckeditor image upload - SECURE VERSION
      *
      * @return array
      */
     public function ckeditorImageUpload(Request $request)
     {
         try {
-            if ($request->hasFile('upload')) {
-                $originName = $request->file('upload')->getClientOriginalName();
-                $fileName = pathinfo($originName, PATHINFO_FILENAME);
-                $extension = $request->file('upload')->getClientOriginalExtension();
-                $fileName = $fileName.'_'.time().'.'.$extension;
-                $request->file('upload')->move(public_path('uploads/ckeditor'), $fileName);
+            // Validate using secure image upload
+            $request->validate([
+                'upload' => [
+                    'required',
+                    'file',
+                    'image',
+                    'mimes:jpg,jpeg,png,webp', // No SVG for CKEditor
+                    'max:2048', // 2MB max
+                    'dimensions:max_width=2000,max_height=2000'
+                ]
+            ]);
 
-                $url = asset('uploads/ckeditor/'.$fileName);
+            if ($request->hasFile('upload')) {
+                // Use secure image upload service
+                $uploadService = new \App\Services\SecureImageUploadService();
+                $filePath = $uploadService->uploadImage(
+                    $request->file('upload'), 
+                    'ckeditor',
+                    ['resize' => ['width' => 1200]] // Resize large images
+                );
+
+                $url = asset($filePath);
 
                 return response()->json([
                     'uploaded' => true,
                     'url' => $url,
                 ]);
             }
-        } catch (\Exception $e) {
-            flashError('An error occurred: '.$e->getMessage());
 
-            return back();
+            return response()->json([
+                'uploaded' => false,
+                'error' => ['message' => 'No file uploaded.']
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('CKEditor image upload failed: ' . $e->getMessage());
+
+            return response()->json([
+                'uploaded' => false,
+                'error' => ['message' => $e->getMessage()]
+            ]);
         }
     }
 

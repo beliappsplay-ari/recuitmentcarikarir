@@ -28,6 +28,9 @@ class EventServiceProvider extends ServiceProvider
         JobDeleted::class => [
             JobDeleteListener::class,
         ],
+        \App\Events\ApplicationStatusChanged::class => [
+            \App\Listeners\SendApplicationStatusNotification::class,
+        ],
     ];
 
     /**

@@ -1,2616 +1,2606 @@
 {
-  "public/frontend/assets/fonts/custom/flaticon.ttf": {
-    "file": "assets/flaticon.d3c5f166.ttf",
-    "src": "public/frontend/assets/fonts/custom/flaticon.ttf"
-  },
-  "public/frontend/assets/images/flags/1x1/af.svg": {
-    "file": "assets/af.fbdda080.svg",
-    "src": "public/frontend/assets/images/flags/1x1/af.svg"
-  },
   "public/frontend/assets/images/flags/4x3/ae.svg": {
-    "file": "assets/ae.85856a24.svg",
+    "file": "assets/images/ae-85856a24.svg",
     "src": "public/frontend/assets/images/flags/4x3/ae.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ad.svg": {
-    "file": "assets/ad.ba0aebe3.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ad.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ag.svg": {
-    "file": "assets/ag.0208e40f.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ag.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ad.svg": {
-    "file": "assets/ad.06eee495.svg",
+    "file": "assets/images/ad-06eee495.svg",
     "src": "public/frontend/assets/images/flags/1x1/ad.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ad.svg": {
+    "file": "assets/images/ad-ba0aebe3.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ad.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/af.svg": {
+    "file": "assets/images/af-fbdda080.svg",
+    "src": "public/frontend/assets/images/flags/1x1/af.svg"
+  },
   "public/frontend/assets/images/flags/4x3/af.svg": {
-    "file": "assets/af.6942b668.svg",
+    "file": "assets/images/af-6942b668.svg",
     "src": "public/frontend/assets/images/flags/4x3/af.svg"
   },
   "public/frontend/assets/images/flags/1x1/ae.svg": {
-    "file": "assets/ae.f96ac8f1.svg",
+    "file": "assets/images/ae-f96ac8f1.svg",
     "src": "public/frontend/assets/images/flags/1x1/ae.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ag.svg": {
-    "file": "assets/ag.26e32e0c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ag.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ai.svg": {
-    "file": "assets/ai.492d3faf.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ai.svg"
+  "public/frontend/assets/images/flags/4x3/ag.svg": {
+    "file": "assets/images/ag-0208e40f.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ag.svg"
   },
   "public/frontend/assets/images/flags/4x3/al.svg": {
-    "file": "assets/al.32a4ddba.svg",
+    "file": "assets/images/al-32a4ddba.svg",
     "src": "public/frontend/assets/images/flags/4x3/al.svg"
   },
-  "public/frontend/assets/images/flags/1x1/al.svg": {
-    "file": "assets/al.ff37bae3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/al.svg"
+  "public/frontend/assets/images/flags/4x3/ai.svg": {
+    "file": "assets/images/ai-492d3faf.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ai.svg"
   },
   "public/frontend/assets/images/flags/1x1/ai.svg": {
-    "file": "assets/ai.ab7afe90.svg",
+    "file": "assets/images/ai-ab7afe90.svg",
     "src": "public/frontend/assets/images/flags/1x1/ai.svg"
   },
+  "public/frontend/assets/images/flags/1x1/al.svg": {
+    "file": "assets/images/al-ff37bae3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/al.svg"
+  },
   "public/frontend/assets/images/flags/4x3/am.svg": {
-    "file": "assets/am.f01a2d71.svg",
+    "file": "assets/images/am-f01a2d71.svg",
     "src": "public/frontend/assets/images/flags/4x3/am.svg"
   },
   "public/frontend/assets/images/flags/1x1/am.svg": {
-    "file": "assets/am.76ed60e4.svg",
+    "file": "assets/images/am-76ed60e4.svg",
     "src": "public/frontend/assets/images/flags/1x1/am.svg"
   },
-  "public/frontend/assets/images/flags/4x3/aq.svg": {
-    "file": "assets/aq.3a338ba9.svg",
-    "src": "public/frontend/assets/images/flags/4x3/aq.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ao.svg": {
-    "file": "assets/ao.f9115c63.svg",
+    "file": "assets/images/ao-f9115c63.svg",
     "src": "public/frontend/assets/images/flags/1x1/ao.svg"
   },
   "public/frontend/assets/images/flags/4x3/ao.svg": {
-    "file": "assets/ao.3fbd8c93.svg",
+    "file": "assets/images/ao-3fbd8c93.svg",
     "src": "public/frontend/assets/images/flags/4x3/ao.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ar.svg": {
-    "file": "assets/ar.e63f7008.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ar.svg"
+  "public/frontend/assets/images/flags/4x3/aq.svg": {
+    "file": "assets/images/aq-3a338ba9.svg",
+    "src": "public/frontend/assets/images/flags/4x3/aq.svg"
   },
   "public/frontend/assets/images/flags/4x3/ar.svg": {
-    "file": "assets/ar.a4812c5f.svg",
+    "file": "assets/images/ar-a4812c5f.svg",
     "src": "public/frontend/assets/images/flags/4x3/ar.svg"
   },
   "public/frontend/assets/images/flags/1x1/aq.svg": {
-    "file": "assets/aq.7ef95c6f.svg",
+    "file": "assets/images/aq-7ef95c6f.svg",
     "src": "public/frontend/assets/images/flags/1x1/aq.svg"
   },
+  "public/frontend/assets/images/flags/1x1/ar.svg": {
+    "file": "assets/images/ar-e63f7008.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ar.svg"
+  },
   "public/frontend/assets/images/flags/4x3/as.svg": {
-    "file": "assets/as.657c7bfe.svg",
+    "file": "assets/images/as-657c7bfe.svg",
     "src": "public/frontend/assets/images/flags/4x3/as.svg"
   },
   "public/frontend/assets/images/flags/4x3/at.svg": {
-    "file": "assets/at.f68db45e.svg",
+    "file": "assets/images/at-f68db45e.svg",
     "src": "public/frontend/assets/images/flags/4x3/at.svg"
   },
-  "public/frontend/assets/images/flags/1x1/au.svg": {
-    "file": "assets/au.1010481d.svg",
-    "src": "public/frontend/assets/images/flags/1x1/au.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/at.svg": {
-    "file": "assets/at.2e91e6e5.svg",
-    "src": "public/frontend/assets/images/flags/1x1/at.svg"
-  },
   "public/frontend/assets/images/flags/1x1/as.svg": {
-    "file": "assets/as.7792626c.svg",
+    "file": "assets/images/as-7792626c.svg",
     "src": "public/frontend/assets/images/flags/1x1/as.svg"
   },
-  "public/frontend/assets/images/flags/4x3/aw.svg": {
-    "file": "assets/aw.f8ee7ebf.svg",
-    "src": "public/frontend/assets/images/flags/4x3/aw.svg"
-  },
   "public/frontend/assets/images/flags/4x3/au.svg": {
-    "file": "assets/au.ae60c625.svg",
+    "file": "assets/images/au-ae60c625.svg",
     "src": "public/frontend/assets/images/flags/4x3/au.svg"
   },
-  "public/frontend/assets/images/flags/1x1/aw.svg": {
-    "file": "assets/aw.f7adcd83.svg",
-    "src": "public/frontend/assets/images/flags/1x1/aw.svg"
+  "public/frontend/assets/images/flags/1x1/at.svg": {
+    "file": "assets/images/at-2e91e6e5.svg",
+    "src": "public/frontend/assets/images/flags/1x1/at.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/au.svg": {
+    "file": "assets/images/au-1010481d.svg",
+    "src": "public/frontend/assets/images/flags/1x1/au.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ag.svg": {
+    "file": "assets/images/ag-26e32e0c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ag.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/aw.svg": {
+    "file": "assets/images/aw-f8ee7ebf.svg",
+    "src": "public/frontend/assets/images/flags/4x3/aw.svg"
   },
   "public/frontend/assets/images/flags/1x1/ax.svg": {
-    "file": "assets/ax.b2c1fe92.svg",
+    "file": "assets/images/ax-b2c1fe92.svg",
     "src": "public/frontend/assets/images/flags/1x1/ax.svg"
   },
-  "public/frontend/assets/images/flags/4x3/az.svg": {
-    "file": "assets/az.944a78f0.svg",
-    "src": "public/frontend/assets/images/flags/4x3/az.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/az.svg": {
-    "file": "assets/az.252c05fd.svg",
-    "src": "public/frontend/assets/images/flags/1x1/az.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/ba.svg": {
-    "file": "assets/ba.9dc26ac0.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ba.svg"
+  "public/frontend/assets/images/flags/1x1/aw.svg": {
+    "file": "assets/images/aw-f7adcd83.svg",
+    "src": "public/frontend/assets/images/flags/1x1/aw.svg"
   },
   "public/frontend/assets/images/flags/4x3/ax.svg": {
-    "file": "assets/ax.04bbfdcf.svg",
+    "file": "assets/images/ax-04bbfdcf.svg",
     "src": "public/frontend/assets/images/flags/4x3/ax.svg"
   },
+  "public/frontend/assets/images/flags/1x1/az.svg": {
+    "file": "assets/images/az-252c05fd.svg",
+    "src": "public/frontend/assets/images/flags/1x1/az.svg"
+  },
   "public/frontend/assets/images/flags/4x3/ba.svg": {
-    "file": "assets/ba.b82fc409.svg",
+    "file": "assets/images/ba-b82fc409.svg",
     "src": "public/frontend/assets/images/flags/4x3/ba.svg"
   },
+  "public/frontend/assets/images/flags/4x3/az.svg": {
+    "file": "assets/images/az-944a78f0.svg",
+    "src": "public/frontend/assets/images/flags/4x3/az.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ba.svg": {
+    "file": "assets/images/ba-9dc26ac0.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ba.svg"
+  },
   "public/frontend/assets/images/flags/4x3/bb.svg": {
-    "file": "assets/bb.174a3782.svg",
+    "file": "assets/images/bb-174a3782.svg",
     "src": "public/frontend/assets/images/flags/4x3/bb.svg"
   },
   "public/frontend/assets/images/flags/1x1/bb.svg": {
-    "file": "assets/bb.10c05fd8.svg",
+    "file": "assets/images/bb-10c05fd8.svg",
     "src": "public/frontend/assets/images/flags/1x1/bb.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bd.svg": {
-    "file": "assets/bd.15c41779.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bd.svg"
-  },
   "public/frontend/assets/images/flags/4x3/bd.svg": {
-    "file": "assets/bd.57ffcec3.svg",
+    "file": "assets/images/bd-57ffcec3.svg",
     "src": "public/frontend/assets/images/flags/4x3/bd.svg"
   },
+  "public/frontend/assets/images/flags/1x1/bd.svg": {
+    "file": "assets/images/bd-15c41779.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bd.svg"
+  },
   "public/frontend/assets/images/flags/4x3/be.svg": {
-    "file": "assets/be.ea372035.svg",
+    "file": "assets/images/be-ea372035.svg",
     "src": "public/frontend/assets/images/flags/4x3/be.svg"
   },
   "public/frontend/assets/images/flags/1x1/be.svg": {
-    "file": "assets/be.bd6902f5.svg",
+    "file": "assets/images/be-bd6902f5.svg",
     "src": "public/frontend/assets/images/flags/1x1/be.svg"
   },
-  "public/frontend/assets/images/flags/4x3/bf.svg": {
-    "file": "assets/bf.699163e6.svg",
-    "src": "public/frontend/assets/images/flags/4x3/bf.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/bg.svg": {
-    "file": "assets/bg.d161b5a6.svg",
-    "src": "public/frontend/assets/images/flags/4x3/bg.svg"
-  },
   "public/frontend/assets/images/flags/1x1/bf.svg": {
-    "file": "assets/bf.de72e8c1.svg",
+    "file": "assets/images/bf-de72e8c1.svg",
     "src": "public/frontend/assets/images/flags/1x1/bf.svg"
   },
+  "public/frontend/assets/images/flags/4x3/bg.svg": {
+    "file": "assets/images/bg-d161b5a6.svg",
+    "src": "public/frontend/assets/images/flags/4x3/bg.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/bf.svg": {
+    "file": "assets/images/bf-699163e6.svg",
+    "src": "public/frontend/assets/images/flags/4x3/bf.svg"
+  },
   "public/frontend/assets/images/flags/1x1/bg.svg": {
-    "file": "assets/bg.ee395f54.svg",
+    "file": "assets/images/bg-ee395f54.svg",
     "src": "public/frontend/assets/images/flags/1x1/bg.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bh.svg": {
-    "file": "assets/bh.dab563ee.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bh.svg"
-  },
   "public/frontend/assets/images/flags/4x3/bh.svg": {
-    "file": "assets/bh.1cb77256.svg",
+    "file": "assets/images/bh-1cb77256.svg",
     "src": "public/frontend/assets/images/flags/4x3/bh.svg"
   },
+  "public/frontend/assets/images/flags/1x1/bh.svg": {
+    "file": "assets/images/bh-dab563ee.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bh.svg"
+  },
   "public/frontend/assets/images/flags/1x1/bi.svg": {
-    "file": "assets/bi.350003c1.svg",
+    "file": "assets/images/bi-350003c1.svg",
     "src": "public/frontend/assets/images/flags/1x1/bi.svg"
   },
+  "public/frontend/assets/images/flags/4x3/bj.svg": {
+    "file": "assets/images/bj-de342020.svg",
+    "src": "public/frontend/assets/images/flags/4x3/bj.svg"
+  },
   "public/frontend/assets/images/flags/4x3/bi.svg": {
-    "file": "assets/bi.a1e8624f.svg",
+    "file": "assets/images/bi-a1e8624f.svg",
     "src": "public/frontend/assets/images/flags/4x3/bi.svg"
   },
   "public/frontend/assets/images/flags/4x3/bl.svg": {
-    "file": "assets/bl.56573c6d.svg",
+    "file": "assets/images/bl-56573c6d.svg",
     "src": "public/frontend/assets/images/flags/4x3/bl.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bj.svg": {
-    "file": "assets/bj.26681a31.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bj.svg"
-  },
   "public/frontend/assets/images/flags/1x1/bl.svg": {
-    "file": "assets/bl.312eb7aa.svg",
+    "file": "assets/images/bl-312eb7aa.svg",
     "src": "public/frontend/assets/images/flags/1x1/bl.svg"
   },
-  "public/frontend/assets/images/flags/4x3/bj.svg": {
-    "file": "assets/bj.de342020.svg",
-    "src": "public/frontend/assets/images/flags/4x3/bj.svg"
-  },
   "public/frontend/assets/images/flags/4x3/bm.svg": {
-    "file": "assets/bm.9129465d.svg",
+    "file": "assets/images/bm-9129465d.svg",
     "src": "public/frontend/assets/images/flags/4x3/bm.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bn.svg": {
-    "file": "assets/bn.e6b27a40.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bn.svg"
+  "public/frontend/assets/images/flags/1x1/bj.svg": {
+    "file": "assets/images/bj-26681a31.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bj.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/bn.svg": {
+    "file": "assets/images/bn-7335659a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/bn.svg"
   },
   "public/frontend/assets/images/flags/1x1/bm.svg": {
-    "file": "assets/bm.35971273.svg",
+    "file": "assets/images/bm-35971273.svg",
     "src": "public/frontend/assets/images/flags/1x1/bm.svg"
   },
   "public/frontend/assets/images/flags/4x3/bo.svg": {
-    "file": "assets/bo.62b99b5f.svg",
+    "file": "assets/images/bo-62b99b5f.svg",
     "src": "public/frontend/assets/images/flags/4x3/bo.svg"
   },
-  "public/frontend/assets/images/flags/4x3/bn.svg": {
-    "file": "assets/bn.7335659a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/bn.svg"
-  },
   "public/frontend/assets/images/flags/4x3/bq.svg": {
-    "file": "assets/bq.f36cf2e0.svg",
+    "file": "assets/images/bq-f36cf2e0.svg",
     "src": "public/frontend/assets/images/flags/4x3/bq.svg"
   },
-  "public/frontend/assets/images/flags/4x3/br.svg": {
-    "file": "assets/br.2ebf6dd1.svg",
-    "src": "public/frontend/assets/images/flags/4x3/br.svg"
+  "public/frontend/assets/images/flags/1x1/bn.svg": {
+    "file": "assets/images/bn-e6b27a40.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bn.svg"
   },
   "public/frontend/assets/images/flags/1x1/bq.svg": {
-    "file": "assets/bq.6b02a8a9.svg",
+    "file": "assets/images/bq-6b02a8a9.svg",
     "src": "public/frontend/assets/images/flags/1x1/bq.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bs.svg": {
-    "file": "assets/bs.ba88d97b.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bs.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/br.svg": {
-    "file": "assets/br.476bb390.svg",
-    "src": "public/frontend/assets/images/flags/1x1/br.svg"
+  "public/frontend/assets/images/flags/4x3/br.svg": {
+    "file": "assets/images/br-2ebf6dd1.svg",
+    "src": "public/frontend/assets/images/flags/4x3/br.svg"
   },
   "public/frontend/assets/images/flags/4x3/bs.svg": {
-    "file": "assets/bs.6ae62f6e.svg",
+    "file": "assets/images/bs-6ae62f6e.svg",
     "src": "public/frontend/assets/images/flags/4x3/bs.svg"
   },
+  "public/frontend/assets/images/flags/1x1/br.svg": {
+    "file": "assets/images/br-476bb390.svg",
+    "src": "public/frontend/assets/images/flags/1x1/br.svg"
+  },
   "public/frontend/assets/images/flags/1x1/bo.svg": {
-    "file": "assets/bo.35d2ed7a.svg",
+    "file": "assets/images/bo-35d2ed7a.svg",
     "src": "public/frontend/assets/images/flags/1x1/bo.svg"
   },
-  "public/frontend/assets/images/flags/4x3/bv.svg": {
-    "file": "assets/bv.3ad33ce4.svg",
-    "src": "public/frontend/assets/images/flags/4x3/bv.svg"
+  "public/frontend/assets/images/flags/1x1/bs.svg": {
+    "file": "assets/images/bs-ba88d97b.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bs.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/bv.svg": {
+    "file": "assets/images/bv-61643acd.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bv.svg"
   },
   "public/frontend/assets/images/flags/4x3/bt.svg": {
-    "file": "assets/bt.eeb45b76.svg",
+    "file": "assets/images/bt-eeb45b76.svg",
     "src": "public/frontend/assets/images/flags/4x3/bt.svg"
   },
+  "public/frontend/assets/images/flags/4x3/bv.svg": {
+    "file": "assets/images/bv-3ad33ce4.svg",
+    "src": "public/frontend/assets/images/flags/4x3/bv.svg"
+  },
   "public/frontend/assets/images/flags/1x1/bt.svg": {
-    "file": "assets/bt.0889616c.svg",
+    "file": "assets/images/bt-0889616c.svg",
     "src": "public/frontend/assets/images/flags/1x1/bt.svg"
   },
+  "public/frontend/assets/images/flags/1x1/bw.svg": {
+    "file": "assets/images/bw-bf488db6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/bw.svg"
+  },
   "public/frontend/assets/images/flags/4x3/bw.svg": {
-    "file": "assets/bw.97fba704.svg",
+    "file": "assets/images/bw-97fba704.svg",
     "src": "public/frontend/assets/images/flags/4x3/bw.svg"
   },
   "public/frontend/assets/images/flags/4x3/by.svg": {
-    "file": "assets/by.fd0ab5e5.svg",
+    "file": "assets/images/by-fd0ab5e5.svg",
     "src": "public/frontend/assets/images/flags/4x3/by.svg"
   },
-  "public/frontend/assets/images/flags/1x1/bv.svg": {
-    "file": "assets/bv.61643acd.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bv.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/bw.svg": {
-    "file": "assets/bw.bf488db6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/bw.svg"
+  "public/frontend/assets/images/flags/1x1/by.svg": {
+    "file": "assets/images/by-59edfb73.svg",
+    "src": "public/frontend/assets/images/flags/1x1/by.svg"
   },
   "public/frontend/assets/images/flags/4x3/ca.svg": {
-    "file": "assets/ca.04140f20.svg",
+    "file": "assets/images/ca-04140f20.svg",
     "src": "public/frontend/assets/images/flags/4x3/ca.svg"
   },
   "public/frontend/assets/images/flags/1x1/ca.svg": {
-    "file": "assets/ca.f98aa5c4.svg",
+    "file": "assets/images/ca-f98aa5c4.svg",
     "src": "public/frontend/assets/images/flags/1x1/ca.svg"
   },
-  "public/frontend/assets/images/flags/4x3/cc.svg": {
-    "file": "assets/cc.03006497.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cc.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/by.svg": {
-    "file": "assets/by.59edfb73.svg",
-    "src": "public/frontend/assets/images/flags/1x1/by.svg"
-  },
   "public/frontend/assets/images/flags/1x1/bz.svg": {
-    "file": "assets/bz.5345c6db.svg",
+    "file": "assets/images/bz-5345c6db.svg",
     "src": "public/frontend/assets/images/flags/1x1/bz.svg"
   },
-  "public/frontend/assets/images/flags/4x3/cd.svg": {
-    "file": "assets/cd.4d606373.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cd.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/cg.svg": {
-    "file": "assets/cg.f4dfef6c.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cg.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/cd.svg": {
-    "file": "assets/cd.17b86046.svg",
-    "src": "public/frontend/assets/images/flags/1x1/cd.svg"
+  "public/frontend/assets/images/flags/4x3/cc.svg": {
+    "file": "assets/images/cc-03006497.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cc.svg"
   },
   "public/frontend/assets/images/flags/1x1/cc.svg": {
-    "file": "assets/cc.951ce9f8.svg",
+    "file": "assets/images/cc-951ce9f8.svg",
     "src": "public/frontend/assets/images/flags/1x1/cc.svg"
   },
-  "public/frontend/assets/images/flags/4x3/cf.svg": {
-    "file": "assets/cf.d0ed4f5b.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cf.svg"
-  },
   "public/frontend/assets/images/flags/4x3/bz.svg": {
-    "file": "assets/bz.053320e9.svg",
+    "file": "assets/images/bz-053320e9.svg",
     "src": "public/frontend/assets/images/flags/4x3/bz.svg"
   },
+  "public/frontend/assets/images/flags/4x3/cd.svg": {
+    "file": "assets/images/cd-4d606373.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cd.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/cf.svg": {
+    "file": "assets/images/cf-d0ed4f5b.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cf.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/cd.svg": {
+    "file": "assets/images/cd-17b86046.svg",
+    "src": "public/frontend/assets/images/flags/1x1/cd.svg"
+  },
   "public/frontend/assets/images/flags/1x1/cf.svg": {
-    "file": "assets/cf.65f6272b.svg",
+    "file": "assets/images/cf-65f6272b.svg",
     "src": "public/frontend/assets/images/flags/1x1/cf.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ci.svg": {
-    "file": "assets/ci.ad93a3b1.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ci.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ch.svg": {
-    "file": "assets/ch.effbae27.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ch.svg"
+  "public/frontend/assets/images/flags/4x3/cg.svg": {
+    "file": "assets/images/cg-f4dfef6c.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cg.svg"
   },
   "public/frontend/assets/images/flags/1x1/cg.svg": {
-    "file": "assets/cg.7db5feb8.svg",
+    "file": "assets/images/cg-7db5feb8.svg",
     "src": "public/frontend/assets/images/flags/1x1/cg.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ch.svg": {
+    "file": "assets/images/ch-effbae27.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ch.svg"
+  },
   "public/frontend/assets/images/flags/1x1/ch.svg": {
-    "file": "assets/ch.ac6ad0e9.svg",
+    "file": "assets/images/ch-ac6ad0e9.svg",
     "src": "public/frontend/assets/images/flags/1x1/ch.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ck.svg": {
-    "file": "assets/ck.8e0e3378.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ck.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ci.svg": {
-    "file": "assets/ci.490d683b.svg",
+    "file": "assets/images/ci-490d683b.svg",
     "src": "public/frontend/assets/images/flags/1x1/ci.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ci.svg": {
+    "file": "assets/images/ci-ad93a3b1.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ci.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ck.svg": {
+    "file": "assets/images/ck-8e0e3378.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ck.svg"
+  },
   "public/frontend/assets/images/flags/4x3/cl.svg": {
-    "file": "assets/cl.3df5f9b5.svg",
+    "file": "assets/images/cl-3df5f9b5.svg",
     "src": "public/frontend/assets/images/flags/4x3/cl.svg"
   },
-  "public/frontend/assets/images/flags/4x3/cn.svg": {
-    "file": "assets/cn.5056752a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cn.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/cm.svg": {
-    "file": "assets/cm.b7a6c00b.svg",
-    "src": "public/frontend/assets/images/flags/1x1/cm.svg"
+  "public/frontend/assets/images/flags/1x1/ck.svg": {
+    "file": "assets/images/ck-c36a25f6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ck.svg"
   },
   "public/frontend/assets/images/flags/1x1/cl.svg": {
-    "file": "assets/cl.e68450ae.svg",
+    "file": "assets/images/cl-e68450ae.svg",
     "src": "public/frontend/assets/images/flags/1x1/cl.svg"
   },
   "public/frontend/assets/images/flags/4x3/cm.svg": {
-    "file": "assets/cm.6a36f6ee.svg",
+    "file": "assets/images/cm-6a36f6ee.svg",
     "src": "public/frontend/assets/images/flags/4x3/cm.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ck.svg": {
-    "file": "assets/ck.c36a25f6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ck.svg"
+  "public/frontend/assets/images/flags/1x1/cm.svg": {
+    "file": "assets/images/cm-b7a6c00b.svg",
+    "src": "public/frontend/assets/images/flags/1x1/cm.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/cn.svg": {
+    "file": "assets/images/cn-5056752a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cn.svg"
   },
   "public/frontend/assets/images/flags/1x1/cn.svg": {
-    "file": "assets/cn.d754a55c.svg",
+    "file": "assets/images/cn-d754a55c.svg",
     "src": "public/frontend/assets/images/flags/1x1/cn.svg"
   },
   "public/frontend/assets/images/flags/1x1/co.svg": {
-    "file": "assets/co.bb9c71af.svg",
+    "file": "assets/images/co-bb9c71af.svg",
     "src": "public/frontend/assets/images/flags/1x1/co.svg"
   },
+  "public/frontend/assets/images/flags/4x3/co.svg": {
+    "file": "assets/images/co-0b73af67.svg",
+    "src": "public/frontend/assets/images/flags/4x3/co.svg"
+  },
   "public/frontend/assets/images/flags/4x3/cr.svg": {
-    "file": "assets/cr.2e847fcc.svg",
+    "file": "assets/images/cr-2e847fcc.svg",
     "src": "public/frontend/assets/images/flags/4x3/cr.svg"
   },
   "public/frontend/assets/images/flags/1x1/cr.svg": {
-    "file": "assets/cr.f3bf37d4.svg",
+    "file": "assets/images/cr-f3bf37d4.svg",
     "src": "public/frontend/assets/images/flags/1x1/cr.svg"
   },
-  "public/frontend/assets/images/flags/4x3/co.svg": {
-    "file": "assets/co.0b73af67.svg",
-    "src": "public/frontend/assets/images/flags/4x3/co.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/cw.svg": {
-    "file": "assets/cw.c7e1f868.svg",
-    "src": "public/frontend/assets/images/flags/4x3/cw.svg"
-  },
   "public/frontend/assets/images/flags/4x3/cu.svg": {
-    "file": "assets/cu.0008c4d4.svg",
+    "file": "assets/images/cu-0008c4d4.svg",
     "src": "public/frontend/assets/images/flags/4x3/cu.svg"
   },
   "public/frontend/assets/images/flags/1x1/cu.svg": {
-    "file": "assets/cu.cd9eaff0.svg",
+    "file": "assets/images/cu-cd9eaff0.svg",
     "src": "public/frontend/assets/images/flags/1x1/cu.svg"
   },
-  "public/frontend/assets/images/flags/1x1/cv.svg": {
-    "file": "assets/cv.0f9b5a88.svg",
-    "src": "public/frontend/assets/images/flags/1x1/cv.svg"
-  },
   "public/frontend/assets/images/flags/4x3/cv.svg": {
-    "file": "assets/cv.7c6190b8.svg",
+    "file": "assets/images/cv-7c6190b8.svg",
     "src": "public/frontend/assets/images/flags/4x3/cv.svg"
   },
+  "public/frontend/assets/images/flags/4x3/cw.svg": {
+    "file": "assets/images/cw-c7e1f868.svg",
+    "src": "public/frontend/assets/images/flags/4x3/cw.svg"
+  },
   "public/frontend/assets/images/flags/1x1/cw.svg": {
-    "file": "assets/cw.ce256896.svg",
+    "file": "assets/images/cw-ce256896.svg",
     "src": "public/frontend/assets/images/flags/1x1/cw.svg"
   },
+  "public/frontend/assets/images/flags/1x1/cx.svg": {
+    "file": "assets/images/cx-8bdb063c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/cx.svg"
+  },
   "public/frontend/assets/images/flags/4x3/cx.svg": {
-    "file": "assets/cx.abb6330d.svg",
+    "file": "assets/images/cx-abb6330d.svg",
     "src": "public/frontend/assets/images/flags/4x3/cx.svg"
   },
   "public/frontend/assets/images/flags/4x3/cy.svg": {
-    "file": "assets/cy.516d3e09.svg",
+    "file": "assets/images/cy-516d3e09.svg",
     "src": "public/frontend/assets/images/flags/4x3/cy.svg"
   },
   "public/frontend/assets/images/flags/4x3/cz.svg": {
-    "file": "assets/cz.5f94f95a.svg",
+    "file": "assets/images/cz-5f94f95a.svg",
     "src": "public/frontend/assets/images/flags/4x3/cz.svg"
   },
-  "public/frontend/assets/images/flags/1x1/cx.svg": {
-    "file": "assets/cx.8bdb063c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/cx.svg"
-  },
   "public/frontend/assets/images/flags/1x1/cy.svg": {
-    "file": "assets/cy.006e42fc.svg",
+    "file": "assets/images/cy-006e42fc.svg",
     "src": "public/frontend/assets/images/flags/1x1/cy.svg"
   },
-  "public/frontend/assets/images/flags/1x1/dj.svg": {
-    "file": "assets/dj.ad0116e7.svg",
-    "src": "public/frontend/assets/images/flags/1x1/dj.svg"
+  "public/frontend/assets/images/flags/1x1/cv.svg": {
+    "file": "assets/images/cv-0f9b5a88.svg",
+    "src": "public/frontend/assets/images/flags/1x1/cv.svg"
   },
   "public/frontend/assets/images/flags/1x1/cz.svg": {
-    "file": "assets/cz.e7d98d2e.svg",
+    "file": "assets/images/cz-e7d98d2e.svg",
     "src": "public/frontend/assets/images/flags/1x1/cz.svg"
   },
-  "public/frontend/assets/images/flags/4x3/dk.svg": {
-    "file": "assets/dk.edf424a2.svg",
-    "src": "public/frontend/assets/images/flags/4x3/dk.svg"
-  },
   "public/frontend/assets/images/flags/4x3/de.svg": {
-    "file": "assets/de.ffc64b3d.svg",
+    "file": "assets/images/de-ffc64b3d.svg",
     "src": "public/frontend/assets/images/flags/4x3/de.svg"
   },
   "public/frontend/assets/images/flags/1x1/de.svg": {
-    "file": "assets/de.019877c7.svg",
+    "file": "assets/images/de-019877c7.svg",
     "src": "public/frontend/assets/images/flags/1x1/de.svg"
   },
-  "public/frontend/assets/images/flags/4x3/dj.svg": {
-    "file": "assets/dj.4a7c1967.svg",
-    "src": "public/frontend/assets/images/flags/4x3/dj.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/dm.svg": {
-    "file": "assets/dm.78e13d33.svg",
-    "src": "public/frontend/assets/images/flags/4x3/dm.svg"
+  "public/frontend/assets/images/flags/1x1/dj.svg": {
+    "file": "assets/images/dj-ad0116e7.svg",
+    "src": "public/frontend/assets/images/flags/1x1/dj.svg"
   },
   "public/frontend/assets/images/flags/1x1/dk.svg": {
-    "file": "assets/dk.5b20e142.svg",
+    "file": "assets/images/dk-5b20e142.svg",
     "src": "public/frontend/assets/images/flags/1x1/dk.svg"
   },
+  "public/frontend/assets/images/flags/4x3/dj.svg": {
+    "file": "assets/images/dj-4a7c1967.svg",
+    "src": "public/frontend/assets/images/flags/4x3/dj.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/dk.svg": {
+    "file": "assets/images/dk-edf424a2.svg",
+    "src": "public/frontend/assets/images/flags/4x3/dk.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/dm.svg": {
+    "file": "assets/images/dm-78e13d33.svg",
+    "src": "public/frontend/assets/images/flags/4x3/dm.svg"
+  },
   "public/frontend/assets/images/flags/1x1/dm.svg": {
-    "file": "assets/dm.d9c4e93b.svg",
+    "file": "assets/images/dm-d9c4e93b.svg",
     "src": "public/frontend/assets/images/flags/1x1/dm.svg"
   },
   "public/frontend/assets/images/flags/4x3/dz.svg": {
-    "file": "assets/dz.8f698b5c.svg",
+    "file": "assets/images/dz-8f698b5c.svg",
     "src": "public/frontend/assets/images/flags/4x3/dz.svg"
   },
   "public/frontend/assets/images/flags/4x3/do.svg": {
-    "file": "assets/do.c627a309.svg",
+    "file": "assets/images/do-c627a309.svg",
     "src": "public/frontend/assets/images/flags/4x3/do.svg"
   },
   "public/frontend/assets/images/flags/1x1/dz.svg": {
-    "file": "assets/dz.cb0eae2c.svg",
+    "file": "assets/images/dz-cb0eae2c.svg",
     "src": "public/frontend/assets/images/flags/1x1/dz.svg"
   },
   "public/frontend/assets/images/flags/1x1/ec.svg": {
-    "file": "assets/ec.caab2a89.svg",
+    "file": "assets/images/ec-caab2a89.svg",
     "src": "public/frontend/assets/images/flags/1x1/ec.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ee.svg": {
-    "file": "assets/ee.39ddc235.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ee.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ec.svg": {
-    "file": "assets/ec.6b20422b.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ec.svg"
-  },
   "public/frontend/assets/images/flags/4x3/ee.svg": {
-    "file": "assets/ee.9cf3530a.svg",
+    "file": "assets/images/ee-9cf3530a.svg",
     "src": "public/frontend/assets/images/flags/4x3/ee.svg"
   },
-  "public/frontend/assets/images/flags/4x3/eh.svg": {
-    "file": "assets/eh.7b025395.svg",
-    "src": "public/frontend/assets/images/flags/4x3/eh.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/er.svg": {
-    "file": "assets/er.9fed936e.svg",
-    "src": "public/frontend/assets/images/flags/4x3/er.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/do.svg": {
-    "file": "assets/do.7391f43c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/do.svg"
-  },
   "public/frontend/assets/images/flags/4x3/eg.svg": {
-    "file": "assets/eg.ce981858.svg",
+    "file": "assets/images/eg-ce981858.svg",
     "src": "public/frontend/assets/images/flags/4x3/eg.svg"
   },
   "public/frontend/assets/images/flags/1x1/eg.svg": {
-    "file": "assets/eg.a257194f.svg",
+    "file": "assets/images/eg-a257194f.svg",
     "src": "public/frontend/assets/images/flags/1x1/eg.svg"
   },
+  "public/frontend/assets/images/flags/4x3/eh.svg": {
+    "file": "assets/images/eh-7b025395.svg",
+    "src": "public/frontend/assets/images/flags/4x3/eh.svg"
+  },
   "public/frontend/assets/images/flags/1x1/eh.svg": {
-    "file": "assets/eh.ee827cf9.svg",
+    "file": "assets/images/eh-ee827cf9.svg",
     "src": "public/frontend/assets/images/flags/1x1/eh.svg"
   },
-  "public/frontend/assets/images/flags/1x1/et.svg": {
-    "file": "assets/et.3e4d2409.svg",
-    "src": "public/frontend/assets/images/flags/1x1/et.svg"
+  "public/frontend/assets/images/flags/4x3/ec.svg": {
+    "file": "assets/images/ec-6b20422b.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ec.svg"
   },
   "public/frontend/assets/images/flags/1x1/er.svg": {
-    "file": "assets/er.8b382057.svg",
+    "file": "assets/images/er-8b382057.svg",
     "src": "public/frontend/assets/images/flags/1x1/er.svg"
   },
-  "public/frontend/assets/images/flags/4x3/es.svg": {
-    "file": "assets/es.99142004.svg",
-    "src": "public/frontend/assets/images/flags/4x3/es.svg"
+  "public/frontend/assets/images/flags/4x3/er.svg": {
+    "file": "assets/images/er-9fed936e.svg",
+    "src": "public/frontend/assets/images/flags/4x3/er.svg"
   },
-  "public/frontend/assets/images/flags/1x1/fi.svg": {
-    "file": "assets/fi.391ecb43.svg",
-    "src": "public/frontend/assets/images/flags/1x1/fi.svg"
+  "public/frontend/assets/images/flags/1x1/ee.svg": {
+    "file": "assets/images/ee-39ddc235.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ee.svg"
   },
   "public/frontend/assets/images/flags/4x3/et.svg": {
-    "file": "assets/et.e14910bd.svg",
+    "file": "assets/images/et-e14910bd.svg",
     "src": "public/frontend/assets/images/flags/4x3/et.svg"
   },
-  "public/frontend/assets/images/flags/1x1/es.svg": {
-    "file": "assets/es.62d33b4e.svg",
-    "src": "public/frontend/assets/images/flags/1x1/es.svg"
-  },
   "public/frontend/assets/images/flags/4x3/fi.svg": {
-    "file": "assets/fi.7dd013f0.svg",
+    "file": "assets/images/fi-7dd013f0.svg",
     "src": "public/frontend/assets/images/flags/4x3/fi.svg"
   },
-  "public/frontend/assets/images/flags/4x3/fk.svg": {
-    "file": "assets/fk.b30227bc.svg",
-    "src": "public/frontend/assets/images/flags/4x3/fk.svg"
+  "public/frontend/assets/images/flags/1x1/et.svg": {
+    "file": "assets/images/et-3e4d2409.svg",
+    "src": "public/frontend/assets/images/flags/1x1/et.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/fi.svg": {
+    "file": "assets/images/fi-391ecb43.svg",
+    "src": "public/frontend/assets/images/flags/1x1/fi.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/es.svg": {
+    "file": "assets/images/es-99142004.svg",
+    "src": "public/frontend/assets/images/flags/4x3/es.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/do.svg": {
+    "file": "assets/images/do-7391f43c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/do.svg"
   },
   "public/frontend/assets/images/flags/4x3/fj.svg": {
-    "file": "assets/fj.03610e70.svg",
+    "file": "assets/images/fj-03610e70.svg",
     "src": "public/frontend/assets/images/flags/4x3/fj.svg"
   },
-  "public/frontend/assets/images/flags/4x3/fm.svg": {
-    "file": "assets/fm.ad7a8193.svg",
-    "src": "public/frontend/assets/images/flags/4x3/fm.svg"
-  },
   "public/frontend/assets/images/flags/1x1/fj.svg": {
-    "file": "assets/fj.13acdaa3.svg",
+    "file": "assets/images/fj-13acdaa3.svg",
     "src": "public/frontend/assets/images/flags/1x1/fj.svg"
   },
-  "public/frontend/assets/images/flags/4x3/fo.svg": {
-    "file": "assets/fo.5b0bef41.svg",
-    "src": "public/frontend/assets/images/flags/4x3/fo.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/fm.svg": {
-    "file": "assets/fm.10c758e8.svg",
-    "src": "public/frontend/assets/images/flags/1x1/fm.svg"
-  },
   "public/frontend/assets/images/flags/1x1/fk.svg": {
-    "file": "assets/fk.c04eb13e.svg",
+    "file": "assets/images/fk-c04eb13e.svg",
     "src": "public/frontend/assets/images/flags/1x1/fk.svg"
   },
+  "public/frontend/assets/images/flags/1x1/fm.svg": {
+    "file": "assets/images/fm-10c758e8.svg",
+    "src": "public/frontend/assets/images/flags/1x1/fm.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/fm.svg": {
+    "file": "assets/images/fm-ad7a8193.svg",
+    "src": "public/frontend/assets/images/flags/4x3/fm.svg"
+  },
   "public/frontend/assets/images/flags/1x1/fo.svg": {
-    "file": "assets/fo.c317b794.svg",
+    "file": "assets/images/fo-c317b794.svg",
     "src": "public/frontend/assets/images/flags/1x1/fo.svg"
   },
+  "public/frontend/assets/images/flags/4x3/fo.svg": {
+    "file": "assets/images/fo-5b0bef41.svg",
+    "src": "public/frontend/assets/images/flags/4x3/fo.svg"
+  },
   "public/frontend/assets/images/flags/1x1/fr.svg": {
-    "file": "assets/fr.50af38c1.svg",
+    "file": "assets/images/fr-50af38c1.svg",
     "src": "public/frontend/assets/images/flags/1x1/fr.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gb.svg": {
-    "file": "assets/gb.391d363d.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gb.svg"
+  "public/frontend/assets/images/flags/4x3/fr.svg": {
+    "file": "assets/images/fr-6a273def.svg",
+    "src": "public/frontend/assets/images/flags/4x3/fr.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/es.svg": {
+    "file": "assets/images/es-62d33b4e.svg",
+    "src": "public/frontend/assets/images/flags/1x1/es.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/fk.svg": {
+    "file": "assets/images/fk-b30227bc.svg",
+    "src": "public/frontend/assets/images/flags/4x3/fk.svg"
   },
   "public/frontend/assets/images/flags/1x1/ga.svg": {
-    "file": "assets/ga.427b2d83.svg",
+    "file": "assets/images/ga-427b2d83.svg",
     "src": "public/frontend/assets/images/flags/1x1/ga.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ge.svg": {
-    "file": "assets/ge.9af09347.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ge.svg"
+  "public/frontend/assets/images/flags/4x3/ga.svg": {
+    "file": "assets/images/ga-ad40ff8e.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ga.svg"
   },
   "public/frontend/assets/images/flags/1x1/gb.svg": {
-    "file": "assets/gb.2060fd6f.svg",
+    "file": "assets/images/gb-2060fd6f.svg",
     "src": "public/frontend/assets/images/flags/1x1/gb.svg"
   },
   "public/frontend/assets/images/flags/1x1/gd.svg": {
-    "file": "assets/gd.f73c8433.svg",
+    "file": "assets/images/gd-f73c8433.svg",
     "src": "public/frontend/assets/images/flags/1x1/gd.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ge.svg": {
-    "file": "assets/ge.21db182c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ge.svg"
+  "public/frontend/assets/images/flags/4x3/ge.svg": {
+    "file": "assets/images/ge-9af09347.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ge.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gb.svg": {
+    "file": "assets/images/gb-391d363d.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gb.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gd.svg": {
+    "file": "assets/images/gd-4c820c84.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gd.svg"
   },
   "public/frontend/assets/images/flags/1x1/gf.svg": {
-    "file": "assets/gf.002b6f33.svg",
+    "file": "assets/images/gf-002b6f33.svg",
     "src": "public/frontend/assets/images/flags/1x1/gf.svg"
   },
+  "public/frontend/assets/images/flags/1x1/ge.svg": {
+    "file": "assets/images/ge-21db182c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ge.svg"
+  },
   "public/frontend/assets/images/flags/4x3/gf.svg": {
-    "file": "assets/gf.381b56c0.svg",
+    "file": "assets/images/gf-381b56c0.svg",
     "src": "public/frontend/assets/images/flags/4x3/gf.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gi.svg": {
-    "file": "assets/gi.9a976900.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gi.svg"
+  "public/frontend/assets/images/flags/4x3/gh.svg": {
+    "file": "assets/images/gh-49baee8e.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gh.svg"
   },
   "public/frontend/assets/images/flags/4x3/gg.svg": {
-    "file": "assets/gg.d6cd82a5.svg",
+    "file": "assets/images/gg-d6cd82a5.svg",
     "src": "public/frontend/assets/images/flags/4x3/gg.svg"
   },
   "public/frontend/assets/images/flags/1x1/gg.svg": {
-    "file": "assets/gg.e3d7433b.svg",
+    "file": "assets/images/gg-e3d7433b.svg",
     "src": "public/frontend/assets/images/flags/1x1/gg.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ga.svg": {
-    "file": "assets/ga.ad40ff8e.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ga.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/gh.svg": {
-    "file": "assets/gh.49baee8e.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gh.svg"
-  },
   "public/frontend/assets/images/flags/1x1/gh.svg": {
-    "file": "assets/gh.d099df2b.svg",
+    "file": "assets/images/gh-d099df2b.svg",
     "src": "public/frontend/assets/images/flags/1x1/gh.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gi.svg": {
-    "file": "assets/gi.f719ddb4.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gi.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gm.svg": {
-    "file": "assets/gm.d483c71c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gm.svg"
+  "public/frontend/assets/images/flags/4x3/gi.svg": {
+    "file": "assets/images/gi-9a976900.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gi.svg"
   },
   "public/frontend/assets/images/flags/4x3/gl.svg": {
-    "file": "assets/gl.264aba05.svg",
+    "file": "assets/images/gl-264aba05.svg",
     "src": "public/frontend/assets/images/flags/4x3/gl.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gi.svg": {
+    "file": "assets/images/gi-f719ddb4.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gi.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gm.svg": {
+    "file": "assets/images/gm-debe62c9.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gm.svg"
+  },
   "public/frontend/assets/images/flags/1x1/gl.svg": {
-    "file": "assets/gl.52339138.svg",
+    "file": "assets/images/gl-52339138.svg",
     "src": "public/frontend/assets/images/flags/1x1/gl.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gp.svg": {
-    "file": "assets/gp.167415e5.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gp.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gn.svg": {
-    "file": "assets/gn.6869cae3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gn.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/gn.svg": {
-    "file": "assets/gn.7e882fbb.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gn.svg"
+  "public/frontend/assets/images/flags/1x1/gm.svg": {
+    "file": "assets/images/gm-d483c71c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gm.svg"
   },
   "public/frontend/assets/images/flags/4x3/gp.svg": {
-    "file": "assets/gp.cf71bed0.svg",
+    "file": "assets/images/gp-cf71bed0.svg",
     "src": "public/frontend/assets/images/flags/4x3/gp.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gp.svg": {
+    "file": "assets/images/gp-167415e5.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gp.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gn.svg": {
+    "file": "assets/images/gn-7e882fbb.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gn.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/gn.svg": {
+    "file": "assets/images/gn-6869cae3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gn.svg"
+  },
   "public/frontend/assets/images/flags/4x3/gq.svg": {
-    "file": "assets/gq.5be3787c.svg",
+    "file": "assets/images/gq-5be3787c.svg",
     "src": "public/frontend/assets/images/flags/4x3/gq.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gr.svg": {
-    "file": "assets/gr.28480c77.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gr.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gq.svg": {
-    "file": "assets/gq.30d65522.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gq.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/gd.svg": {
-    "file": "assets/gd.4c820c84.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gd.svg"
-  },
   "public/frontend/assets/images/flags/4x3/gr.svg": {
-    "file": "assets/gr.17ae578c.svg",
+    "file": "assets/images/gr-17ae578c.svg",
     "src": "public/frontend/assets/images/flags/4x3/gr.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gq.svg": {
+    "file": "assets/images/gq-30d65522.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gq.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/gr.svg": {
+    "file": "assets/images/gr-28480c77.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gr.svg"
+  },
   "public/frontend/assets/images/flags/4x3/gs.svg": {
-    "file": "assets/gs.341c1936.svg",
+    "file": "assets/images/gs-341c1936.svg",
     "src": "public/frontend/assets/images/flags/4x3/gs.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gt.svg": {
-    "file": "assets/gt.6e736547.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gt.svg"
-  },
   "public/frontend/assets/images/flags/1x1/gs.svg": {
-    "file": "assets/gs.543a386f.svg",
+    "file": "assets/images/gs-543a386f.svg",
     "src": "public/frontend/assets/images/flags/1x1/gs.svg"
   },
   "public/frontend/assets/images/flags/4x3/gt.svg": {
-    "file": "assets/gt.e08e6db9.svg",
+    "file": "assets/images/gt-e08e6db9.svg",
     "src": "public/frontend/assets/images/flags/4x3/gt.svg"
   },
   "public/frontend/assets/images/flags/4x3/gu.svg": {
-    "file": "assets/gu.6ebeb63e.svg",
+    "file": "assets/images/gu-6ebeb63e.svg",
     "src": "public/frontend/assets/images/flags/4x3/gu.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gm.svg": {
-    "file": "assets/gm.debe62c9.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gm.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/gy.svg": {
-    "file": "assets/gy.ebf6b2ae.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gy.svg"
-  },
   "public/frontend/assets/images/flags/1x1/gu.svg": {
-    "file": "assets/gu.dee4e7a3.svg",
+    "file": "assets/images/gu-dee4e7a3.svg",
     "src": "public/frontend/assets/images/flags/1x1/gu.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gw.svg": {
-    "file": "assets/gw.14ef2abc.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gw.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/hm.svg": {
-    "file": "assets/hm.41a3c78a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/hm.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gy.svg": {
-    "file": "assets/gy.6c4a695c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gy.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/fr.svg": {
-    "file": "assets/fr.6a273def.svg",
-    "src": "public/frontend/assets/images/flags/4x3/fr.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gw.svg": {
-    "file": "assets/gw.c1488852.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gw.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/hm.svg": {
-    "file": "assets/hm.70a23e57.svg",
-    "src": "public/frontend/assets/images/flags/1x1/hm.svg"
-  },
   "public/frontend/assets/images/flags/1x1/hk.svg": {
-    "file": "assets/hk.a1289720.svg",
+    "file": "assets/images/hk-a1289720.svg",
     "src": "public/frontend/assets/images/flags/1x1/hk.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gt.svg": {
+    "file": "assets/images/gt-6e736547.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gt.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/gw.svg": {
+    "file": "assets/images/gw-c1488852.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gw.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/gy.svg": {
+    "file": "assets/images/gy-6c4a695c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gy.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gw.svg": {
+    "file": "assets/images/gw-14ef2abc.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gw.svg"
+  },
   "public/frontend/assets/images/flags/4x3/hk.svg": {
-    "file": "assets/hk.f2da0e4d.svg",
+    "file": "assets/images/hk-f2da0e4d.svg",
     "src": "public/frontend/assets/images/flags/4x3/hk.svg"
   },
-  "public/frontend/assets/images/flags/1x1/hn.svg": {
-    "file": "assets/hn.47b2bb12.svg",
-    "src": "public/frontend/assets/images/flags/1x1/hn.svg"
+  "public/frontend/assets/images/flags/1x1/hm.svg": {
+    "file": "assets/images/hm-70a23e57.svg",
+    "src": "public/frontend/assets/images/flags/1x1/hm.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/hm.svg": {
+    "file": "assets/images/hm-41a3c78a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/hm.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gy.svg": {
+    "file": "assets/images/gy-ebf6b2ae.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gy.svg"
   },
   "public/frontend/assets/images/flags/4x3/hn.svg": {
-    "file": "assets/hn.7ca52700.svg",
+    "file": "assets/images/hn-7ca52700.svg",
     "src": "public/frontend/assets/images/flags/4x3/hn.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ht.svg": {
-    "file": "assets/ht.f13596b6.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ht.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/hu.svg": {
-    "file": "assets/hu.85b2a179.svg",
-    "src": "public/frontend/assets/images/flags/4x3/hu.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/hr.svg": {
-    "file": "assets/hr.fc9efad3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/hr.svg"
+  "public/frontend/assets/images/flags/1x1/hn.svg": {
+    "file": "assets/images/hn-47b2bb12.svg",
+    "src": "public/frontend/assets/images/flags/1x1/hn.svg"
   },
   "public/frontend/assets/images/flags/4x3/hr.svg": {
-    "file": "assets/hr.86c1c119.svg",
+    "file": "assets/images/hr-86c1c119.svg",
     "src": "public/frontend/assets/images/flags/4x3/hr.svg"
   },
+  "public/frontend/assets/images/flags/1x1/hr.svg": {
+    "file": "assets/images/hr-fc9efad3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/hr.svg"
+  },
   "public/frontend/assets/images/flags/1x1/ht.svg": {
-    "file": "assets/ht.c64e55bb.svg",
+    "file": "assets/images/ht-c64e55bb.svg",
     "src": "public/frontend/assets/images/flags/1x1/ht.svg"
   },
-  "public/frontend/assets/images/flags/1x1/id.svg": {
-    "file": "assets/id.41cd773a.svg",
-    "src": "public/frontend/assets/images/flags/1x1/id.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/ie.svg": {
-    "file": "assets/ie.b1d4bcfb.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ie.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/hu.svg": {
-    "file": "assets/hu.713a22cb.svg",
-    "src": "public/frontend/assets/images/flags/1x1/hu.svg"
-  },
   "public/frontend/assets/images/flags/4x3/id.svg": {
-    "file": "assets/id.1c9f8f67.svg",
+    "file": "assets/images/id-1c9f8f67.svg",
     "src": "public/frontend/assets/images/flags/4x3/id.svg"
   },
-  "public/frontend/assets/images/flags/4x3/il.svg": {
-    "file": "assets/il.ba450783.svg",
-    "src": "public/frontend/assets/images/flags/4x3/il.svg"
+  "public/frontend/assets/images/flags/1x1/hu.svg": {
+    "file": "assets/images/hu-713a22cb.svg",
+    "src": "public/frontend/assets/images/flags/1x1/hu.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/id.svg": {
+    "file": "assets/images/id-41cd773a.svg",
+    "src": "public/frontend/assets/images/flags/1x1/id.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ie.svg": {
+    "file": "assets/images/ie-d2bc890d.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ie.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ie.svg": {
+    "file": "assets/images/ie-b1d4bcfb.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ie.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/hu.svg": {
+    "file": "assets/images/hu-85b2a179.svg",
+    "src": "public/frontend/assets/images/flags/4x3/hu.svg"
   },
   "public/frontend/assets/images/flags/1x1/il.svg": {
-    "file": "assets/il.16056853.svg",
+    "file": "assets/images/il-16056853.svg",
     "src": "public/frontend/assets/images/flags/1x1/il.svg"
   },
   "public/frontend/assets/images/flags/4x3/im.svg": {
-    "file": "assets/im.779a772e.svg",
+    "file": "assets/images/im-779a772e.svg",
     "src": "public/frontend/assets/images/flags/4x3/im.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ie.svg": {
-    "file": "assets/ie.d2bc890d.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ie.svg"
-  },
   "public/frontend/assets/images/flags/1x1/im.svg": {
-    "file": "assets/im.fbf33f74.svg",
+    "file": "assets/images/im-fbf33f74.svg",
     "src": "public/frontend/assets/images/flags/1x1/im.svg"
   },
-  "public/frontend/assets/images/flags/1x1/io.svg": {
-    "file": "assets/io.dbada08e.svg",
-    "src": "public/frontend/assets/images/flags/1x1/io.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/in.svg": {
-    "file": "assets/in.d5a7b107.svg",
-    "src": "public/frontend/assets/images/flags/1x1/in.svg"
-  },
   "public/frontend/assets/images/flags/4x3/in.svg": {
-    "file": "assets/in.f84909e8.svg",
+    "file": "assets/images/in-f84909e8.svg",
     "src": "public/frontend/assets/images/flags/4x3/in.svg"
   },
-  "public/frontend/assets/images/flags/4x3/io.svg": {
-    "file": "assets/io.ec4add52.svg",
-    "src": "public/frontend/assets/images/flags/4x3/io.svg"
-  },
   "public/frontend/assets/images/flags/4x3/iq.svg": {
-    "file": "assets/iq.20c8101e.svg",
+    "file": "assets/images/iq-20c8101e.svg",
     "src": "public/frontend/assets/images/flags/4x3/iq.svg"
   },
-  "public/frontend/assets/images/flags/4x3/is.svg": {
-    "file": "assets/is.c8aadc5a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/is.svg"
+  "public/frontend/assets/images/flags/1x1/in.svg": {
+    "file": "assets/images/in-d5a7b107.svg",
+    "src": "public/frontend/assets/images/flags/1x1/in.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ht.svg": {
+    "file": "assets/images/ht-f13596b6.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ht.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/il.svg": {
+    "file": "assets/images/il-ba450783.svg",
+    "src": "public/frontend/assets/images/flags/4x3/il.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/io.svg": {
+    "file": "assets/images/io-dbada08e.svg",
+    "src": "public/frontend/assets/images/flags/1x1/io.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/io.svg": {
+    "file": "assets/images/io-ec4add52.svg",
+    "src": "public/frontend/assets/images/flags/4x3/io.svg"
   },
   "public/frontend/assets/images/flags/1x1/iq.svg": {
-    "file": "assets/iq.a37a96db.svg",
+    "file": "assets/images/iq-a37a96db.svg",
     "src": "public/frontend/assets/images/flags/1x1/iq.svg"
   },
+  "public/frontend/assets/images/flags/1x1/ir.svg": {
+    "file": "assets/images/ir-77e7b712.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ir.svg"
+  },
   "public/frontend/assets/images/flags/1x1/is.svg": {
-    "file": "assets/is.8f5bfa8e.svg",
+    "file": "assets/images/is-8f5bfa8e.svg",
     "src": "public/frontend/assets/images/flags/1x1/is.svg"
   },
   "public/frontend/assets/images/flags/4x3/ir.svg": {
-    "file": "assets/ir.3669c43a.svg",
+    "file": "assets/images/ir-3669c43a.svg",
     "src": "public/frontend/assets/images/flags/4x3/ir.svg"
   },
-  "public/frontend/assets/images/flags/4x3/je.svg": {
-    "file": "assets/je.ebcdbc1c.svg",
-    "src": "public/frontend/assets/images/flags/4x3/je.svg"
+  "public/frontend/assets/images/flags/4x3/is.svg": {
+    "file": "assets/images/is-c8aadc5a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/is.svg"
   },
   "public/frontend/assets/images/flags/1x1/it.svg": {
-    "file": "assets/it.9a11ba5a.svg",
+    "file": "assets/images/it-9a11ba5a.svg",
     "src": "public/frontend/assets/images/flags/1x1/it.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ir.svg": {
-    "file": "assets/ir.77e7b712.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ir.svg"
-  },
   "public/frontend/assets/images/flags/4x3/it.svg": {
-    "file": "assets/it.f242a380.svg",
+    "file": "assets/images/it-f242a380.svg",
     "src": "public/frontend/assets/images/flags/4x3/it.svg"
   },
   "public/frontend/assets/images/flags/1x1/je.svg": {
-    "file": "assets/je.c8bcf82a.svg",
+    "file": "assets/images/je-c8bcf82a.svg",
     "src": "public/frontend/assets/images/flags/1x1/je.svg"
   },
   "public/frontend/assets/images/flags/4x3/jm.svg": {
-    "file": "assets/jm.d694530e.svg",
+    "file": "assets/images/jm-d694530e.svg",
     "src": "public/frontend/assets/images/flags/4x3/jm.svg"
   },
-  "public/frontend/assets/images/flags/1x1/jm.svg": {
-    "file": "assets/jm.19270257.svg",
-    "src": "public/frontend/assets/images/flags/1x1/jm.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ke.svg": {
-    "file": "assets/ke.a4931067.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ke.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/jo.svg": {
-    "file": "assets/jo.57e366ec.svg",
-    "src": "public/frontend/assets/images/flags/1x1/jo.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/jp.svg": {
-    "file": "assets/jp.b6d639e3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/jp.svg"
+  "public/frontend/assets/images/flags/4x3/je.svg": {
+    "file": "assets/images/je-ebcdbc1c.svg",
+    "src": "public/frontend/assets/images/flags/4x3/je.svg"
   },
   "public/frontend/assets/images/flags/4x3/jo.svg": {
-    "file": "assets/jo.b6f37948.svg",
+    "file": "assets/images/jo-b6f37948.svg",
     "src": "public/frontend/assets/images/flags/4x3/jo.svg"
   },
+  "public/frontend/assets/images/flags/1x1/jm.svg": {
+    "file": "assets/images/jm-19270257.svg",
+    "src": "public/frontend/assets/images/flags/1x1/jm.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/jo.svg": {
+    "file": "assets/images/jo-57e366ec.svg",
+    "src": "public/frontend/assets/images/flags/1x1/jo.svg"
+  },
   "public/frontend/assets/images/flags/4x3/jp.svg": {
-    "file": "assets/jp.2afcf02d.svg",
+    "file": "assets/images/jp-2afcf02d.svg",
     "src": "public/frontend/assets/images/flags/4x3/jp.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ke.svg": {
+    "file": "assets/images/ke-a4931067.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ke.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/jp.svg": {
+    "file": "assets/images/jp-b6d639e3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/jp.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ke.svg": {
+    "file": "assets/images/ke-998b7028.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ke.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/kg.svg": {
+    "file": "assets/images/kg-a1c0df15.svg",
+    "src": "public/frontend/assets/images/flags/4x3/kg.svg"
+  },
   "public/frontend/assets/images/flags/1x1/kg.svg": {
-    "file": "assets/kg.ff50bd9a.svg",
+    "file": "assets/images/kg-ff50bd9a.svg",
     "src": "public/frontend/assets/images/flags/1x1/kg.svg"
   },
   "public/frontend/assets/images/flags/1x1/kh.svg": {
-    "file": "assets/kh.6343dcbd.svg",
+    "file": "assets/images/kh-6343dcbd.svg",
     "src": "public/frontend/assets/images/flags/1x1/kh.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ke.svg": {
-    "file": "assets/ke.998b7028.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ke.svg"
+  "public/frontend/assets/images/flags/4x3/ki.svg": {
+    "file": "assets/images/ki-e3fcb3f1.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ki.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/km.svg": {
+    "file": "assets/images/km-380e0678.svg",
+    "src": "public/frontend/assets/images/flags/4x3/km.svg"
   },
   "public/frontend/assets/images/flags/4x3/kh.svg": {
-    "file": "assets/kh.86d67e28.svg",
+    "file": "assets/images/kh-86d67e28.svg",
     "src": "public/frontend/assets/images/flags/4x3/kh.svg"
   },
-  "public/frontend/assets/images/flags/4x3/kg.svg": {
-    "file": "assets/kg.a1c0df15.svg",
-    "src": "public/frontend/assets/images/flags/4x3/kg.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ki.svg": {
-    "file": "assets/ki.bed4fe4f.svg",
+    "file": "assets/images/ki-bed4fe4f.svg",
     "src": "public/frontend/assets/images/flags/1x1/ki.svg"
   },
   "public/frontend/assets/images/flags/4x3/kn.svg": {
-    "file": "assets/kn.e6bdc560.svg",
+    "file": "assets/images/kn-e6bdc560.svg",
     "src": "public/frontend/assets/images/flags/4x3/kn.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ki.svg": {
-    "file": "assets/ki.e3fcb3f1.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ki.svg"
-  },
   "public/frontend/assets/images/flags/1x1/km.svg": {
-    "file": "assets/km.49ef57cd.svg",
+    "file": "assets/images/km-49ef57cd.svg",
     "src": "public/frontend/assets/images/flags/1x1/km.svg"
   },
-  "public/frontend/assets/images/flags/4x3/km.svg": {
-    "file": "assets/km.380e0678.svg",
-    "src": "public/frontend/assets/images/flags/4x3/km.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/kp.svg": {
-    "file": "assets/kp.949bbf1d.svg",
-    "src": "public/frontend/assets/images/flags/4x3/kp.svg"
-  },
   "public/frontend/assets/images/flags/1x1/kn.svg": {
-    "file": "assets/kn.c50e0132.svg",
+    "file": "assets/images/kn-c50e0132.svg",
     "src": "public/frontend/assets/images/flags/1x1/kn.svg"
   },
   "public/frontend/assets/images/flags/1x1/kr.svg": {
-    "file": "assets/kr.44578454.svg",
+    "file": "assets/images/kr-44578454.svg",
     "src": "public/frontend/assets/images/flags/1x1/kr.svg"
   },
-  "public/frontend/assets/images/flags/4x3/kr.svg": {
-    "file": "assets/kr.c134eb51.svg",
-    "src": "public/frontend/assets/images/flags/4x3/kr.svg"
+  "public/frontend/assets/images/flags/4x3/kp.svg": {
+    "file": "assets/images/kp-949bbf1d.svg",
+    "src": "public/frontend/assets/images/flags/4x3/kp.svg"
   },
   "public/frontend/assets/images/flags/1x1/kp.svg": {
-    "file": "assets/kp.d022fb12.svg",
+    "file": "assets/images/kp-d022fb12.svg",
     "src": "public/frontend/assets/images/flags/1x1/kp.svg"
   },
-  "public/frontend/assets/images/flags/4x3/kz.svg": {
-    "file": "assets/kz.6ff359b3.svg",
-    "src": "public/frontend/assets/images/flags/4x3/kz.svg"
+  "public/frontend/assets/images/flags/4x3/kr.svg": {
+    "file": "assets/images/kr-c134eb51.svg",
+    "src": "public/frontend/assets/images/flags/4x3/kr.svg"
   },
   "public/frontend/assets/images/flags/1x1/kw.svg": {
-    "file": "assets/kw.0216efc0.svg",
+    "file": "assets/images/kw-0216efc0.svg",
     "src": "public/frontend/assets/images/flags/1x1/kw.svg"
   },
-  "public/frontend/assets/images/flags/1x1/kz.svg": {
-    "file": "assets/kz.7c71c458.svg",
-    "src": "public/frontend/assets/images/flags/1x1/kz.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/kw.svg": {
-    "file": "assets/kw.dcee4eaa.svg",
-    "src": "public/frontend/assets/images/flags/4x3/kw.svg"
-  },
   "public/frontend/assets/images/flags/4x3/ky.svg": {
-    "file": "assets/ky.dee59fa8.svg",
+    "file": "assets/images/ky-dee59fa8.svg",
     "src": "public/frontend/assets/images/flags/4x3/ky.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ky.svg": {
-    "file": "assets/ky.b06c1b91.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ky.svg"
+  "public/frontend/assets/images/flags/4x3/kz.svg": {
+    "file": "assets/images/kz-6ff359b3.svg",
+    "src": "public/frontend/assets/images/flags/4x3/kz.svg"
   },
-  "public/frontend/assets/images/flags/4x3/lb.svg": {
-    "file": "assets/lb.7c57c752.svg",
-    "src": "public/frontend/assets/images/flags/4x3/lb.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/la.svg": {
-    "file": "assets/la.2ca3486a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/la.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/lc.svg": {
-    "file": "assets/lc.e041b311.svg",
-    "src": "public/frontend/assets/images/flags/4x3/lc.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/lb.svg": {
-    "file": "assets/lb.824407f8.svg",
-    "src": "public/frontend/assets/images/flags/1x1/lb.svg"
+  "public/frontend/assets/images/flags/4x3/kw.svg": {
+    "file": "assets/images/kw-dcee4eaa.svg",
+    "src": "public/frontend/assets/images/flags/4x3/kw.svg"
   },
   "public/frontend/assets/images/flags/1x1/la.svg": {
-    "file": "assets/la.ad9bc085.svg",
+    "file": "assets/images/la-ad9bc085.svg",
     "src": "public/frontend/assets/images/flags/1x1/la.svg"
   },
-  "public/frontend/assets/images/flags/1x1/li.svg": {
-    "file": "assets/li.e76f1f79.svg",
-    "src": "public/frontend/assets/images/flags/1x1/li.svg"
+  "public/frontend/assets/images/flags/1x1/ky.svg": {
+    "file": "assets/images/ky-b06c1b91.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ky.svg"
   },
-  "public/frontend/assets/images/flags/1x1/lk.svg": {
-    "file": "assets/lk.15aff984.svg",
-    "src": "public/frontend/assets/images/flags/1x1/lk.svg"
+  "public/frontend/assets/images/flags/1x1/lb.svg": {
+    "file": "assets/images/lb-824407f8.svg",
+    "src": "public/frontend/assets/images/flags/1x1/lb.svg"
   },
-  "public/frontend/assets/images/flags/4x3/lk.svg": {
-    "file": "assets/lk.37c9f6a8.svg",
-    "src": "public/frontend/assets/images/flags/4x3/lk.svg"
+  "public/frontend/assets/images/flags/4x3/la.svg": {
+    "file": "assets/images/la-2ca3486a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/la.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/kz.svg": {
+    "file": "assets/images/kz-7c71c458.svg",
+    "src": "public/frontend/assets/images/flags/1x1/kz.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/lc.svg": {
+    "file": "assets/images/lc-e041b311.svg",
+    "src": "public/frontend/assets/images/flags/4x3/lc.svg"
   },
   "public/frontend/assets/images/flags/1x1/lc.svg": {
-    "file": "assets/lc.7cfa2d1f.svg",
+    "file": "assets/images/lc-7cfa2d1f.svg",
     "src": "public/frontend/assets/images/flags/1x1/lc.svg"
   },
-  "public/frontend/assets/images/flags/4x3/li.svg": {
-    "file": "assets/li.c2eda636.svg",
-    "src": "public/frontend/assets/images/flags/4x3/li.svg"
+  "public/frontend/assets/images/flags/1x1/li.svg": {
+    "file": "assets/images/li-e76f1f79.svg",
+    "src": "public/frontend/assets/images/flags/1x1/li.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/lb.svg": {
+    "file": "assets/images/lb-7c57c752.svg",
+    "src": "public/frontend/assets/images/flags/4x3/lb.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/lk.svg": {
+    "file": "assets/images/lk-37c9f6a8.svg",
+    "src": "public/frontend/assets/images/flags/4x3/lk.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/lk.svg": {
+    "file": "assets/images/lk-15aff984.svg",
+    "src": "public/frontend/assets/images/flags/1x1/lk.svg"
   },
   "public/frontend/assets/images/flags/4x3/lr.svg": {
-    "file": "assets/lr.3b9b9e51.svg",
+    "file": "assets/images/lr-3b9b9e51.svg",
     "src": "public/frontend/assets/images/flags/4x3/lr.svg"
   },
+  "public/frontend/assets/images/flags/4x3/li.svg": {
+    "file": "assets/images/li-c2eda636.svg",
+    "src": "public/frontend/assets/images/flags/4x3/li.svg"
+  },
   "public/frontend/assets/images/flags/1x1/lr.svg": {
-    "file": "assets/lr.ae7c3741.svg",
+    "file": "assets/images/lr-ae7c3741.svg",
     "src": "public/frontend/assets/images/flags/1x1/lr.svg"
   },
   "public/frontend/assets/images/flags/4x3/lt.svg": {
-    "file": "assets/lt.9426893a.svg",
+    "file": "assets/images/lt-9426893a.svg",
     "src": "public/frontend/assets/images/flags/4x3/lt.svg"
   },
-  "public/frontend/assets/images/flags/1x1/lt.svg": {
-    "file": "assets/lt.54ad29ae.svg",
-    "src": "public/frontend/assets/images/flags/1x1/lt.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/ls.svg": {
-    "file": "assets/ls.adfc6288.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ls.svg"
-  },
   "public/frontend/assets/images/flags/4x3/lu.svg": {
-    "file": "assets/lu.828df18a.svg",
+    "file": "assets/images/lu-828df18a.svg",
     "src": "public/frontend/assets/images/flags/4x3/lu.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ls.svg": {
-    "file": "assets/ls.b6d10aea.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ls.svg"
-  },
   "public/frontend/assets/images/flags/1x1/lu.svg": {
-    "file": "assets/lu.102a2624.svg",
+    "file": "assets/images/lu-102a2624.svg",
     "src": "public/frontend/assets/images/flags/1x1/lu.svg"
   },
+  "public/frontend/assets/images/flags/1x1/lt.svg": {
+    "file": "assets/images/lt-54ad29ae.svg",
+    "src": "public/frontend/assets/images/flags/1x1/lt.svg"
+  },
   "public/frontend/assets/images/flags/1x1/lv.svg": {
-    "file": "assets/lv.85cebce4.svg",
+    "file": "assets/images/lv-85cebce4.svg",
     "src": "public/frontend/assets/images/flags/1x1/lv.svg"
   },
   "public/frontend/assets/images/flags/4x3/lv.svg": {
-    "file": "assets/lv.f1de0e70.svg",
+    "file": "assets/images/lv-f1de0e70.svg",
     "src": "public/frontend/assets/images/flags/4x3/lv.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ly.svg": {
-    "file": "assets/ly.af5ac8f5.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ly.svg"
+  "public/frontend/assets/images/flags/4x3/ls.svg": {
+    "file": "assets/images/ls-b6d10aea.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ls.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ma.svg": {
-    "file": "assets/ma.d1cdb7af.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ma.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ma.svg": {
-    "file": "assets/ma.14dc2896.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ma.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/mc.svg": {
-    "file": "assets/mc.d185d42f.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mc.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/md.svg": {
-    "file": "assets/md.2b1dc58f.svg",
-    "src": "public/frontend/assets/images/flags/4x3/md.svg"
+  "public/frontend/assets/images/flags/1x1/ls.svg": {
+    "file": "assets/images/ls-adfc6288.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ls.svg"
   },
   "public/frontend/assets/images/flags/1x1/ly.svg": {
-    "file": "assets/ly.55e13c21.svg",
+    "file": "assets/images/ly-55e13c21.svg",
     "src": "public/frontend/assets/images/flags/1x1/ly.svg"
   },
-  "public/frontend/assets/images/flags/1x1/md.svg": {
-    "file": "assets/md.f7e4e2cd.svg",
-    "src": "public/frontend/assets/images/flags/1x1/md.svg"
+  "public/frontend/assets/images/flags/4x3/ly.svg": {
+    "file": "assets/images/ly-af5ac8f5.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ly.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ma.svg": {
+    "file": "assets/images/ma-14dc2896.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ma.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ma.svg": {
+    "file": "assets/images/ma-d1cdb7af.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ma.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/mc.svg": {
+    "file": "assets/images/mc-d185d42f.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mc.svg"
   },
   "public/frontend/assets/images/flags/4x3/mc.svg": {
-    "file": "assets/mc.20c581a0.svg",
+    "file": "assets/images/mc-20c581a0.svg",
     "src": "public/frontend/assets/images/flags/4x3/mc.svg"
   },
+  "public/frontend/assets/images/flags/1x1/md.svg": {
+    "file": "assets/images/md-f7e4e2cd.svg",
+    "src": "public/frontend/assets/images/flags/1x1/md.svg"
+  },
   "public/frontend/assets/images/flags/4x3/mf.svg": {
-    "file": "assets/mf.278a12fd.svg",
+    "file": "assets/images/mf-278a12fd.svg",
     "src": "public/frontend/assets/images/flags/4x3/mf.svg"
   },
-  "public/frontend/assets/images/flags/1x1/me.svg": {
-    "file": "assets/me.e0648ba7.svg",
-    "src": "public/frontend/assets/images/flags/1x1/me.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/mg.svg": {
-    "file": "assets/mg.05aea9ca.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mg.svg"
+  "public/frontend/assets/images/flags/1x1/mf.svg": {
+    "file": "assets/images/mf-b7f4342c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mf.svg"
   },
   "public/frontend/assets/images/flags/1x1/mg.svg": {
-    "file": "assets/mg.56ed8bf8.svg",
+    "file": "assets/images/mg-56ed8bf8.svg",
     "src": "public/frontend/assets/images/flags/1x1/mg.svg"
   },
   "public/frontend/assets/images/flags/4x3/me.svg": {
-    "file": "assets/me.22f8fe4b.svg",
+    "file": "assets/images/me-22f8fe4b.svg",
     "src": "public/frontend/assets/images/flags/4x3/me.svg"
   },
-  "public/frontend/assets/images/flags/1x1/mf.svg": {
-    "file": "assets/mf.b7f4342c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mf.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/mh.svg": {
-    "file": "assets/mh.2af83921.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mh.svg"
+  "public/frontend/assets/images/flags/4x3/mg.svg": {
+    "file": "assets/images/mg-05aea9ca.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mg.svg"
   },
   "public/frontend/assets/images/flags/4x3/mk.svg": {
-    "file": "assets/mk.103a71ce.svg",
+    "file": "assets/images/mk-103a71ce.svg",
     "src": "public/frontend/assets/images/flags/4x3/mk.svg"
   },
   "public/frontend/assets/images/flags/4x3/ml.svg": {
-    "file": "assets/ml.f57ee880.svg",
+    "file": "assets/images/ml-f57ee880.svg",
     "src": "public/frontend/assets/images/flags/4x3/ml.svg"
   },
+  "public/frontend/assets/images/flags/1x1/me.svg": {
+    "file": "assets/images/me-e0648ba7.svg",
+    "src": "public/frontend/assets/images/flags/1x1/me.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/mh.svg": {
+    "file": "assets/images/mh-2af83921.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mh.svg"
+  },
   "public/frontend/assets/images/flags/1x1/mh.svg": {
-    "file": "assets/mh.274dcc8c.svg",
+    "file": "assets/images/mh-274dcc8c.svg",
     "src": "public/frontend/assets/images/flags/1x1/mh.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ml.svg": {
-    "file": "assets/ml.41efbabc.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ml.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/mm.svg": {
-    "file": "assets/mm.7307679f.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mm.svg"
-  },
   "public/frontend/assets/images/flags/1x1/mk.svg": {
-    "file": "assets/mk.940cb0ee.svg",
+    "file": "assets/images/mk-940cb0ee.svg",
     "src": "public/frontend/assets/images/flags/1x1/mk.svg"
   },
-  "public/frontend/assets/images/flags/4x3/mn.svg": {
-    "file": "assets/mn.335a0a03.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mn.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/mm.svg": {
-    "file": "assets/mm.715d61d5.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mm.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/mo.svg": {
-    "file": "assets/mo.bf239f52.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mo.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/mo.svg": {
-    "file": "assets/mo.6fe794b3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mo.svg"
+  "public/frontend/assets/images/flags/1x1/ml.svg": {
+    "file": "assets/images/ml-41efbabc.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ml.svg"
   },
   "public/frontend/assets/images/flags/1x1/mn.svg": {
-    "file": "assets/mn.2030b855.svg",
+    "file": "assets/images/mn-2030b855.svg",
     "src": "public/frontend/assets/images/flags/1x1/mn.svg"
   },
+  "public/frontend/assets/images/flags/4x3/mn.svg": {
+    "file": "assets/images/mn-335a0a03.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mn.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/md.svg": {
+    "file": "assets/images/md-2b1dc58f.svg",
+    "src": "public/frontend/assets/images/flags/4x3/md.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/mm.svg": {
+    "file": "assets/images/mm-715d61d5.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mm.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/mm.svg": {
+    "file": "assets/images/mm-7307679f.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mm.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/mo.svg": {
+    "file": "assets/images/mo-bf239f52.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mo.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/mp.svg": {
+    "file": "assets/images/mp-f4fe2150.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mp.svg"
+  },
   "public/frontend/assets/images/flags/1x1/mp.svg": {
-    "file": "assets/mp.9ce4e486.svg",
+    "file": "assets/images/mp-9ce4e486.svg",
     "src": "public/frontend/assets/images/flags/1x1/mp.svg"
   },
   "public/frontend/assets/images/flags/4x3/mq.svg": {
-    "file": "assets/mq.2a6acc7e.svg",
+    "file": "assets/images/mq-2a6acc7e.svg",
     "src": "public/frontend/assets/images/flags/4x3/mq.svg"
   },
-  "public/frontend/assets/images/flags/4x3/mr.svg": {
-    "file": "assets/mr.77f290fd.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mr.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/mp.svg": {
-    "file": "assets/mp.f4fe2150.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mp.svg"
-  },
   "public/frontend/assets/images/flags/1x1/mq.svg": {
-    "file": "assets/mq.2b7e943a.svg",
+    "file": "assets/images/mq-2b7e943a.svg",
     "src": "public/frontend/assets/images/flags/1x1/mq.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ms.svg": {
-    "file": "assets/ms.d9db08ce.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ms.svg"
+  "public/frontend/assets/images/flags/1x1/mo.svg": {
+    "file": "assets/images/mo-6fe794b3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mo.svg"
   },
   "public/frontend/assets/images/flags/1x1/mr.svg": {
-    "file": "assets/mr.b6135812.svg",
+    "file": "assets/images/mr-b6135812.svg",
     "src": "public/frontend/assets/images/flags/1x1/mr.svg"
   },
-  "public/frontend/assets/images/flags/1x1/mt.svg": {
-    "file": "assets/mt.da669be7.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mt.svg"
+  "public/frontend/assets/images/flags/4x3/mr.svg": {
+    "file": "assets/images/mr-77f290fd.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mr.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ms.svg": {
+    "file": "assets/images/ms-d9db08ce.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ms.svg"
   },
   "public/frontend/assets/images/flags/1x1/ms.svg": {
-    "file": "assets/ms.c1b31efe.svg",
+    "file": "assets/images/ms-c1b31efe.svg",
     "src": "public/frontend/assets/images/flags/1x1/ms.svg"
   },
+  "public/frontend/assets/images/flags/1x1/mt.svg": {
+    "file": "assets/images/mt-da669be7.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mt.svg"
+  },
   "public/frontend/assets/images/flags/4x3/mt.svg": {
-    "file": "assets/mt.6b1d8b79.svg",
+    "file": "assets/images/mt-6b1d8b79.svg",
     "src": "public/frontend/assets/images/flags/4x3/mt.svg"
   },
   "public/frontend/assets/images/flags/4x3/mv.svg": {
-    "file": "assets/mv.7afa2ed7.svg",
+    "file": "assets/images/mv-7afa2ed7.svg",
     "src": "public/frontend/assets/images/flags/4x3/mv.svg"
   },
-  "public/frontend/assets/images/flags/4x3/mu.svg": {
-    "file": "assets/mu.6d335805.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mu.svg"
-  },
   "public/frontend/assets/images/flags/1x1/mu.svg": {
-    "file": "assets/mu.39881a9b.svg",
+    "file": "assets/images/mu-39881a9b.svg",
     "src": "public/frontend/assets/images/flags/1x1/mu.svg"
   },
+  "public/frontend/assets/images/flags/4x3/mu.svg": {
+    "file": "assets/images/mu-6d335805.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mu.svg"
+  },
   "public/frontend/assets/images/flags/1x1/mv.svg": {
-    "file": "assets/mv.bc1790e1.svg",
+    "file": "assets/images/mv-bc1790e1.svg",
     "src": "public/frontend/assets/images/flags/1x1/mv.svg"
   },
   "public/frontend/assets/images/flags/4x3/mw.svg": {
-    "file": "assets/mw.c174565d.svg",
+    "file": "assets/images/mw-c174565d.svg",
     "src": "public/frontend/assets/images/flags/4x3/mw.svg"
   },
-  "public/frontend/assets/images/flags/4x3/my.svg": {
-    "file": "assets/my.37276e5f.svg",
-    "src": "public/frontend/assets/images/flags/4x3/my.svg"
-  },
   "public/frontend/assets/images/flags/1x1/mw.svg": {
-    "file": "assets/mw.94f7cf7c.svg",
+    "file": "assets/images/mw-94f7cf7c.svg",
     "src": "public/frontend/assets/images/flags/1x1/mw.svg"
   },
+  "public/frontend/assets/images/flags/4x3/my.svg": {
+    "file": "assets/images/my-37276e5f.svg",
+    "src": "public/frontend/assets/images/flags/4x3/my.svg"
+  },
   "public/frontend/assets/images/flags/1x1/my.svg": {
-    "file": "assets/my.aee5a643.svg",
+    "file": "assets/images/my-aee5a643.svg",
     "src": "public/frontend/assets/images/flags/1x1/my.svg"
   },
-  "public/frontend/assets/images/flags/4x3/mz.svg": {
-    "file": "assets/mz.3682790f.svg",
-    "src": "public/frontend/assets/images/flags/4x3/mz.svg"
-  },
   "public/frontend/assets/images/flags/4x3/mx.svg": {
-    "file": "assets/mx.d7ffd73c.svg",
+    "file": "assets/images/mx-d7ffd73c.svg",
     "src": "public/frontend/assets/images/flags/4x3/mx.svg"
   },
+  "public/frontend/assets/images/flags/4x3/mz.svg": {
+    "file": "assets/images/mz-3682790f.svg",
+    "src": "public/frontend/assets/images/flags/4x3/mz.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/mz.svg": {
+    "file": "assets/images/mz-e739db81.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mz.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/mx.svg": {
+    "file": "assets/images/mx-2dc22f53.svg",
+    "src": "public/frontend/assets/images/flags/1x1/mx.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/na.svg": {
+    "file": "assets/images/na-d3d51815.svg",
+    "src": "public/frontend/assets/images/flags/4x3/na.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ne.svg": {
+    "file": "assets/images/ne-db563b4a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ne.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/nc.svg": {
+    "file": "assets/images/nc-9af7367e.svg",
+    "src": "public/frontend/assets/images/flags/1x1/nc.svg"
+  },
   "public/frontend/assets/images/flags/4x3/nc.svg": {
-    "file": "assets/nc.5dcfb413.svg",
+    "file": "assets/images/nc-5dcfb413.svg",
     "src": "public/frontend/assets/images/flags/4x3/nc.svg"
   },
   "public/frontend/assets/images/flags/1x1/na.svg": {
-    "file": "assets/na.6130960e.svg",
+    "file": "assets/images/na-6130960e.svg",
     "src": "public/frontend/assets/images/flags/1x1/na.svg"
   },
-  "public/frontend/assets/images/flags/1x1/mz.svg": {
-    "file": "assets/mz.e739db81.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mz.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/na.svg": {
-    "file": "assets/na.d3d51815.svg",
-    "src": "public/frontend/assets/images/flags/4x3/na.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/mx.svg": {
-    "file": "assets/mx.2dc22f53.svg",
-    "src": "public/frontend/assets/images/flags/1x1/mx.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/nc.svg": {
-    "file": "assets/nc.9af7367e.svg",
-    "src": "public/frontend/assets/images/flags/1x1/nc.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ne.svg": {
-    "file": "assets/ne.4e05cbf2.svg",
+    "file": "assets/images/ne-4e05cbf2.svg",
     "src": "public/frontend/assets/images/flags/1x1/ne.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ne.svg": {
-    "file": "assets/ne.db563b4a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ne.svg"
-  },
   "public/frontend/assets/images/flags/4x3/nf.svg": {
-    "file": "assets/nf.75662ac0.svg",
+    "file": "assets/images/nf-75662ac0.svg",
     "src": "public/frontend/assets/images/flags/4x3/nf.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ng.svg": {
-    "file": "assets/ng.628a7cd7.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ng.svg"
-  },
   "public/frontend/assets/images/flags/1x1/nf.svg": {
-    "file": "assets/nf.c9407a0a.svg",
+    "file": "assets/images/nf-c9407a0a.svg",
     "src": "public/frontend/assets/images/flags/1x1/nf.svg"
   },
   "public/frontend/assets/images/flags/4x3/ng.svg": {
-    "file": "assets/ng.b6adc994.svg",
+    "file": "assets/images/ng-b6adc994.svg",
     "src": "public/frontend/assets/images/flags/4x3/ng.svg"
   },
+  "public/frontend/assets/images/flags/1x1/ng.svg": {
+    "file": "assets/images/ng-628a7cd7.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ng.svg"
+  },
   "public/frontend/assets/images/flags/4x3/ni.svg": {
-    "file": "assets/ni.dd07ecf5.svg",
+    "file": "assets/images/ni-dd07ecf5.svg",
     "src": "public/frontend/assets/images/flags/4x3/ni.svg"
   },
-  "public/frontend/assets/images/flags/4x3/nl.svg": {
-    "file": "assets/nl.98ab47cc.svg",
-    "src": "public/frontend/assets/images/flags/4x3/nl.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/no.svg": {
-    "file": "assets/no.842512a5.svg",
-    "src": "public/frontend/assets/images/flags/4x3/no.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ni.svg": {
-    "file": "assets/ni.b62f7d43.svg",
+    "file": "assets/images/ni-b62f7d43.svg",
     "src": "public/frontend/assets/images/flags/1x1/ni.svg"
   },
-  "public/frontend/assets/images/flags/1x1/np.svg": {
-    "file": "assets/np.84e50f1e.svg",
-    "src": "public/frontend/assets/images/flags/1x1/np.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/no.svg": {
-    "file": "assets/no.3adf9cdd.svg",
-    "src": "public/frontend/assets/images/flags/1x1/no.svg"
+  "public/frontend/assets/images/flags/4x3/no.svg": {
+    "file": "assets/images/no-842512a5.svg",
+    "src": "public/frontend/assets/images/flags/4x3/no.svg"
   },
   "public/frontend/assets/images/flags/1x1/nl.svg": {
-    "file": "assets/nl.4260938a.svg",
+    "file": "assets/images/nl-4260938a.svg",
     "src": "public/frontend/assets/images/flags/1x1/nl.svg"
   },
-  "public/frontend/assets/images/flags/4x3/nr.svg": {
-    "file": "assets/nr.adab101b.svg",
-    "src": "public/frontend/assets/images/flags/4x3/nr.svg"
-  },
   "public/frontend/assets/images/flags/4x3/np.svg": {
-    "file": "assets/np.c0342032.svg",
+    "file": "assets/images/np-c0342032.svg",
     "src": "public/frontend/assets/images/flags/4x3/np.svg"
   },
-  "public/frontend/assets/images/flags/4x3/nu.svg": {
-    "file": "assets/nu.c4c64b26.svg",
-    "src": "public/frontend/assets/images/flags/4x3/nu.svg"
+  "public/frontend/assets/images/flags/1x1/no.svg": {
+    "file": "assets/images/no-3adf9cdd.svg",
+    "src": "public/frontend/assets/images/flags/1x1/no.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/nr.svg": {
+    "file": "assets/images/nr-adab101b.svg",
+    "src": "public/frontend/assets/images/flags/4x3/nr.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/nl.svg": {
+    "file": "assets/images/nl-98ab47cc.svg",
+    "src": "public/frontend/assets/images/flags/4x3/nl.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/np.svg": {
+    "file": "assets/images/np-84e50f1e.svg",
+    "src": "public/frontend/assets/images/flags/1x1/np.svg"
   },
   "public/frontend/assets/images/flags/1x1/nr.svg": {
-    "file": "assets/nr.5f21263b.svg",
+    "file": "assets/images/nr-5f21263b.svg",
     "src": "public/frontend/assets/images/flags/1x1/nr.svg"
   },
+  "public/frontend/assets/images/flags/4x3/nu.svg": {
+    "file": "assets/images/nu-c4c64b26.svg",
+    "src": "public/frontend/assets/images/flags/4x3/nu.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/om.svg": {
+    "file": "assets/images/om-114afdc6.svg",
+    "src": "public/frontend/assets/images/flags/4x3/om.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/nz.svg": {
+    "file": "assets/images/nz-ffeb1ba1.svg",
+    "src": "public/frontend/assets/images/flags/4x3/nz.svg"
+  },
   "public/frontend/assets/images/flags/1x1/nu.svg": {
-    "file": "assets/nu.3d7f8647.svg",
+    "file": "assets/images/nu-3d7f8647.svg",
     "src": "public/frontend/assets/images/flags/1x1/nu.svg"
   },
   "public/frontend/assets/images/flags/1x1/nz.svg": {
-    "file": "assets/nz.86b6b2a8.svg",
+    "file": "assets/images/nz-86b6b2a8.svg",
     "src": "public/frontend/assets/images/flags/1x1/nz.svg"
   },
-  "public/frontend/assets/images/flags/4x3/nz.svg": {
-    "file": "assets/nz.ffeb1ba1.svg",
-    "src": "public/frontend/assets/images/flags/4x3/nz.svg"
-  },
   "public/frontend/assets/images/flags/1x1/om.svg": {
-    "file": "assets/om.618fdc39.svg",
+    "file": "assets/images/om-618fdc39.svg",
     "src": "public/frontend/assets/images/flags/1x1/om.svg"
   },
-  "public/frontend/assets/images/flags/4x3/om.svg": {
-    "file": "assets/om.114afdc6.svg",
-    "src": "public/frontend/assets/images/flags/4x3/om.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/pe.svg": {
-    "file": "assets/pe.d1e46c9c.svg",
-    "src": "public/frontend/assets/images/flags/4x3/pe.svg"
-  },
   "public/frontend/assets/images/flags/4x3/pa.svg": {
-    "file": "assets/pa.0b319ffc.svg",
+    "file": "assets/images/pa-0b319ffc.svg",
     "src": "public/frontend/assets/images/flags/4x3/pa.svg"
   },
-  "public/frontend/assets/images/flags/1x1/pa.svg": {
-    "file": "assets/pa.c6170dd6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/pa.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/pf.svg": {
-    "file": "assets/pf.1467f07f.svg",
-    "src": "public/frontend/assets/images/flags/1x1/pf.svg"
-  },
   "public/frontend/assets/images/flags/4x3/pf.svg": {
-    "file": "assets/pf.1730bfd4.svg",
+    "file": "assets/images/pf-1730bfd4.svg",
     "src": "public/frontend/assets/images/flags/4x3/pf.svg"
   },
-  "public/frontend/assets/images/flags/1x1/pe.svg": {
-    "file": "assets/pe.e79755b0.svg",
-    "src": "public/frontend/assets/images/flags/1x1/pe.svg"
+  "public/frontend/assets/images/flags/1x1/pa.svg": {
+    "file": "assets/images/pa-c6170dd6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/pa.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ph.svg": {
-    "file": "assets/ph.2b0e3037.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ph.svg"
+  "public/frontend/assets/images/flags/4x3/pe.svg": {
+    "file": "assets/images/pe-d1e46c9c.svg",
+    "src": "public/frontend/assets/images/flags/4x3/pe.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/pg.svg": {
+    "file": "assets/images/pg-7b0a125a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/pg.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/pf.svg": {
+    "file": "assets/images/pf-1467f07f.svg",
+    "src": "public/frontend/assets/images/flags/1x1/pf.svg"
   },
   "public/frontend/assets/images/flags/1x1/pg.svg": {
-    "file": "assets/pg.ab478467.svg",
+    "file": "assets/images/pg-ab478467.svg",
     "src": "public/frontend/assets/images/flags/1x1/pg.svg"
   },
   "public/frontend/assets/images/flags/4x3/ph.svg": {
-    "file": "assets/ph.03086a95.svg",
+    "file": "assets/images/ph-03086a95.svg",
     "src": "public/frontend/assets/images/flags/4x3/ph.svg"
   },
-  "public/frontend/assets/images/flags/4x3/pg.svg": {
-    "file": "assets/pg.7b0a125a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/pg.svg"
+  "public/frontend/assets/images/flags/1x1/pe.svg": {
+    "file": "assets/images/pe-e79755b0.svg",
+    "src": "public/frontend/assets/images/flags/1x1/pe.svg"
   },
   "public/frontend/assets/images/flags/4x3/pk.svg": {
-    "file": "assets/pk.fac49819.svg",
+    "file": "assets/images/pk-fac49819.svg",
     "src": "public/frontend/assets/images/flags/4x3/pk.svg"
   },
-  "public/frontend/assets/images/flags/4x3/pl.svg": {
-    "file": "assets/pl.33d6dd75.svg",
-    "src": "public/frontend/assets/images/flags/4x3/pl.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/pm.svg": {
-    "file": "assets/pm.77ba1788.svg",
-    "src": "public/frontend/assets/images/flags/4x3/pm.svg"
+  "public/frontend/assets/images/flags/1x1/ph.svg": {
+    "file": "assets/images/ph-2b0e3037.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ph.svg"
   },
   "public/frontend/assets/images/flags/1x1/pk.svg": {
-    "file": "assets/pk.34f721bf.svg",
+    "file": "assets/images/pk-34f721bf.svg",
     "src": "public/frontend/assets/images/flags/1x1/pk.svg"
   },
-  "public/frontend/assets/images/flags/1x1/pm.svg": {
-    "file": "assets/pm.5a723cc7.svg",
-    "src": "public/frontend/assets/images/flags/1x1/pm.svg"
+  "public/frontend/assets/images/flags/4x3/pl.svg": {
+    "file": "assets/images/pl-33d6dd75.svg",
+    "src": "public/frontend/assets/images/flags/4x3/pl.svg"
   },
   "public/frontend/assets/images/flags/1x1/pl.svg": {
-    "file": "assets/pl.2a40f0b8.svg",
+    "file": "assets/images/pl-2a40f0b8.svg",
     "src": "public/frontend/assets/images/flags/1x1/pl.svg"
   },
+  "public/frontend/assets/images/flags/4x3/pm.svg": {
+    "file": "assets/images/pm-77ba1788.svg",
+    "src": "public/frontend/assets/images/flags/4x3/pm.svg"
+  },
   "public/frontend/assets/images/flags/4x3/pn.svg": {
-    "file": "assets/pn.f05d092b.svg",
+    "file": "assets/images/pn-f05d092b.svg",
     "src": "public/frontend/assets/images/flags/4x3/pn.svg"
   },
-  "public/frontend/assets/images/flags/1x1/pn.svg": {
-    "file": "assets/pn.6f11c691.svg",
-    "src": "public/frontend/assets/images/flags/1x1/pn.svg"
-  },
   "public/frontend/assets/images/flags/4x3/pr.svg": {
-    "file": "assets/pr.524f9adb.svg",
+    "file": "assets/images/pr-524f9adb.svg",
     "src": "public/frontend/assets/images/flags/4x3/pr.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ps.svg": {
-    "file": "assets/ps.e9e5fde6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ps.svg"
+  "public/frontend/assets/images/flags/1x1/pn.svg": {
+    "file": "assets/images/pn-6f11c691.svg",
+    "src": "public/frontend/assets/images/flags/1x1/pn.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ps.svg": {
-    "file": "assets/ps.ee9fc7e9.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ps.svg"
+  "public/frontend/assets/images/flags/1x1/pm.svg": {
+    "file": "assets/images/pm-5a723cc7.svg",
+    "src": "public/frontend/assets/images/flags/1x1/pm.svg"
   },
   "public/frontend/assets/images/flags/1x1/pr.svg": {
-    "file": "assets/pr.085cc101.svg",
+    "file": "assets/images/pr-085cc101.svg",
     "src": "public/frontend/assets/images/flags/1x1/pr.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ps.svg": {
+    "file": "assets/images/ps-ee9fc7e9.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ps.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ps.svg": {
+    "file": "assets/images/ps-e9e5fde6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ps.svg"
+  },
   "public/frontend/assets/images/flags/4x3/pt.svg": {
-    "file": "assets/pt.fb2cccb0.svg",
+    "file": "assets/images/pt-fb2cccb0.svg",
     "src": "public/frontend/assets/images/flags/4x3/pt.svg"
   },
   "public/frontend/assets/images/flags/1x1/pt.svg": {
-    "file": "assets/pt.932e4bd8.svg",
+    "file": "assets/images/pt-932e4bd8.svg",
     "src": "public/frontend/assets/images/flags/1x1/pt.svg"
   },
   "public/frontend/assets/images/flags/4x3/pw.svg": {
-    "file": "assets/pw.29337176.svg",
+    "file": "assets/images/pw-29337176.svg",
     "src": "public/frontend/assets/images/flags/4x3/pw.svg"
   },
-  "public/frontend/assets/images/flags/4x3/py.svg": {
-    "file": "assets/py.8812eda8.svg",
-    "src": "public/frontend/assets/images/flags/4x3/py.svg"
-  },
   "public/frontend/assets/images/flags/1x1/pw.svg": {
-    "file": "assets/pw.c524cc23.svg",
+    "file": "assets/images/pw-c524cc23.svg",
     "src": "public/frontend/assets/images/flags/1x1/pw.svg"
   },
   "public/frontend/assets/images/flags/1x1/py.svg": {
-    "file": "assets/py.bd6d8665.svg",
+    "file": "assets/images/py-bd6d8665.svg",
     "src": "public/frontend/assets/images/flags/1x1/py.svg"
   },
   "public/frontend/assets/images/flags/4x3/qa.svg": {
-    "file": "assets/qa.e4f52933.svg",
+    "file": "assets/images/qa-e4f52933.svg",
     "src": "public/frontend/assets/images/flags/4x3/qa.svg"
   },
   "public/frontend/assets/images/flags/1x1/qa.svg": {
-    "file": "assets/qa.c8202a4d.svg",
+    "file": "assets/images/qa-c8202a4d.svg",
     "src": "public/frontend/assets/images/flags/1x1/qa.svg"
   },
+  "public/frontend/assets/images/flags/4x3/re.svg": {
+    "file": "assets/images/re-789f68f3.svg",
+    "src": "public/frontend/assets/images/flags/4x3/re.svg"
+  },
   "public/frontend/assets/images/flags/1x1/re.svg": {
-    "file": "assets/re.d49f84e4.svg",
+    "file": "assets/images/re-d49f84e4.svg",
     "src": "public/frontend/assets/images/flags/1x1/re.svg"
   },
+  "public/frontend/assets/images/flags/4x3/rs.svg": {
+    "file": "assets/images/rs-a074d340.svg",
+    "src": "public/frontend/assets/images/flags/4x3/rs.svg"
+  },
   "public/frontend/assets/images/flags/4x3/ro.svg": {
-    "file": "assets/ro.d0067aa8.svg",
+    "file": "assets/images/ro-d0067aa8.svg",
     "src": "public/frontend/assets/images/flags/4x3/ro.svg"
   },
   "public/frontend/assets/images/flags/1x1/ro.svg": {
-    "file": "assets/ro.65c2e6c2.svg",
+    "file": "assets/images/ro-65c2e6c2.svg",
     "src": "public/frontend/assets/images/flags/1x1/ro.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ru.svg": {
-    "file": "assets/ru.8ce1c4fe.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ru.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/rs.svg": {
-    "file": "assets/rs.40026658.svg",
-    "src": "public/frontend/assets/images/flags/1x1/rs.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/rw.svg": {
-    "file": "assets/rw.7cae066f.svg",
-    "src": "public/frontend/assets/images/flags/1x1/rw.svg"
-  },
   "public/frontend/assets/images/flags/4x3/ru.svg": {
-    "file": "assets/ru.51513536.svg",
+    "file": "assets/images/ru-51513536.svg",
     "src": "public/frontend/assets/images/flags/4x3/ru.svg"
   },
-  "public/frontend/assets/images/flags/4x3/sa.svg": {
-    "file": "assets/sa.d99e53b0.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sa.svg"
+  "public/frontend/assets/images/flags/4x3/py.svg": {
+    "file": "assets/images/py-8812eda8.svg",
+    "src": "public/frontend/assets/images/flags/4x3/py.svg"
   },
-  "public/frontend/assets/images/flags/4x3/rw.svg": {
-    "file": "assets/rw.bb7d6c99.svg",
-    "src": "public/frontend/assets/images/flags/4x3/rw.svg"
+  "public/frontend/assets/images/flags/1x1/ru.svg": {
+    "file": "assets/images/ru-8ce1c4fe.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ru.svg"
   },
   "public/frontend/assets/images/flags/1x1/sa.svg": {
-    "file": "assets/sa.76f65f57.svg",
+    "file": "assets/images/sa-76f65f57.svg",
     "src": "public/frontend/assets/images/flags/1x1/sa.svg"
   },
+  "public/frontend/assets/images/flags/4x3/rw.svg": {
+    "file": "assets/images/rw-bb7d6c99.svg",
+    "src": "public/frontend/assets/images/flags/4x3/rw.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/rs.svg": {
+    "file": "assets/images/rs-40026658.svg",
+    "src": "public/frontend/assets/images/flags/1x1/rs.svg"
+  },
   "public/frontend/assets/images/flags/1x1/sb.svg": {
-    "file": "assets/sb.b379b8ef.svg",
+    "file": "assets/images/sb-b379b8ef.svg",
     "src": "public/frontend/assets/images/flags/1x1/sb.svg"
   },
-  "public/frontend/assets/images/flags/4x3/sc.svg": {
-    "file": "assets/sc.448d4a74.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sc.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/rs.svg": {
-    "file": "assets/rs.a074d340.svg",
-    "src": "public/frontend/assets/images/flags/4x3/rs.svg"
+  "public/frontend/assets/images/flags/4x3/sa.svg": {
+    "file": "assets/images/sa-d99e53b0.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sa.svg"
   },
   "public/frontend/assets/images/flags/4x3/sb.svg": {
-    "file": "assets/sb.30c77415.svg",
+    "file": "assets/images/sb-30c77415.svg",
     "src": "public/frontend/assets/images/flags/4x3/sb.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sc.svg": {
-    "file": "assets/sc.a94e344b.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sc.svg"
+  "public/frontend/assets/images/flags/4x3/sc.svg": {
+    "file": "assets/images/sc-448d4a74.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sc.svg"
   },
-  "public/frontend/assets/images/flags/4x3/re.svg": {
-    "file": "assets/re.789f68f3.svg",
-    "src": "public/frontend/assets/images/flags/4x3/re.svg"
+  "public/frontend/assets/images/flags/4x3/sd.svg": {
+    "file": "assets/images/sd-86430fef.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sd.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sd.svg": {
-    "file": "assets/sd.6e0815b6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sd.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/sg.svg": {
-    "file": "assets/sg.bdddc8bb.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sg.svg"
+  "public/frontend/assets/images/flags/1x1/rw.svg": {
+    "file": "assets/images/rw-7cae066f.svg",
+    "src": "public/frontend/assets/images/flags/1x1/rw.svg"
   },
   "public/frontend/assets/images/flags/4x3/sg.svg": {
-    "file": "assets/sg.66c4e6fb.svg",
+    "file": "assets/images/sg-66c4e6fb.svg",
     "src": "public/frontend/assets/images/flags/4x3/sg.svg"
   },
-  "public/frontend/assets/images/flags/1x1/se.svg": {
-    "file": "assets/se.544799be.svg",
-    "src": "public/frontend/assets/images/flags/1x1/se.svg"
-  },
   "public/frontend/assets/images/flags/4x3/se.svg": {
-    "file": "assets/se.f66d6833.svg",
+    "file": "assets/images/se-f66d6833.svg",
     "src": "public/frontend/assets/images/flags/4x3/se.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sh.svg": {
-    "file": "assets/sh.8dca7c8c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sh.svg"
+  "public/frontend/assets/images/flags/1x1/sc.svg": {
+    "file": "assets/images/sc-a94e344b.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sc.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/sd.svg": {
+    "file": "assets/images/sd-6e0815b6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sd.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/se.svg": {
+    "file": "assets/images/se-544799be.svg",
+    "src": "public/frontend/assets/images/flags/1x1/se.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/sg.svg": {
+    "file": "assets/images/sg-bdddc8bb.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sg.svg"
   },
   "public/frontend/assets/images/flags/1x1/si.svg": {
-    "file": "assets/si.326f52cc.svg",
+    "file": "assets/images/si-326f52cc.svg",
     "src": "public/frontend/assets/images/flags/1x1/si.svg"
   },
   "public/frontend/assets/images/flags/4x3/sh.svg": {
-    "file": "assets/sh.97f3d73a.svg",
+    "file": "assets/images/sh-97f3d73a.svg",
     "src": "public/frontend/assets/images/flags/4x3/sh.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sj.svg": {
-    "file": "assets/sj.8f2626ae.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sj.svg"
-  },
   "public/frontend/assets/images/flags/4x3/sj.svg": {
-    "file": "assets/sj.2b90d2a2.svg",
+    "file": "assets/images/sj-2b90d2a2.svg",
     "src": "public/frontend/assets/images/flags/4x3/sj.svg"
   },
+  "public/frontend/assets/images/flags/1x1/sj.svg": {
+    "file": "assets/images/sj-8f2626ae.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sj.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/sk.svg": {
+    "file": "assets/images/sk-c44af2f5.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sk.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/sh.svg": {
+    "file": "assets/images/sh-8dca7c8c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sh.svg"
+  },
   "public/frontend/assets/images/flags/4x3/si.svg": {
-    "file": "assets/si.a81000f6.svg",
+    "file": "assets/images/si-a81000f6.svg",
     "src": "public/frontend/assets/images/flags/4x3/si.svg"
   },
   "public/frontend/assets/images/flags/4x3/sl.svg": {
-    "file": "assets/sl.61f5d2e8.svg",
+    "file": "assets/images/sl-61f5d2e8.svg",
     "src": "public/frontend/assets/images/flags/4x3/sl.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sl.svg": {
-    "file": "assets/sl.ac9791b8.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sl.svg"
+  "public/frontend/assets/images/flags/1x1/sk.svg": {
+    "file": "assets/images/sk-a692a0e2.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sk.svg"
   },
   "public/frontend/assets/images/flags/4x3/sn.svg": {
-    "file": "assets/sn.0e9f66e3.svg",
+    "file": "assets/images/sn-0e9f66e3.svg",
     "src": "public/frontend/assets/images/flags/4x3/sn.svg"
   },
   "public/frontend/assets/images/flags/4x3/sm.svg": {
-    "file": "assets/sm.f2923a29.svg",
+    "file": "assets/images/sm-f2923a29.svg",
     "src": "public/frontend/assets/images/flags/4x3/sm.svg"
   },
-  "public/frontend/assets/images/flags/1x1/sm.svg": {
-    "file": "assets/sm.e4d8d98a.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sm.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/sk.svg": {
-    "file": "assets/sk.a692a0e2.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sk.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/sk.svg": {
-    "file": "assets/sk.c44af2f5.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sk.svg"
+  "public/frontend/assets/images/flags/1x1/sl.svg": {
+    "file": "assets/images/sl-ac9791b8.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sl.svg"
   },
   "public/frontend/assets/images/flags/4x3/so.svg": {
-    "file": "assets/so.7329e2f2.svg",
+    "file": "assets/images/so-7329e2f2.svg",
     "src": "public/frontend/assets/images/flags/4x3/so.svg"
   },
-  "public/frontend/assets/images/flags/4x3/sd.svg": {
-    "file": "assets/sd.86430fef.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sd.svg"
+  "public/frontend/assets/images/flags/1x1/sm.svg": {
+    "file": "assets/images/sm-e4d8d98a.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sm.svg"
   },
   "public/frontend/assets/images/flags/1x1/sn.svg": {
-    "file": "assets/sn.f95340e8.svg",
+    "file": "assets/images/sn-f95340e8.svg",
     "src": "public/frontend/assets/images/flags/1x1/sn.svg"
   },
   "public/frontend/assets/images/flags/1x1/so.svg": {
-    "file": "assets/so.dc3666c8.svg",
+    "file": "assets/images/so-dc3666c8.svg",
     "src": "public/frontend/assets/images/flags/1x1/so.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ss.svg": {
-    "file": "assets/ss.a75cc5c2.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ss.svg"
-  },
   "public/frontend/assets/images/flags/4x3/sr.svg": {
-    "file": "assets/sr.4c6921f0.svg",
+    "file": "assets/images/sr-4c6921f0.svg",
     "src": "public/frontend/assets/images/flags/4x3/sr.svg"
   },
+  "public/frontend/assets/images/flags/4x3/ss.svg": {
+    "file": "assets/images/ss-a75cc5c2.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ss.svg"
+  },
   "public/frontend/assets/images/flags/1x1/sr.svg": {
-    "file": "assets/sr.df3bb5a4.svg",
+    "file": "assets/images/sr-df3bb5a4.svg",
     "src": "public/frontend/assets/images/flags/1x1/sr.svg"
   },
   "public/frontend/assets/images/flags/4x3/st.svg": {
-    "file": "assets/st.89917e67.svg",
+    "file": "assets/images/st-89917e67.svg",
     "src": "public/frontend/assets/images/flags/4x3/st.svg"
   },
-  "public/frontend/assets/images/flags/1x1/st.svg": {
-    "file": "assets/st.edc1e335.svg",
-    "src": "public/frontend/assets/images/flags/1x1/st.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/sx.svg": {
-    "file": "assets/sx.bc2b9d87.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sx.svg"
-  },
   "public/frontend/assets/images/flags/1x1/ss.svg": {
-    "file": "assets/ss.b56255a7.svg",
+    "file": "assets/images/ss-b56255a7.svg",
     "src": "public/frontend/assets/images/flags/1x1/ss.svg"
   },
+  "public/frontend/assets/images/flags/1x1/sv.svg": {
+    "file": "assets/images/sv-bfd551e0.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sv.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/st.svg": {
+    "file": "assets/images/st-edc1e335.svg",
+    "src": "public/frontend/assets/images/flags/1x1/st.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/sy.svg": {
+    "file": "assets/images/sy-c2b8ea5c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/sy.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/sx.svg": {
+    "file": "assets/images/sx-bc2b9d87.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sx.svg"
+  },
   "public/frontend/assets/images/flags/4x3/sv.svg": {
-    "file": "assets/sv.4eeba886.svg",
+    "file": "assets/images/sv-4eeba886.svg",
     "src": "public/frontend/assets/images/flags/4x3/sv.svg"
   },
+  "public/frontend/assets/images/flags/4x3/sz.svg": {
+    "file": "assets/images/sz-3493f0d3.svg",
+    "src": "public/frontend/assets/images/flags/4x3/sz.svg"
+  },
   "public/frontend/assets/images/flags/4x3/sy.svg": {
-    "file": "assets/sy.ee51b1ee.svg",
+    "file": "assets/images/sy-ee51b1ee.svg",
     "src": "public/frontend/assets/images/flags/4x3/sy.svg"
   },
   "public/frontend/assets/images/flags/1x1/sx.svg": {
-    "file": "assets/sx.a7ce3f77.svg",
+    "file": "assets/images/sx-a7ce3f77.svg",
     "src": "public/frontend/assets/images/flags/1x1/sx.svg"
   },
-  "public/frontend/assets/images/flags/4x3/sz.svg": {
-    "file": "assets/sz.3493f0d3.svg",
-    "src": "public/frontend/assets/images/flags/4x3/sz.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/sy.svg": {
-    "file": "assets/sy.c2b8ea5c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sy.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/tc.svg": {
-    "file": "assets/tc.a43f3052.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tc.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/sv.svg": {
-    "file": "assets/sv.bfd551e0.svg",
-    "src": "public/frontend/assets/images/flags/1x1/sv.svg"
+  "public/frontend/assets/images/flags/1x1/tc.svg": {
+    "file": "assets/images/tc-1b4d531e.svg",
+    "src": "public/frontend/assets/images/flags/1x1/tc.svg"
   },
   "public/frontend/assets/images/flags/1x1/sz.svg": {
-    "file": "assets/sz.8fd55a03.svg",
+    "file": "assets/images/sz-8fd55a03.svg",
     "src": "public/frontend/assets/images/flags/1x1/sz.svg"
   },
   "public/frontend/assets/images/flags/1x1/td.svg": {
-    "file": "assets/td.a4e9fc03.svg",
+    "file": "assets/images/td-a4e9fc03.svg",
     "src": "public/frontend/assets/images/flags/1x1/td.svg"
   },
+  "public/frontend/assets/images/flags/4x3/tg.svg": {
+    "file": "assets/images/tg-bcd3ba02.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tg.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/tf.svg": {
+    "file": "assets/images/tf-6d0db0fe.svg",
+    "src": "public/frontend/assets/images/flags/1x1/tf.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/th.svg": {
+    "file": "assets/images/th-be606262.svg",
+    "src": "public/frontend/assets/images/flags/4x3/th.svg"
+  },
   "public/frontend/assets/images/flags/4x3/td.svg": {
-    "file": "assets/td.af0714f9.svg",
+    "file": "assets/images/td-af0714f9.svg",
     "src": "public/frontend/assets/images/flags/4x3/td.svg"
   },
   "public/frontend/assets/images/flags/1x1/tg.svg": {
-    "file": "assets/tg.f8aa89b2.svg",
+    "file": "assets/images/tg-f8aa89b2.svg",
     "src": "public/frontend/assets/images/flags/1x1/tg.svg"
   },
-  "public/frontend/assets/images/flags/1x1/tf.svg": {
-    "file": "assets/tf.6d0db0fe.svg",
-    "src": "public/frontend/assets/images/flags/1x1/tf.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/tf.svg": {
-    "file": "assets/tf.531476b2.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tf.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/tg.svg": {
-    "file": "assets/tg.bcd3ba02.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tg.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/tc.svg": {
-    "file": "assets/tc.1b4d531e.svg",
-    "src": "public/frontend/assets/images/flags/1x1/tc.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/th.svg": {
-    "file": "assets/th.be606262.svg",
-    "src": "public/frontend/assets/images/flags/4x3/th.svg"
-  },
   "public/frontend/assets/images/flags/1x1/th.svg": {
-    "file": "assets/th.bd853add.svg",
+    "file": "assets/images/th-bd853add.svg",
     "src": "public/frontend/assets/images/flags/1x1/th.svg"
   },
-  "public/frontend/assets/images/flags/4x3/tk.svg": {
-    "file": "assets/tk.c5f55813.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tk.svg"
-  },
   "public/frontend/assets/images/flags/4x3/tj.svg": {
-    "file": "assets/tj.121f42fd.svg",
+    "file": "assets/images/tj-121f42fd.svg",
     "src": "public/frontend/assets/images/flags/4x3/tj.svg"
   },
-  "public/frontend/assets/images/flags/1x1/tk.svg": {
-    "file": "assets/tk.330bbafc.svg",
-    "src": "public/frontend/assets/images/flags/1x1/tk.svg"
+  "public/frontend/assets/images/flags/4x3/tk.svg": {
+    "file": "assets/images/tk-c5f55813.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tk.svg"
   },
   "public/frontend/assets/images/flags/1x1/tj.svg": {
-    "file": "assets/tj.992f1bc5.svg",
+    "file": "assets/images/tj-992f1bc5.svg",
     "src": "public/frontend/assets/images/flags/1x1/tj.svg"
   },
+  "public/frontend/assets/images/flags/4x3/tc.svg": {
+    "file": "assets/images/tc-a43f3052.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tc.svg"
+  },
   "public/frontend/assets/images/flags/4x3/tl.svg": {
-    "file": "assets/tl.eb1fdfb1.svg",
+    "file": "assets/images/tl-eb1fdfb1.svg",
     "src": "public/frontend/assets/images/flags/4x3/tl.svg"
   },
-  "public/frontend/assets/images/flags/4x3/tm.svg": {
-    "file": "assets/tm.0c9a2207.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tm.svg"
+  "public/frontend/assets/images/flags/1x1/tk.svg": {
+    "file": "assets/images/tk-330bbafc.svg",
+    "src": "public/frontend/assets/images/flags/1x1/tk.svg"
   },
   "public/frontend/assets/images/flags/1x1/tl.svg": {
-    "file": "assets/tl.20a466ee.svg",
+    "file": "assets/images/tl-20a466ee.svg",
     "src": "public/frontend/assets/images/flags/1x1/tl.svg"
   },
+  "public/frontend/assets/images/flags/4x3/tn.svg": {
+    "file": "assets/images/tn-8a232082.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tn.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/tm.svg": {
+    "file": "assets/images/tm-0c9a2207.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tm.svg"
+  },
   "public/frontend/assets/images/flags/1x1/tm.svg": {
-    "file": "assets/tm.b3b284ec.svg",
+    "file": "assets/images/tm-b3b284ec.svg",
     "src": "public/frontend/assets/images/flags/1x1/tm.svg"
   },
-  "public/frontend/assets/images/flags/4x3/tr.svg": {
-    "file": "assets/tr.f543fa5e.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tr.svg"
-  },
   "public/frontend/assets/images/flags/1x1/tn.svg": {
-    "file": "assets/tn.8ef76d31.svg",
+    "file": "assets/images/tn-8ef76d31.svg",
     "src": "public/frontend/assets/images/flags/1x1/tn.svg"
   },
+  "public/frontend/assets/images/flags/1x1/to.svg": {
+    "file": "assets/images/to-509371cb.svg",
+    "src": "public/frontend/assets/images/flags/1x1/to.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/tf.svg": {
+    "file": "assets/images/tf-531476b2.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tf.svg"
+  },
   "public/frontend/assets/images/flags/4x3/to.svg": {
-    "file": "assets/to.28350327.svg",
+    "file": "assets/images/to-28350327.svg",
     "src": "public/frontend/assets/images/flags/4x3/to.svg"
   },
   "public/frontend/assets/images/flags/1x1/tr.svg": {
-    "file": "assets/tr.e0f4a60c.svg",
+    "file": "assets/images/tr-e0f4a60c.svg",
     "src": "public/frontend/assets/images/flags/1x1/tr.svg"
   },
-  "public/frontend/assets/images/flags/1x1/to.svg": {
-    "file": "assets/to.509371cb.svg",
-    "src": "public/frontend/assets/images/flags/1x1/to.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/tt.svg": {
-    "file": "assets/tt.73f2a773.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tt.svg"
+  "public/frontend/assets/images/flags/4x3/tr.svg": {
+    "file": "assets/images/tr-f543fa5e.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tr.svg"
   },
   "public/frontend/assets/images/flags/4x3/tv.svg": {
-    "file": "assets/tv.e64bcff8.svg",
+    "file": "assets/images/tv-e64bcff8.svg",
     "src": "public/frontend/assets/images/flags/4x3/tv.svg"
   },
   "public/frontend/assets/images/flags/1x1/tt.svg": {
-    "file": "assets/tt.fc7b27f1.svg",
+    "file": "assets/images/tt-fc7b27f1.svg",
     "src": "public/frontend/assets/images/flags/1x1/tt.svg"
   },
-  "public/frontend/assets/images/flags/4x3/tn.svg": {
-    "file": "assets/tn.8a232082.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tn.svg"
+  "public/frontend/assets/images/flags/4x3/tt.svg": {
+    "file": "assets/images/tt-73f2a773.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tt.svg"
   },
   "public/frontend/assets/images/flags/1x1/tw.svg": {
-    "file": "assets/tw.25514f28.svg",
+    "file": "assets/images/tw-25514f28.svg",
     "src": "public/frontend/assets/images/flags/1x1/tw.svg"
   },
-  "public/frontend/assets/images/flags/4x3/tw.svg": {
-    "file": "assets/tw.5e5c9693.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tw.svg"
-  },
   "public/frontend/assets/images/flags/1x1/tz.svg": {
-    "file": "assets/tz.a8bc4991.svg",
+    "file": "assets/images/tz-a8bc4991.svg",
     "src": "public/frontend/assets/images/flags/1x1/tz.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ua.svg": {
-    "file": "assets/ua.5587b630.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ua.svg"
+  "public/frontend/assets/images/flags/4x3/tz.svg": {
+    "file": "assets/images/tz-2dcd4e13.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tz.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/tw.svg": {
+    "file": "assets/images/tw-5e5c9693.svg",
+    "src": "public/frontend/assets/images/flags/4x3/tw.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/tv.svg": {
+    "file": "assets/images/tv-08b5b89c.svg",
+    "src": "public/frontend/assets/images/flags/1x1/tv.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ug.svg": {
+    "file": "assets/images/ug-59b1362b.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ug.svg"
   },
   "public/frontend/assets/images/flags/4x3/ua.svg": {
-    "file": "assets/ua.f8419b49.svg",
+    "file": "assets/images/ua-f8419b49.svg",
     "src": "public/frontend/assets/images/flags/4x3/ua.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ug.svg": {
-    "file": "assets/ug.762f7ef8.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ug.svg"
+  "public/frontend/assets/images/flags/1x1/ua.svg": {
+    "file": "assets/images/ua-5587b630.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ua.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/um.svg": {
+    "file": "assets/images/um-999dac6e.svg",
+    "src": "public/frontend/assets/images/flags/4x3/um.svg"
   },
   "public/frontend/assets/images/flags/1x1/um.svg": {
-    "file": "assets/um.2474e7d2.svg",
+    "file": "assets/images/um-2474e7d2.svg",
     "src": "public/frontend/assets/images/flags/1x1/um.svg"
   },
   "public/frontend/assets/images/flags/4x3/us.svg": {
-    "file": "assets/us.993a877a.svg",
+    "file": "assets/images/us-993a877a.svg",
     "src": "public/frontend/assets/images/flags/4x3/us.svg"
   },
   "public/frontend/assets/images/flags/4x3/uy.svg": {
-    "file": "assets/uy.0975025f.svg",
+    "file": "assets/images/uy-0975025f.svg",
     "src": "public/frontend/assets/images/flags/4x3/uy.svg"
   },
-  "public/frontend/assets/images/flags/1x1/tv.svg": {
-    "file": "assets/tv.08b5b89c.svg",
-    "src": "public/frontend/assets/images/flags/1x1/tv.svg"
-  },
   "public/frontend/assets/images/flags/1x1/us.svg": {
-    "file": "assets/us.0b0c6f89.svg",
+    "file": "assets/images/us-0b0c6f89.svg",
     "src": "public/frontend/assets/images/flags/1x1/us.svg"
   },
-  "public/frontend/assets/images/flags/4x3/um.svg": {
-    "file": "assets/um.999dac6e.svg",
-    "src": "public/frontend/assets/images/flags/4x3/um.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/uz.svg": {
-    "file": "assets/uz.ba831720.svg",
-    "src": "public/frontend/assets/images/flags/4x3/uz.svg"
-  },
   "public/frontend/assets/images/flags/1x1/uy.svg": {
-    "file": "assets/uy.39a77b68.svg",
+    "file": "assets/images/uy-39a77b68.svg",
     "src": "public/frontend/assets/images/flags/1x1/uy.svg"
   },
+  "public/frontend/assets/images/flags/4x3/uz.svg": {
+    "file": "assets/images/uz-ba831720.svg",
+    "src": "public/frontend/assets/images/flags/4x3/uz.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ug.svg": {
+    "file": "assets/images/ug-762f7ef8.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ug.svg"
+  },
   "public/frontend/assets/images/flags/1x1/uz.svg": {
-    "file": "assets/uz.0e22ede1.svg",
+    "file": "assets/images/uz-0e22ede1.svg",
     "src": "public/frontend/assets/images/flags/1x1/uz.svg"
   },
-  "public/frontend/assets/images/flags/1x1/vc.svg": {
-    "file": "assets/vc.7657cde9.svg",
-    "src": "public/frontend/assets/images/flags/1x1/vc.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ve.svg": {
-    "file": "assets/ve.b8c2382a.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ve.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/ug.svg": {
-    "file": "assets/ug.59b1362b.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ug.svg"
-  },
   "public/frontend/assets/images/flags/4x3/va.svg": {
-    "file": "assets/va.4b724519.svg",
+    "file": "assets/images/va-4b724519.svg",
     "src": "public/frontend/assets/images/flags/4x3/va.svg"
   },
+  "public/frontend/assets/images/flags/1x1/va.svg": {
+    "file": "assets/images/va-ce11ac27.svg",
+    "src": "public/frontend/assets/images/flags/1x1/va.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/vc.svg": {
+    "file": "assets/images/vc-7657cde9.svg",
+    "src": "public/frontend/assets/images/flags/1x1/vc.svg"
+  },
   "public/frontend/assets/images/flags/4x3/vc.svg": {
-    "file": "assets/vc.8edceb2e.svg",
+    "file": "assets/images/vc-8edceb2e.svg",
     "src": "public/frontend/assets/images/flags/4x3/vc.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ve.svg": {
-    "file": "assets/ve.6f0b1bbd.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ve.svg"
+  "public/frontend/assets/images/flags/1x1/vg.svg": {
+    "file": "assets/images/vg-4b65a270.svg",
+    "src": "public/frontend/assets/images/flags/1x1/vg.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/ve.svg": {
+    "file": "assets/images/ve-b8c2382a.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ve.svg"
   },
   "public/frontend/assets/images/flags/4x3/vn.svg": {
-    "file": "assets/vn.5acd191f.svg",
+    "file": "assets/images/vn-5acd191f.svg",
     "src": "public/frontend/assets/images/flags/4x3/vn.svg"
   },
+  "public/frontend/assets/images/flags/4x3/vi.svg": {
+    "file": "assets/images/vi-b5682c56.svg",
+    "src": "public/frontend/assets/images/flags/4x3/vi.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ve.svg": {
+    "file": "assets/images/ve-6f0b1bbd.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ve.svg"
+  },
   "public/frontend/assets/images/flags/4x3/vg.svg": {
-    "file": "assets/vg.0ed8b09c.svg",
+    "file": "assets/images/vg-0ed8b09c.svg",
     "src": "public/frontend/assets/images/flags/4x3/vg.svg"
   },
   "public/frontend/assets/images/flags/1x1/vi.svg": {
-    "file": "assets/vi.dab8ff6a.svg",
+    "file": "assets/images/vi-dab8ff6a.svg",
     "src": "public/frontend/assets/images/flags/1x1/vi.svg"
   },
-  "public/frontend/assets/images/flags/1x1/va.svg": {
-    "file": "assets/va.ce11ac27.svg",
-    "src": "public/frontend/assets/images/flags/1x1/va.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/tz.svg": {
-    "file": "assets/tz.2dcd4e13.svg",
-    "src": "public/frontend/assets/images/flags/4x3/tz.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/vi.svg": {
-    "file": "assets/vi.b5682c56.svg",
-    "src": "public/frontend/assets/images/flags/4x3/vi.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/vu.svg": {
-    "file": "assets/vu.63261ee5.svg",
-    "src": "public/frontend/assets/images/flags/4x3/vu.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/vg.svg": {
-    "file": "assets/vg.4b65a270.svg",
-    "src": "public/frontend/assets/images/flags/1x1/vg.svg"
-  },
   "public/frontend/assets/images/flags/1x1/vn.svg": {
-    "file": "assets/vn.b66ae113.svg",
+    "file": "assets/images/vn-b66ae113.svg",
     "src": "public/frontend/assets/images/flags/1x1/vn.svg"
   },
-  "public/frontend/assets/images/flags/4x3/wf.svg": {
-    "file": "assets/wf.a2007f09.svg",
-    "src": "public/frontend/assets/images/flags/4x3/wf.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/vu.svg": {
-    "file": "assets/vu.9e138716.svg",
-    "src": "public/frontend/assets/images/flags/1x1/vu.svg"
+  "public/frontend/assets/images/flags/4x3/vu.svg": {
+    "file": "assets/images/vu-63261ee5.svg",
+    "src": "public/frontend/assets/images/flags/4x3/vu.svg"
   },
   "public/frontend/assets/images/flags/1x1/wf.svg": {
-    "file": "assets/wf.e5746c60.svg",
+    "file": "assets/images/wf-e5746c60.svg",
     "src": "public/frontend/assets/images/flags/1x1/wf.svg"
   },
-  "public/frontend/assets/images/flags/1x1/ye.svg": {
-    "file": "assets/ye.5a0a5659.svg",
-    "src": "public/frontend/assets/images/flags/1x1/ye.svg"
+  "public/frontend/assets/images/flags/1x1/vu.svg": {
+    "file": "assets/images/vu-9e138716.svg",
+    "src": "public/frontend/assets/images/flags/1x1/vu.svg"
   },
-  "public/frontend/assets/images/flags/4x3/ws.svg": {
-    "file": "assets/ws.d8f31cd3.svg",
-    "src": "public/frontend/assets/images/flags/4x3/ws.svg"
+  "public/frontend/assets/images/flags/4x3/wf.svg": {
+    "file": "assets/images/wf-a2007f09.svg",
+    "src": "public/frontend/assets/images/flags/4x3/wf.svg"
   },
   "public/frontend/assets/images/flags/1x1/ws.svg": {
-    "file": "assets/ws.02300e43.svg",
+    "file": "assets/images/ws-02300e43.svg",
     "src": "public/frontend/assets/images/flags/1x1/ws.svg"
   },
-  "public/frontend/assets/images/flags/4x3/yt.svg": {
-    "file": "assets/yt.a777a4bd.svg",
-    "src": "public/frontend/assets/images/flags/4x3/yt.svg"
+  "public/frontend/assets/images/flags/4x3/ws.svg": {
+    "file": "assets/images/ws-d8f31cd3.svg",
+    "src": "public/frontend/assets/images/flags/4x3/ws.svg"
   },
   "public/frontend/assets/images/flags/4x3/ye.svg": {
-    "file": "assets/ye.24e54880.svg",
+    "file": "assets/images/ye-24e54880.svg",
     "src": "public/frontend/assets/images/flags/4x3/ye.svg"
   },
-  "public/frontend/assets/images/flags/4x3/za.svg": {
-    "file": "assets/za.4b03f218.svg",
-    "src": "public/frontend/assets/images/flags/4x3/za.svg"
+  "public/frontend/assets/images/flags/4x3/yt.svg": {
+    "file": "assets/images/yt-a777a4bd.svg",
+    "src": "public/frontend/assets/images/flags/4x3/yt.svg"
+  },
+  "public/frontend/assets/images/flags/1x1/ye.svg": {
+    "file": "assets/images/ye-5a0a5659.svg",
+    "src": "public/frontend/assets/images/flags/1x1/ye.svg"
   },
   "public/frontend/assets/images/flags/1x1/za.svg": {
-    "file": "assets/za.418f7e11.svg",
+    "file": "assets/images/za-418f7e11.svg",
     "src": "public/frontend/assets/images/flags/1x1/za.svg"
   },
+  "public/frontend/assets/images/flags/4x3/za.svg": {
+    "file": "assets/images/za-4b03f218.svg",
+    "src": "public/frontend/assets/images/flags/4x3/za.svg"
+  },
   "public/frontend/assets/images/flags/1x1/yt.svg": {
-    "file": "assets/yt.d5ea7bfe.svg",
+    "file": "assets/images/yt-d5ea7bfe.svg",
     "src": "public/frontend/assets/images/flags/1x1/yt.svg"
   },
+  "public/frontend/assets/images/flags/1x1/zw.svg": {
+    "file": "assets/images/zw-036d36f3.svg",
+    "src": "public/frontend/assets/images/flags/1x1/zw.svg"
+  },
   "public/frontend/assets/images/flags/1x1/zm.svg": {
-    "file": "assets/zm.f438d8b9.svg",
+    "file": "assets/images/zm-f438d8b9.svg",
     "src": "public/frontend/assets/images/flags/1x1/zm.svg"
   },
   "public/frontend/assets/images/flags/4x3/zw.svg": {
-    "file": "assets/zw.bfeb5c6b.svg",
+    "file": "assets/images/zw-bfeb5c6b.svg",
     "src": "public/frontend/assets/images/flags/4x3/zw.svg"
   },
   "public/frontend/assets/images/flags/4x3/zm.svg": {
-    "file": "assets/zm.a6d0fc07.svg",
+    "file": "assets/images/zm-a6d0fc07.svg",
     "src": "public/frontend/assets/images/flags/4x3/zm.svg"
   },
-  "public/frontend/assets/images/flags/1x1/zw.svg": {
-    "file": "assets/zw.036d36f3.svg",
-    "src": "public/frontend/assets/images/flags/1x1/zw.svg"
-  },
-  "public/frontend/assets/images/flags/4x3/gb-nir.svg": {
-    "file": "assets/gb-nir.3632f247.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gb-nir.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/gb-eng.svg": {
-    "file": "assets/gb-eng.d05e6763.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gb-eng.svg"
-  },
-  "public/frontend/assets/images/flags/1x1/eu.svg": {
-    "file": "assets/eu.5ff22593.svg",
-    "src": "public/frontend/assets/images/flags/1x1/eu.svg"
-  },
   "public/frontend/assets/images/flags/4x3/gb-eng.svg": {
-    "file": "assets/gb-eng.493c7e0b.svg",
+    "file": "assets/images/gb-eng-493c7e0b.svg",
     "src": "public/frontend/assets/images/flags/4x3/gb-eng.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gb-sct.svg": {
-    "file": "assets/gb-sct.04d6456d.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gb-sct.svg"
-  },
   "public/frontend/assets/images/flags/4x3/eu.svg": {
-    "file": "assets/eu.61095db6.svg",
+    "file": "assets/images/eu-61095db6.svg",
     "src": "public/frontend/assets/images/flags/4x3/eu.svg"
   },
-  "public/frontend/assets/images/flags/4x3/gb-wls.svg": {
-    "file": "assets/gb-wls.0b051946.svg",
-    "src": "public/frontend/assets/images/flags/4x3/gb-wls.svg"
+  "public/frontend/assets/images/flags/1x1/eu.svg": {
+    "file": "assets/images/eu-5ff22593.svg",
+    "src": "public/frontend/assets/images/flags/1x1/eu.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gb-nir.svg": {
-    "file": "assets/gb-nir.b70e7bf6.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gb-nir.svg"
+  "public/frontend/assets/images/flags/1x1/gb-eng.svg": {
+    "file": "assets/images/gb-eng-d05e6763.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gb-eng.svg"
   },
-  "public/frontend/assets/images/flags/4x3/xk.svg": {
-    "file": "assets/xk.93535754.svg",
-    "src": "public/frontend/assets/images/flags/4x3/xk.svg"
+  "public/frontend/assets/images/flags/4x3/gb-sct.svg": {
+    "file": "assets/images/gb-sct-04d6456d.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gb-sct.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gb-nir.svg": {
+    "file": "assets/images/gb-nir-3632f247.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gb-nir.svg"
   },
   "public/frontend/assets/images/flags/1x1/gb-sct.svg": {
-    "file": "assets/gb-sct.495476e3.svg",
+    "file": "assets/images/gb-sct-495476e3.svg",
     "src": "public/frontend/assets/images/flags/1x1/gb-sct.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gb-nir.svg": {
+    "file": "assets/images/gb-nir-b70e7bf6.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gb-nir.svg"
+  },
   "public/frontend/assets/images/flags/1x1/un.svg": {
-    "file": "assets/un.ebf144a0.svg",
+    "file": "assets/images/un-ebf144a0.svg",
     "src": "public/frontend/assets/images/flags/1x1/un.svg"
   },
-  "public/frontend/assets/images/flags/1x1/gb-wls.svg": {
-    "file": "assets/gb-wls.2cd947af.svg",
-    "src": "public/frontend/assets/images/flags/1x1/gb-wls.svg"
-  },
   "public/frontend/assets/images/flags/1x1/xk.svg": {
-    "file": "assets/xk.7ddb02d4.svg",
+    "file": "assets/images/xk-7ddb02d4.svg",
     "src": "public/frontend/assets/images/flags/1x1/xk.svg"
   },
+  "public/frontend/assets/images/flags/1x1/gb-wls.svg": {
+    "file": "assets/images/gb-wls-2cd947af.svg",
+    "src": "public/frontend/assets/images/flags/1x1/gb-wls.svg"
+  },
+  "public/frontend/assets/images/flags/4x3/gb-wls.svg": {
+    "file": "assets/images/gb-wls-0b051946.svg",
+    "src": "public/frontend/assets/images/flags/4x3/gb-wls.svg"
+  },
   "public/frontend/assets/images/flags/4x3/un.svg": {
-    "file": "assets/un.134808e7.svg",
+    "file": "assets/images/un-134808e7.svg",
     "src": "public/frontend/assets/images/flags/4x3/un.svg"
   },
-  "public/frontend/assets/fonts/custom/flaticon.woff": {
-    "file": "assets/flaticon.b5bd3369.woff",
-    "src": "public/frontend/assets/fonts/custom/flaticon.woff"
-  },
-  "public/frontend/assets/fonts/custom/flaticon.woff2": {
-    "file": "assets/flaticon.97e027aa.woff2",
-    "src": "public/frontend/assets/fonts/custom/flaticon.woff2"
-  },
-  "public/frontend/assets/fonts/custom/flaticon.eot": {
-    "file": "assets/flaticon.98e29023.eot",
-    "src": "public/frontend/assets/fonts/custom/flaticon.eot"
+  "public/frontend/assets/images/flags/4x3/xk.svg": {
+    "file": "assets/images/xk-93535754.svg",
+    "src": "public/frontend/assets/images/flags/4x3/xk.svg"
   },
   "public/frontend/assets/fonts/custom/flaticon.svg": {
-    "file": "assets/flaticon.d8b0ff86.svg",
+    "file": "assets/images/flaticon-d8b0ff86.svg",
     "src": "public/frontend/assets/fonts/custom/flaticon.svg"
   },
   "resources/frontend/js/app.js": {
-    "file": "assets/app.958c83ad.js",
+    "file": "assets/js/app-ab2decac.js",
     "src": "resources/frontend/js/app.js",
     "isEntry": true,
+    "imports": [
+      "_ui-c1cefd58.js",
+      "_vendor-edfd1533.js"
+    ],
     "css": [
-      "assets/app.9407ce34.css"
+      "assets/css/app-e335f7fe.css"
     ],
     "assets": [
-      "assets/flaticon.d3c5f166.ttf",
-      "assets/flaticon.b5bd3369.woff",
-      "assets/flaticon.97e027aa.woff2",
-      "assets/flaticon.98e29023.eot",
-      "assets/flaticon.d8b0ff86.svg",
-      "assets/ad.ba0aebe3.svg",
-      "assets/ad.06eee495.svg",
-      "assets/ae.85856a24.svg",
-      "assets/ae.f96ac8f1.svg",
-      "assets/af.6942b668.svg",
-      "assets/af.fbdda080.svg",
-      "assets/ag.0208e40f.svg",
-      "assets/ag.26e32e0c.svg",
-      "assets/ai.492d3faf.svg",
-      "assets/ai.ab7afe90.svg",
-      "assets/al.32a4ddba.svg",
-      "assets/al.ff37bae3.svg",
-      "assets/am.f01a2d71.svg",
-      "assets/am.76ed60e4.svg",
-      "assets/ao.3fbd8c93.svg",
-      "assets/ao.f9115c63.svg",
-      "assets/aq.3a338ba9.svg",
-      "assets/aq.7ef95c6f.svg",
-      "assets/ar.a4812c5f.svg",
-      "assets/ar.e63f7008.svg",
-      "assets/as.657c7bfe.svg",
-      "assets/as.7792626c.svg",
-      "assets/at.f68db45e.svg",
-      "assets/at.2e91e6e5.svg",
-      "assets/au.ae60c625.svg",
-      "assets/au.1010481d.svg",
-      "assets/aw.f8ee7ebf.svg",
-      "assets/aw.f7adcd83.svg",
-      "assets/ax.04bbfdcf.svg",
-      "assets/ax.b2c1fe92.svg",
-      "assets/az.944a78f0.svg",
-      "assets/az.252c05fd.svg",
-      "assets/ba.b82fc409.svg",
-      "assets/ba.9dc26ac0.svg",
-      "assets/bb.174a3782.svg",
-      "assets/bb.10c05fd8.svg",
-      "assets/bd.57ffcec3.svg",
-      "assets/bd.15c41779.svg",
-      "assets/be.ea372035.svg",
-      "assets/be.bd6902f5.svg",
-      "assets/bf.699163e6.svg",
-      "assets/bf.de72e8c1.svg",
-      "assets/bg.d161b5a6.svg",
-      "assets/bg.ee395f54.svg",
-      "assets/bh.1cb77256.svg",
-      "assets/bh.dab563ee.svg",
-      "assets/bi.a1e8624f.svg",
-      "assets/bi.350003c1.svg",
-      "assets/bj.de342020.svg",
-      "assets/bj.26681a31.svg",
-      "assets/bl.56573c6d.svg",
-      "assets/bl.312eb7aa.svg",
-      "assets/bm.9129465d.svg",
-      "assets/bm.35971273.svg",
-      "assets/bn.7335659a.svg",
-      "assets/bn.e6b27a40.svg",
-      "assets/bo.62b99b5f.svg",
-      "assets/bo.35d2ed7a.svg",
-      "assets/bq.f36cf2e0.svg",
-      "assets/bq.6b02a8a9.svg",
-      "assets/br.2ebf6dd1.svg",
-      "assets/br.476bb390.svg",
-      "assets/bs.6ae62f6e.svg",
-      "assets/bs.ba88d97b.svg",
-      "assets/bt.eeb45b76.svg",
-      "assets/bt.0889616c.svg",
-      "assets/bv.3ad33ce4.svg",
-      "assets/bv.61643acd.svg",
-      "assets/bw.97fba704.svg",
-      "assets/bw.bf488db6.svg",
-      "assets/by.fd0ab5e5.svg",
-      "assets/by.59edfb73.svg",
-      "assets/bz.053320e9.svg",
-      "assets/bz.5345c6db.svg",
-      "assets/ca.04140f20.svg",
-      "assets/ca.f98aa5c4.svg",
-      "assets/cc.03006497.svg",
-      "assets/cc.951ce9f8.svg",
-      "assets/cd.4d606373.svg",
-      "assets/cd.17b86046.svg",
-      "assets/cf.d0ed4f5b.svg",
-      "assets/cf.65f6272b.svg",
-      "assets/cg.f4dfef6c.svg",
-      "assets/cg.7db5feb8.svg",
-      "assets/ch.effbae27.svg",
-      "assets/ch.ac6ad0e9.svg",
-      "assets/ci.ad93a3b1.svg",
-      "assets/ci.490d683b.svg",
-      "assets/ck.8e0e3378.svg",
-      "assets/ck.c36a25f6.svg",
-      "assets/cl.3df5f9b5.svg",
-      "assets/cl.e68450ae.svg",
-      "assets/cm.6a36f6ee.svg",
-      "assets/cm.b7a6c00b.svg",
-      "assets/cn.5056752a.svg",
-      "assets/cn.d754a55c.svg",
-      "assets/co.0b73af67.svg",
-      "assets/co.bb9c71af.svg",
-      "assets/cr.2e847fcc.svg",
-      "assets/cr.f3bf37d4.svg",
-      "assets/cu.0008c4d4.svg",
-      "assets/cu.cd9eaff0.svg",
-      "assets/cv.7c6190b8.svg",
-      "assets/cv.0f9b5a88.svg",
-      "assets/cw.c7e1f868.svg",
-      "assets/cw.ce256896.svg",
-      "assets/cx.abb6330d.svg",
-      "assets/cx.8bdb063c.svg",
-      "assets/cy.516d3e09.svg",
-      "assets/cy.006e42fc.svg",
-      "assets/cz.5f94f95a.svg",
-      "assets/cz.e7d98d2e.svg",
-      "assets/de.ffc64b3d.svg",
-      "assets/de.019877c7.svg",
-      "assets/dj.4a7c1967.svg",
-      "assets/dj.ad0116e7.svg",
-      "assets/dk.edf424a2.svg",
-      "assets/dk.5b20e142.svg",
-      "assets/dm.78e13d33.svg",
-      "assets/dm.d9c4e93b.svg",
-      "assets/do.c627a309.svg",
-      "assets/do.7391f43c.svg",
-      "assets/dz.8f698b5c.svg",
-      "assets/dz.cb0eae2c.svg",
-      "assets/ec.6b20422b.svg",
-      "assets/ec.caab2a89.svg",
-      "assets/ee.9cf3530a.svg",
-      "assets/ee.39ddc235.svg",
-      "assets/eg.ce981858.svg",
-      "assets/eg.a257194f.svg",
-      "assets/eh.7b025395.svg",
-      "assets/eh.ee827cf9.svg",
-      "assets/er.9fed936e.svg",
-      "assets/er.8b382057.svg",
-      "assets/es.99142004.svg",
-      "assets/es.62d33b4e.svg",
-      "assets/et.e14910bd.svg",
-      "assets/et.3e4d2409.svg",
-      "assets/fi.7dd013f0.svg",
-      "assets/fi.391ecb43.svg",
-      "assets/fj.03610e70.svg",
-      "assets/fj.13acdaa3.svg",
-      "assets/fk.b30227bc.svg",
-      "assets/fk.c04eb13e.svg",
-      "assets/fm.ad7a8193.svg",
-      "assets/fm.10c758e8.svg",
-      "assets/fo.5b0bef41.svg",
-      "assets/fo.c317b794.svg",
-      "assets/fr.6a273def.svg",
-      "assets/fr.50af38c1.svg",
-      "assets/ga.ad40ff8e.svg",
-      "assets/ga.427b2d83.svg",
-      "assets/gb.391d363d.svg",
-      "assets/gb.2060fd6f.svg",
-      "assets/gd.4c820c84.svg",
-      "assets/gd.f73c8433.svg",
-      "assets/ge.9af09347.svg",
-      "assets/ge.21db182c.svg",
-      "assets/gf.381b56c0.svg",
-      "assets/gf.002b6f33.svg",
-      "assets/gg.d6cd82a5.svg",
-      "assets/gg.e3d7433b.svg",
-      "assets/gh.49baee8e.svg",
-      "assets/gh.d099df2b.svg",
-      "assets/gi.9a976900.svg",
-      "assets/gi.f719ddb4.svg",
-      "assets/gl.264aba05.svg",
-      "assets/gl.52339138.svg",
-      "assets/gm.debe62c9.svg",
-      "assets/gm.d483c71c.svg",
-      "assets/gn.7e882fbb.svg",
-      "assets/gn.6869cae3.svg",
-      "assets/gp.cf71bed0.svg",
-      "assets/gp.167415e5.svg",
-      "assets/gq.5be3787c.svg",
-      "assets/gq.30d65522.svg",
-      "assets/gr.17ae578c.svg",
-      "assets/gr.28480c77.svg",
-      "assets/gs.341c1936.svg",
-      "assets/gs.543a386f.svg",
-      "assets/gt.e08e6db9.svg",
-      "assets/gt.6e736547.svg",
-      "assets/gu.6ebeb63e.svg",
-      "assets/gu.dee4e7a3.svg",
-      "assets/gw.14ef2abc.svg",
-      "assets/gw.c1488852.svg",
-      "assets/gy.ebf6b2ae.svg",
-      "assets/gy.6c4a695c.svg",
-      "assets/hk.f2da0e4d.svg",
-      "assets/hk.a1289720.svg",
-      "assets/hm.41a3c78a.svg",
-      "assets/hm.70a23e57.svg",
-      "assets/hn.7ca52700.svg",
-      "assets/hn.47b2bb12.svg",
-      "assets/hr.86c1c119.svg",
-      "assets/hr.fc9efad3.svg",
-      "assets/ht.f13596b6.svg",
-      "assets/ht.c64e55bb.svg",
-      "assets/hu.85b2a179.svg",
-      "assets/hu.713a22cb.svg",
-      "assets/id.1c9f8f67.svg",
-      "assets/id.41cd773a.svg",
-      "assets/ie.d2bc890d.svg",
-      "assets/ie.b1d4bcfb.svg",
-      "assets/il.ba450783.svg",
-      "assets/il.16056853.svg",
-      "assets/im.779a772e.svg",
-      "assets/im.fbf33f74.svg",
-      "assets/in.f84909e8.svg",
-      "assets/in.d5a7b107.svg",
-      "assets/io.ec4add52.svg",
-      "assets/io.dbada08e.svg",
-      "assets/iq.20c8101e.svg",
-      "assets/iq.a37a96db.svg",
-      "assets/ir.3669c43a.svg",
-      "assets/ir.77e7b712.svg",
-      "assets/is.c8aadc5a.svg",
-      "assets/is.8f5bfa8e.svg",
-      "assets/it.f242a380.svg",
-      "assets/it.9a11ba5a.svg",
-      "assets/je.ebcdbc1c.svg",
-      "assets/je.c8bcf82a.svg",
-      "assets/jm.d694530e.svg",
-      "assets/jm.19270257.svg",
-      "assets/jo.b6f37948.svg",
-      "assets/jo.57e366ec.svg",
-      "assets/jp.2afcf02d.svg",
-      "assets/jp.b6d639e3.svg",
-      "assets/ke.a4931067.svg",
-      "assets/ke.998b7028.svg",
-      "assets/kg.a1c0df15.svg",
-      "assets/kg.ff50bd9a.svg",
-      "assets/kh.86d67e28.svg",
-      "assets/kh.6343dcbd.svg",
-      "assets/ki.e3fcb3f1.svg",
-      "assets/ki.bed4fe4f.svg",
-      "assets/km.380e0678.svg",
-      "assets/km.49ef57cd.svg",
-      "assets/kn.e6bdc560.svg",
-      "assets/kn.c50e0132.svg",
-      "assets/kp.949bbf1d.svg",
-      "assets/kp.d022fb12.svg",
-      "assets/kr.c134eb51.svg",
-      "assets/kr.44578454.svg",
-      "assets/kw.dcee4eaa.svg",
-      "assets/kw.0216efc0.svg",
-      "assets/ky.dee59fa8.svg",
-      "assets/ky.b06c1b91.svg",
-      "assets/kz.6ff359b3.svg",
-      "assets/kz.7c71c458.svg",
-      "assets/la.2ca3486a.svg",
-      "assets/la.ad9bc085.svg",
-      "assets/lb.7c57c752.svg",
-      "assets/lb.824407f8.svg",
-      "assets/lc.e041b311.svg",
-      "assets/lc.7cfa2d1f.svg",
-      "assets/li.c2eda636.svg",
-      "assets/li.e76f1f79.svg",
-      "assets/lk.37c9f6a8.svg",
-      "assets/lk.15aff984.svg",
-      "assets/lr.3b9b9e51.svg",
-      "assets/lr.ae7c3741.svg",
-      "assets/ls.b6d10aea.svg",
-      "assets/ls.adfc6288.svg",
-      "assets/lt.9426893a.svg",
-      "assets/lt.54ad29ae.svg",
-      "assets/lu.828df18a.svg",
-      "assets/lu.102a2624.svg",
-      "assets/lv.f1de0e70.svg",
-      "assets/lv.85cebce4.svg",
-      "assets/ly.af5ac8f5.svg",
-      "assets/ly.55e13c21.svg",
-      "assets/ma.14dc2896.svg",
-      "assets/ma.d1cdb7af.svg",
-      "assets/mc.20c581a0.svg",
-      "assets/mc.d185d42f.svg",
-      "assets/md.2b1dc58f.svg",
-      "assets/md.f7e4e2cd.svg",
-      "assets/me.22f8fe4b.svg",
-      "assets/me.e0648ba7.svg",
-      "assets/mf.278a12fd.svg",
-      "assets/mf.b7f4342c.svg",
-      "assets/mg.05aea9ca.svg",
-      "assets/mg.56ed8bf8.svg",
-      "assets/mh.2af83921.svg",
-      "assets/mh.274dcc8c.svg",
-      "assets/mk.103a71ce.svg",
-      "assets/mk.940cb0ee.svg",
-      "assets/ml.f57ee880.svg",
-      "assets/ml.41efbabc.svg",
-      "assets/mm.715d61d5.svg",
-      "assets/mm.7307679f.svg",
-      "assets/mn.335a0a03.svg",
-      "assets/mn.2030b855.svg",
-      "assets/mo.bf239f52.svg",
-      "assets/mo.6fe794b3.svg",
-      "assets/mp.f4fe2150.svg",
-      "assets/mp.9ce4e486.svg",
-      "assets/mq.2a6acc7e.svg",
-      "assets/mq.2b7e943a.svg",
-      "assets/mr.77f290fd.svg",
-      "assets/mr.b6135812.svg",
-      "assets/ms.d9db08ce.svg",
-      "assets/ms.c1b31efe.svg",
-      "assets/mt.6b1d8b79.svg",
-      "assets/mt.da669be7.svg",
-      "assets/mu.6d335805.svg",
-      "assets/mu.39881a9b.svg",
-      "assets/mv.7afa2ed7.svg",
-      "assets/mv.bc1790e1.svg",
-      "assets/mw.c174565d.svg",
-      "assets/mw.94f7cf7c.svg",
-      "assets/mx.d7ffd73c.svg",
-      "assets/mx.2dc22f53.svg",
-      "assets/my.37276e5f.svg",
-      "assets/my.aee5a643.svg",
-      "assets/mz.3682790f.svg",
-      "assets/mz.e739db81.svg",
-      "assets/na.d3d51815.svg",
-      "assets/na.6130960e.svg",
-      "assets/nc.5dcfb413.svg",
-      "assets/nc.9af7367e.svg",
-      "assets/ne.db563b4a.svg",
-      "assets/ne.4e05cbf2.svg",
-      "assets/nf.75662ac0.svg",
-      "assets/nf.c9407a0a.svg",
-      "assets/ng.b6adc994.svg",
-      "assets/ng.628a7cd7.svg",
-      "assets/ni.dd07ecf5.svg",
-      "assets/ni.b62f7d43.svg",
-      "assets/nl.98ab47cc.svg",
-      "assets/nl.4260938a.svg",
-      "assets/no.842512a5.svg",
-      "assets/no.3adf9cdd.svg",
-      "assets/np.c0342032.svg",
-      "assets/np.84e50f1e.svg",
-      "assets/nr.adab101b.svg",
-      "assets/nr.5f21263b.svg",
-      "assets/nu.c4c64b26.svg",
-      "assets/nu.3d7f8647.svg",
-      "assets/nz.ffeb1ba1.svg",
-      "assets/nz.86b6b2a8.svg",
-      "assets/om.114afdc6.svg",
-      "assets/om.618fdc39.svg",
-      "assets/pa.0b319ffc.svg",
-      "assets/pa.c6170dd6.svg",
-      "assets/pe.d1e46c9c.svg",
-      "assets/pe.e79755b0.svg",
-      "assets/pf.1730bfd4.svg",
-      "assets/pf.1467f07f.svg",
-      "assets/pg.7b0a125a.svg",
-      "assets/pg.ab478467.svg",
-      "assets/ph.03086a95.svg",
-      "assets/ph.2b0e3037.svg",
-      "assets/pk.fac49819.svg",
-      "assets/pk.34f721bf.svg",
-      "assets/pl.33d6dd75.svg",
-      "assets/pl.2a40f0b8.svg",
-      "assets/pm.77ba1788.svg",
-      "assets/pm.5a723cc7.svg",
-      "assets/pn.f05d092b.svg",
-      "assets/pn.6f11c691.svg",
-      "assets/pr.524f9adb.svg",
-      "assets/pr.085cc101.svg",
-      "assets/ps.ee9fc7e9.svg",
-      "assets/ps.e9e5fde6.svg",
-      "assets/pt.fb2cccb0.svg",
-      "assets/pt.932e4bd8.svg",
-      "assets/pw.29337176.svg",
-      "assets/pw.c524cc23.svg",
-      "assets/py.8812eda8.svg",
-      "assets/py.bd6d8665.svg",
-      "assets/qa.e4f52933.svg",
-      "assets/qa.c8202a4d.svg",
-      "assets/re.789f68f3.svg",
-      "assets/re.d49f84e4.svg",
-      "assets/ro.d0067aa8.svg",
-      "assets/ro.65c2e6c2.svg",
-      "assets/rs.a074d340.svg",
-      "assets/rs.40026658.svg",
-      "assets/ru.51513536.svg",
-      "assets/ru.8ce1c4fe.svg",
-      "assets/rw.bb7d6c99.svg",
-      "assets/rw.7cae066f.svg",
-      "assets/sa.d99e53b0.svg",
-      "assets/sa.76f65f57.svg",
-      "assets/sb.30c77415.svg",
-      "assets/sb.b379b8ef.svg",
-      "assets/sc.448d4a74.svg",
-      "assets/sc.a94e344b.svg",
-      "assets/sd.86430fef.svg",
-      "assets/sd.6e0815b6.svg",
-      "assets/se.f66d6833.svg",
-      "assets/se.544799be.svg",
-      "assets/sg.66c4e6fb.svg",
-      "assets/sg.bdddc8bb.svg",
-      "assets/sh.97f3d73a.svg",
-      "assets/sh.8dca7c8c.svg",
-      "assets/si.a81000f6.svg",
-      "assets/si.326f52cc.svg",
-      "assets/sj.2b90d2a2.svg",
-      "assets/sj.8f2626ae.svg",
-      "assets/sk.c44af2f5.svg",
-      "assets/sk.a692a0e2.svg",
-      "assets/sl.61f5d2e8.svg",
-      "assets/sl.ac9791b8.svg",
-      "assets/sm.f2923a29.svg",
-      "assets/sm.e4d8d98a.svg",
-      "assets/sn.0e9f66e3.svg",
-      "assets/sn.f95340e8.svg",
-      "assets/so.7329e2f2.svg",
-      "assets/so.dc3666c8.svg",
-      "assets/sr.4c6921f0.svg",
-      "assets/sr.df3bb5a4.svg",
-      "assets/ss.a75cc5c2.svg",
-      "assets/ss.b56255a7.svg",
-      "assets/st.89917e67.svg",
-      "assets/st.edc1e335.svg",
-      "assets/sv.4eeba886.svg",
-      "assets/sv.bfd551e0.svg",
-      "assets/sx.bc2b9d87.svg",
-      "assets/sx.a7ce3f77.svg",
-      "assets/sy.ee51b1ee.svg",
-      "assets/sy.c2b8ea5c.svg",
-      "assets/sz.3493f0d3.svg",
-      "assets/sz.8fd55a03.svg",
-      "assets/tc.a43f3052.svg",
-      "assets/tc.1b4d531e.svg",
-      "assets/td.af0714f9.svg",
-      "assets/td.a4e9fc03.svg",
-      "assets/tf.531476b2.svg",
-      "assets/tf.6d0db0fe.svg",
-      "assets/tg.bcd3ba02.svg",
-      "assets/tg.f8aa89b2.svg",
-      "assets/th.be606262.svg",
-      "assets/th.bd853add.svg",
-      "assets/tj.121f42fd.svg",
-      "assets/tj.992f1bc5.svg",
-      "assets/tk.c5f55813.svg",
-      "assets/tk.330bbafc.svg",
-      "assets/tl.eb1fdfb1.svg",
-      "assets/tl.20a466ee.svg",
-      "assets/tm.0c9a2207.svg",
-      "assets/tm.b3b284ec.svg",
-      "assets/tn.8a232082.svg",
-      "assets/tn.8ef76d31.svg",
-      "assets/to.28350327.svg",
-      "assets/to.509371cb.svg",
-      "assets/tr.f543fa5e.svg",
-      "assets/tr.e0f4a60c.svg",
-      "assets/tt.73f2a773.svg",
-      "assets/tt.fc7b27f1.svg",
-      "assets/tv.e64bcff8.svg",
-      "assets/tv.08b5b89c.svg",
-      "assets/tw.5e5c9693.svg",
-      "assets/tw.25514f28.svg",
-      "assets/tz.2dcd4e13.svg",
-      "assets/tz.a8bc4991.svg",
-      "assets/ua.f8419b49.svg",
-      "assets/ua.5587b630.svg",
-      "assets/ug.59b1362b.svg",
-      "assets/ug.762f7ef8.svg",
-      "assets/um.999dac6e.svg",
-      "assets/um.2474e7d2.svg",
-      "assets/us.993a877a.svg",
-      "assets/us.0b0c6f89.svg",
-      "assets/uy.0975025f.svg",
-      "assets/uy.39a77b68.svg",
-      "assets/uz.ba831720.svg",
-      "assets/uz.0e22ede1.svg",
-      "assets/va.4b724519.svg",
-      "assets/va.ce11ac27.svg",
-      "assets/vc.8edceb2e.svg",
-      "assets/vc.7657cde9.svg",
-      "assets/ve.b8c2382a.svg",
-      "assets/ve.6f0b1bbd.svg",
-      "assets/vg.0ed8b09c.svg",
-      "assets/vg.4b65a270.svg",
-      "assets/vi.b5682c56.svg",
-      "assets/vi.dab8ff6a.svg",
-      "assets/vn.5acd191f.svg",
-      "assets/vn.b66ae113.svg",
-      "assets/vu.63261ee5.svg",
-      "assets/vu.9e138716.svg",
-      "assets/wf.a2007f09.svg",
-      "assets/wf.e5746c60.svg",
-      "assets/ws.d8f31cd3.svg",
-      "assets/ws.02300e43.svg",
-      "assets/ye.24e54880.svg",
-      "assets/ye.5a0a5659.svg",
-      "assets/yt.a777a4bd.svg",
-      "assets/yt.d5ea7bfe.svg",
-      "assets/za.4b03f218.svg",
-      "assets/za.418f7e11.svg",
-      "assets/zm.a6d0fc07.svg",
-      "assets/zm.f438d8b9.svg",
-      "assets/zw.bfeb5c6b.svg",
-      "assets/zw.036d36f3.svg",
-      "assets/eu.61095db6.svg",
-      "assets/eu.5ff22593.svg",
-      "assets/gb-eng.493c7e0b.svg",
-      "assets/gb-eng.d05e6763.svg",
-      "assets/gb-nir.3632f247.svg",
-      "assets/gb-nir.b70e7bf6.svg",
-      "assets/gb-sct.04d6456d.svg",
-      "assets/gb-sct.495476e3.svg",
-      "assets/gb-wls.0b051946.svg",
-      "assets/gb-wls.2cd947af.svg",
-      "assets/un.134808e7.svg",
-      "assets/un.ebf144a0.svg",
-      "assets/xk.93535754.svg",
-      "assets/xk.7ddb02d4.svg"
+      "assets/images/flaticon-d8b0ff86.svg",
+      "assets/images/ad-ba0aebe3.svg",
+      "assets/images/ad-06eee495.svg",
+      "assets/images/ae-85856a24.svg",
+      "assets/images/ae-f96ac8f1.svg",
+      "assets/images/af-6942b668.svg",
+      "assets/images/af-fbdda080.svg",
+      "assets/images/ag-0208e40f.svg",
+      "assets/images/ag-26e32e0c.svg",
+      "assets/images/ai-492d3faf.svg",
+      "assets/images/ai-ab7afe90.svg",
+      "assets/images/al-32a4ddba.svg",
+      "assets/images/al-ff37bae3.svg",
+      "assets/images/am-f01a2d71.svg",
+      "assets/images/am-76ed60e4.svg",
+      "assets/images/ao-3fbd8c93.svg",
+      "assets/images/ao-f9115c63.svg",
+      "assets/images/aq-3a338ba9.svg",
+      "assets/images/aq-7ef95c6f.svg",
+      "assets/images/ar-a4812c5f.svg",
+      "assets/images/ar-e63f7008.svg",
+      "assets/images/as-657c7bfe.svg",
+      "assets/images/as-7792626c.svg",
+      "assets/images/at-f68db45e.svg",
+      "assets/images/at-2e91e6e5.svg",
+      "assets/images/au-ae60c625.svg",
+      "assets/images/au-1010481d.svg",
+      "assets/images/aw-f8ee7ebf.svg",
+      "assets/images/aw-f7adcd83.svg",
+      "assets/images/ax-04bbfdcf.svg",
+      "assets/images/ax-b2c1fe92.svg",
+      "assets/images/az-944a78f0.svg",
+      "assets/images/az-252c05fd.svg",
+      "assets/images/ba-b82fc409.svg",
+      "assets/images/ba-9dc26ac0.svg",
+      "assets/images/bb-174a3782.svg",
+      "assets/images/bb-10c05fd8.svg",
+      "assets/images/bd-57ffcec3.svg",
+      "assets/images/bd-15c41779.svg",
+      "assets/images/be-ea372035.svg",
+      "assets/images/be-bd6902f5.svg",
+      "assets/images/bf-699163e6.svg",
+      "assets/images/bf-de72e8c1.svg",
+      "assets/images/bg-d161b5a6.svg",
+      "assets/images/bg-ee395f54.svg",
+      "assets/images/bh-1cb77256.svg",
+      "assets/images/bh-dab563ee.svg",
+      "assets/images/bi-a1e8624f.svg",
+      "assets/images/bi-350003c1.svg",
+      "assets/images/bj-de342020.svg",
+      "assets/images/bj-26681a31.svg",
+      "assets/images/bl-56573c6d.svg",
+      "assets/images/bl-312eb7aa.svg",
+      "assets/images/bm-9129465d.svg",
+      "assets/images/bm-35971273.svg",
+      "assets/images/bn-7335659a.svg",
+      "assets/images/bn-e6b27a40.svg",
+      "assets/images/bo-62b99b5f.svg",
+      "assets/images/bo-35d2ed7a.svg",
+      "assets/images/bq-f36cf2e0.svg",
+      "assets/images/bq-6b02a8a9.svg",
+      "assets/images/br-2ebf6dd1.svg",
+      "assets/images/br-476bb390.svg",
+      "assets/images/bs-6ae62f6e.svg",
+      "assets/images/bs-ba88d97b.svg",
+      "assets/images/bt-eeb45b76.svg",
+      "assets/images/bt-0889616c.svg",
+      "assets/images/bv-3ad33ce4.svg",
+      "assets/images/bv-61643acd.svg",
+      "assets/images/bw-97fba704.svg",
+      "assets/images/bw-bf488db6.svg",
+      "assets/images/by-fd0ab5e5.svg",
+      "assets/images/by-59edfb73.svg",
+      "assets/images/bz-053320e9.svg",
+      "assets/images/bz-5345c6db.svg",
+      "assets/images/ca-04140f20.svg",
+      "assets/images/ca-f98aa5c4.svg",
+      "assets/images/cc-03006497.svg",
+      "assets/images/cc-951ce9f8.svg",
+      "assets/images/cd-4d606373.svg",
+      "assets/images/cd-17b86046.svg",
+      "assets/images/cf-d0ed4f5b.svg",
+      "assets/images/cf-65f6272b.svg",
+      "assets/images/cg-f4dfef6c.svg",
+      "assets/images/cg-7db5feb8.svg",
+      "assets/images/ch-effbae27.svg",
+      "assets/images/ch-ac6ad0e9.svg",
+      "assets/images/ci-ad93a3b1.svg",
+      "assets/images/ci-490d683b.svg",
+      "assets/images/ck-8e0e3378.svg",
+      "assets/images/ck-c36a25f6.svg",
+      "assets/images/cl-3df5f9b5.svg",
+      "assets/images/cl-e68450ae.svg",
+      "assets/images/cm-6a36f6ee.svg",
+      "assets/images/cm-b7a6c00b.svg",
+      "assets/images/cn-5056752a.svg",
+      "assets/images/cn-d754a55c.svg",
+      "assets/images/co-0b73af67.svg",
+      "assets/images/co-bb9c71af.svg",
+      "assets/images/cr-2e847fcc.svg",
+      "assets/images/cr-f3bf37d4.svg",
+      "assets/images/cu-0008c4d4.svg",
+      "assets/images/cu-cd9eaff0.svg",
+      "assets/images/cv-7c6190b8.svg",
+      "assets/images/cv-0f9b5a88.svg",
+      "assets/images/cw-c7e1f868.svg",
+      "assets/images/cw-ce256896.svg",
+      "assets/images/cx-abb6330d.svg",
+      "assets/images/cx-8bdb063c.svg",
+      "assets/images/cy-516d3e09.svg",
+      "assets/images/cy-006e42fc.svg",
+      "assets/images/cz-5f94f95a.svg",
+      "assets/images/cz-e7d98d2e.svg",
+      "assets/images/de-ffc64b3d.svg",
+      "assets/images/de-019877c7.svg",
+      "assets/images/dj-4a7c1967.svg",
+      "assets/images/dj-ad0116e7.svg",
+      "assets/images/dk-edf424a2.svg",
+      "assets/images/dk-5b20e142.svg",
+      "assets/images/dm-78e13d33.svg",
+      "assets/images/dm-d9c4e93b.svg",
+      "assets/images/do-c627a309.svg",
+      "assets/images/do-7391f43c.svg",
+      "assets/images/dz-8f698b5c.svg",
+      "assets/images/dz-cb0eae2c.svg",
+      "assets/images/ec-6b20422b.svg",
+      "assets/images/ec-caab2a89.svg",
+      "assets/images/ee-9cf3530a.svg",
+      "assets/images/ee-39ddc235.svg",
+      "assets/images/eg-ce981858.svg",
+      "assets/images/eg-a257194f.svg",
+      "assets/images/eh-7b025395.svg",
+      "assets/images/eh-ee827cf9.svg",
+      "assets/images/er-9fed936e.svg",
+      "assets/images/er-8b382057.svg",
+      "assets/images/es-99142004.svg",
+      "assets/images/es-62d33b4e.svg",
+      "assets/images/et-e14910bd.svg",
+      "assets/images/et-3e4d2409.svg",
+      "assets/images/fi-7dd013f0.svg",
+      "assets/images/fi-391ecb43.svg",
+      "assets/images/fj-03610e70.svg",
+      "assets/images/fj-13acdaa3.svg",
+      "assets/images/fk-b30227bc.svg",
+      "assets/images/fk-c04eb13e.svg",
+      "assets/images/fm-ad7a8193.svg",
+      "assets/images/fm-10c758e8.svg",
+      "assets/images/fo-5b0bef41.svg",
+      "assets/images/fo-c317b794.svg",
+      "assets/images/fr-6a273def.svg",
+      "assets/images/fr-50af38c1.svg",
+      "assets/images/ga-ad40ff8e.svg",
+      "assets/images/ga-427b2d83.svg",
+      "assets/images/gb-391d363d.svg",
+      "assets/images/gb-2060fd6f.svg",
+      "assets/images/gd-4c820c84.svg",
+      "assets/images/gd-f73c8433.svg",
+      "assets/images/ge-9af09347.svg",
+      "assets/images/ge-21db182c.svg",
+      "assets/images/gf-381b56c0.svg",
+      "assets/images/gf-002b6f33.svg",
+      "assets/images/gg-d6cd82a5.svg",
+      "assets/images/gg-e3d7433b.svg",
+      "assets/images/gh-49baee8e.svg",
+      "assets/images/gh-d099df2b.svg",
+      "assets/images/gi-9a976900.svg",
+      "assets/images/gi-f719ddb4.svg",
+      "assets/images/gl-264aba05.svg",
+      "assets/images/gl-52339138.svg",
+      "assets/images/gm-debe62c9.svg",
+      "assets/images/gm-d483c71c.svg",
+      "assets/images/gn-7e882fbb.svg",
+      "assets/images/gn-6869cae3.svg",
+      "assets/images/gp-cf71bed0.svg",
+      "assets/images/gp-167415e5.svg",
+      "assets/images/gq-5be3787c.svg",
+      "assets/images/gq-30d65522.svg",
+      "assets/images/gr-17ae578c.svg",
+      "assets/images/gr-28480c77.svg",
+      "assets/images/gs-341c1936.svg",
+      "assets/images/gs-543a386f.svg",
+      "assets/images/gt-e08e6db9.svg",
+      "assets/images/gt-6e736547.svg",
+      "assets/images/gu-6ebeb63e.svg",
+      "assets/images/gu-dee4e7a3.svg",
+      "assets/images/gw-14ef2abc.svg",
+      "assets/images/gw-c1488852.svg",
+      "assets/images/gy-ebf6b2ae.svg",
+      "assets/images/gy-6c4a695c.svg",
+      "assets/images/hk-f2da0e4d.svg",
+      "assets/images/hk-a1289720.svg",
+      "assets/images/hm-41a3c78a.svg",
+      "assets/images/hm-70a23e57.svg",
+      "assets/images/hn-7ca52700.svg",
+      "assets/images/hn-47b2bb12.svg",
+      "assets/images/hr-86c1c119.svg",
+      "assets/images/hr-fc9efad3.svg",
+      "assets/images/ht-f13596b6.svg",
+      "assets/images/ht-c64e55bb.svg",
+      "assets/images/hu-85b2a179.svg",
+      "assets/images/hu-713a22cb.svg",
+      "assets/images/id-1c9f8f67.svg",
+      "assets/images/id-41cd773a.svg",
+      "assets/images/ie-d2bc890d.svg",
+      "assets/images/ie-b1d4bcfb.svg",
+      "assets/images/il-ba450783.svg",
+      "assets/images/il-16056853.svg",
+      "assets/images/im-779a772e.svg",
+      "assets/images/im-fbf33f74.svg",
+      "assets/images/in-f84909e8.svg",
+      "assets/images/in-d5a7b107.svg",
+      "assets/images/io-ec4add52.svg",
+      "assets/images/io-dbada08e.svg",
+      "assets/images/iq-20c8101e.svg",
+      "assets/images/iq-a37a96db.svg",
+      "assets/images/ir-3669c43a.svg",
+      "assets/images/ir-77e7b712.svg",
+      "assets/images/is-c8aadc5a.svg",
+      "assets/images/is-8f5bfa8e.svg",
+      "assets/images/it-f242a380.svg",
+      "assets/images/it-9a11ba5a.svg",
+      "assets/images/je-ebcdbc1c.svg",
+      "assets/images/je-c8bcf82a.svg",
+      "assets/images/jm-d694530e.svg",
+      "assets/images/jm-19270257.svg",
+      "assets/images/jo-b6f37948.svg",
+      "assets/images/jo-57e366ec.svg",
+      "assets/images/jp-2afcf02d.svg",
+      "assets/images/jp-b6d639e3.svg",
+      "assets/images/ke-a4931067.svg",
+      "assets/images/ke-998b7028.svg",
+      "assets/images/kg-a1c0df15.svg",
+      "assets/images/kg-ff50bd9a.svg",
+      "assets/images/kh-86d67e28.svg",
+      "assets/images/kh-6343dcbd.svg",
+      "assets/images/ki-e3fcb3f1.svg",
+      "assets/images/ki-bed4fe4f.svg",
+      "assets/images/km-380e0678.svg",
+      "assets/images/km-49ef57cd.svg",
+      "assets/images/kn-e6bdc560.svg",
+      "assets/images/kn-c50e0132.svg",
+      "assets/images/kp-949bbf1d.svg",
+      "assets/images/kp-d022fb12.svg",
+      "assets/images/kr-c134eb51.svg",
+      "assets/images/kr-44578454.svg",
+      "assets/images/kw-dcee4eaa.svg",
+      "assets/images/kw-0216efc0.svg",
+      "assets/images/ky-dee59fa8.svg",
+      "assets/images/ky-b06c1b91.svg",
+      "assets/images/kz-6ff359b3.svg",
+      "assets/images/kz-7c71c458.svg",
+      "assets/images/la-2ca3486a.svg",
+      "assets/images/la-ad9bc085.svg",
+      "assets/images/lb-7c57c752.svg",
+      "assets/images/lb-824407f8.svg",
+      "assets/images/lc-e041b311.svg",
+      "assets/images/lc-7cfa2d1f.svg",
+      "assets/images/li-c2eda636.svg",
+      "assets/images/li-e76f1f79.svg",
+      "assets/images/lk-37c9f6a8.svg",
+      "assets/images/lk-15aff984.svg",
+      "assets/images/lr-3b9b9e51.svg",
+      "assets/images/lr-ae7c3741.svg",
+      "assets/images/ls-b6d10aea.svg",
+      "assets/images/ls-adfc6288.svg",
+      "assets/images/lt-9426893a.svg",
+      "assets/images/lt-54ad29ae.svg",
+      "assets/images/lu-828df18a.svg",
+      "assets/images/lu-102a2624.svg",
+      "assets/images/lv-f1de0e70.svg",
+      "assets/images/lv-85cebce4.svg",
+      "assets/images/ly-af5ac8f5.svg",
+      "assets/images/ly-55e13c21.svg",
+      "assets/images/ma-14dc2896.svg",
+      "assets/images/ma-d1cdb7af.svg",
+      "assets/images/mc-20c581a0.svg",
+      "assets/images/mc-d185d42f.svg",
+      "assets/images/md-2b1dc58f.svg",
+      "assets/images/md-f7e4e2cd.svg",
+      "assets/images/me-22f8fe4b.svg",
+      "assets/images/me-e0648ba7.svg",
+      "assets/images/mf-278a12fd.svg",
+      "assets/images/mf-b7f4342c.svg",
+      "assets/images/mg-05aea9ca.svg",
+      "assets/images/mg-56ed8bf8.svg",
+      "assets/images/mh-2af83921.svg",
+      "assets/images/mh-274dcc8c.svg",
+      "assets/images/mk-103a71ce.svg",
+      "assets/images/mk-940cb0ee.svg",
+      "assets/images/ml-f57ee880.svg",
+      "assets/images/ml-41efbabc.svg",
+      "assets/images/mm-715d61d5.svg",
+      "assets/images/mm-7307679f.svg",
+      "assets/images/mn-335a0a03.svg",
+      "assets/images/mn-2030b855.svg",
+      "assets/images/mo-bf239f52.svg",
+      "assets/images/mo-6fe794b3.svg",
+      "assets/images/mp-f4fe2150.svg",
+      "assets/images/mp-9ce4e486.svg",
+      "assets/images/mq-2a6acc7e.svg",
+      "assets/images/mq-2b7e943a.svg",
+      "assets/images/mr-77f290fd.svg",
+      "assets/images/mr-b6135812.svg",
+      "assets/images/ms-d9db08ce.svg",
+      "assets/images/ms-c1b31efe.svg",
+      "assets/images/mt-6b1d8b79.svg",
+      "assets/images/mt-da669be7.svg",
+      "assets/images/mu-6d335805.svg",
+      "assets/images/mu-39881a9b.svg",
+      "assets/images/mv-7afa2ed7.svg",
+      "assets/images/mv-bc1790e1.svg",
+      "assets/images/mw-c174565d.svg",
+      "assets/images/mw-94f7cf7c.svg",
+      "assets/images/mx-d7ffd73c.svg",
+      "assets/images/mx-2dc22f53.svg",
+      "assets/images/my-37276e5f.svg",
+      "assets/images/my-aee5a643.svg",
+      "assets/images/mz-3682790f.svg",
+      "assets/images/mz-e739db81.svg",
+      "assets/images/na-d3d51815.svg",
+      "assets/images/na-6130960e.svg",
+      "assets/images/nc-5dcfb413.svg",
+      "assets/images/nc-9af7367e.svg",
+      "assets/images/ne-db563b4a.svg",
+      "assets/images/ne-4e05cbf2.svg",
+      "assets/images/nf-75662ac0.svg",
+      "assets/images/nf-c9407a0a.svg",
+      "assets/images/ng-b6adc994.svg",
+      "assets/images/ng-628a7cd7.svg",
+      "assets/images/ni-dd07ecf5.svg",
+      "assets/images/ni-b62f7d43.svg",
+      "assets/images/nl-98ab47cc.svg",
+      "assets/images/nl-4260938a.svg",
+      "assets/images/no-842512a5.svg",
+      "assets/images/no-3adf9cdd.svg",
+      "assets/images/np-c0342032.svg",
+      "assets/images/np-84e50f1e.svg",
+      "assets/images/nr-adab101b.svg",
+      "assets/images/nr-5f21263b.svg",
+      "assets/images/nu-c4c64b26.svg",
+      "assets/images/nu-3d7f8647.svg",
+      "assets/images/nz-ffeb1ba1.svg",
+      "assets/images/nz-86b6b2a8.svg",
+      "assets/images/om-114afdc6.svg",
+      "assets/images/om-618fdc39.svg",
+      "assets/images/pa-0b319ffc.svg",
+      "assets/images/pa-c6170dd6.svg",
+      "assets/images/pe-d1e46c9c.svg",
+      "assets/images/pe-e79755b0.svg",
+      "assets/images/pf-1730bfd4.svg",
+      "assets/images/pf-1467f07f.svg",
+      "assets/images/pg-7b0a125a.svg",
+      "assets/images/pg-ab478467.svg",
+      "assets/images/ph-03086a95.svg",
+      "assets/images/ph-2b0e3037.svg",
+      "assets/images/pk-fac49819.svg",
+      "assets/images/pk-34f721bf.svg",
+      "assets/images/pl-33d6dd75.svg",
+      "assets/images/pl-2a40f0b8.svg",
+      "assets/images/pm-77ba1788.svg",
+      "assets/images/pm-5a723cc7.svg",
+      "assets/images/pn-f05d092b.svg",
+      "assets/images/pn-6f11c691.svg",
+      "assets/images/pr-524f9adb.svg",
+      "assets/images/pr-085cc101.svg",
+      "assets/images/ps-ee9fc7e9.svg",
+      "assets/images/ps-e9e5fde6.svg",
+      "assets/images/pt-fb2cccb0.svg",
+      "assets/images/pt-932e4bd8.svg",
+      "assets/images/pw-29337176.svg",
+      "assets/images/pw-c524cc23.svg",
+      "assets/images/py-8812eda8.svg",
+      "assets/images/py-bd6d8665.svg",
+      "assets/images/qa-e4f52933.svg",
+      "assets/images/qa-c8202a4d.svg",
+      "assets/images/re-789f68f3.svg",
+      "assets/images/re-d49f84e4.svg",
+      "assets/images/ro-d0067aa8.svg",
+      "assets/images/ro-65c2e6c2.svg",
+      "assets/images/rs-a074d340.svg",
+      "assets/images/rs-40026658.svg",
+      "assets/images/ru-51513536.svg",
+      "assets/images/ru-8ce1c4fe.svg",
+      "assets/images/rw-bb7d6c99.svg",
+      "assets/images/rw-7cae066f.svg",
+      "assets/images/sa-d99e53b0.svg",
+      "assets/images/sa-76f65f57.svg",
+      "assets/images/sb-30c77415.svg",
+      "assets/images/sb-b379b8ef.svg",
+      "assets/images/sc-448d4a74.svg",
+      "assets/images/sc-a94e344b.svg",
+      "assets/images/sd-86430fef.svg",
+      "assets/images/sd-6e0815b6.svg",
+      "assets/images/se-f66d6833.svg",
+      "assets/images/se-544799be.svg",
+      "assets/images/sg-66c4e6fb.svg",
+      "assets/images/sg-bdddc8bb.svg",
+      "assets/images/sh-97f3d73a.svg",
+      "assets/images/sh-8dca7c8c.svg",
+      "assets/images/si-a81000f6.svg",
+      "assets/images/si-326f52cc.svg",
+      "assets/images/sj-2b90d2a2.svg",
+      "assets/images/sj-8f2626ae.svg",
+      "assets/images/sk-c44af2f5.svg",
+      "assets/images/sk-a692a0e2.svg",
+      "assets/images/sl-61f5d2e8.svg",
+      "assets/images/sl-ac9791b8.svg",
+      "assets/images/sm-f2923a29.svg",
+      "assets/images/sm-e4d8d98a.svg",
+      "assets/images/sn-0e9f66e3.svg",
+      "assets/images/sn-f95340e8.svg",
+      "assets/images/so-7329e2f2.svg",
+      "assets/images/so-dc3666c8.svg",
+      "assets/images/sr-4c6921f0.svg",
+      "assets/images/sr-df3bb5a4.svg",
+      "assets/images/ss-a75cc5c2.svg",
+      "assets/images/ss-b56255a7.svg",
+      "assets/images/st-89917e67.svg",
+      "assets/images/st-edc1e335.svg",
+      "assets/images/sv-4eeba886.svg",
+      "assets/images/sv-bfd551e0.svg",
+      "assets/images/sx-bc2b9d87.svg",
+      "assets/images/sx-a7ce3f77.svg",
+      "assets/images/sy-ee51b1ee.svg",
+      "assets/images/sy-c2b8ea5c.svg",
+      "assets/images/sz-3493f0d3.svg",
+      "assets/images/sz-8fd55a03.svg",
+      "assets/images/tc-a43f3052.svg",
+      "assets/images/tc-1b4d531e.svg",
+      "assets/images/td-af0714f9.svg",
+      "assets/images/td-a4e9fc03.svg",
+      "assets/images/tf-531476b2.svg",
+      "assets/images/tf-6d0db0fe.svg",
+      "assets/images/tg-bcd3ba02.svg",
+      "assets/images/tg-f8aa89b2.svg",
+      "assets/images/th-be606262.svg",
+      "assets/images/th-bd853add.svg",
+      "assets/images/tj-121f42fd.svg",
+      "assets/images/tj-992f1bc5.svg",
+      "assets/images/tk-c5f55813.svg",
+      "assets/images/tk-330bbafc.svg",
+      "assets/images/tl-eb1fdfb1.svg",
+      "assets/images/tl-20a466ee.svg",
+      "assets/images/tm-0c9a2207.svg",
+      "assets/images/tm-b3b284ec.svg",
+      "assets/images/tn-8a232082.svg",
+      "assets/images/tn-8ef76d31.svg",
+      "assets/images/to-28350327.svg",
+      "assets/images/to-509371cb.svg",
+      "assets/images/tr-f543fa5e.svg",
+      "assets/images/tr-e0f4a60c.svg",
+      "assets/images/tt-73f2a773.svg",
+      "assets/images/tt-fc7b27f1.svg",
+      "assets/images/tv-e64bcff8.svg",
+      "assets/images/tv-08b5b89c.svg",
+      "assets/images/tw-5e5c9693.svg",
+      "assets/images/tw-25514f28.svg",
+      "assets/images/tz-2dcd4e13.svg",
+      "assets/images/tz-a8bc4991.svg",
+      "assets/images/ua-f8419b49.svg",
+      "assets/images/ua-5587b630.svg",
+      "assets/images/ug-59b1362b.svg",
+      "assets/images/ug-762f7ef8.svg",
+      "assets/images/um-999dac6e.svg",
+      "assets/images/um-2474e7d2.svg",
+      "assets/images/us-993a877a.svg",
+      "assets/images/us-0b0c6f89.svg",
+      "assets/images/uy-0975025f.svg",
+      "assets/images/uy-39a77b68.svg",
+      "assets/images/uz-ba831720.svg",
+      "assets/images/uz-0e22ede1.svg",
+      "assets/images/va-4b724519.svg",
+      "assets/images/va-ce11ac27.svg",
+      "assets/images/vc-8edceb2e.svg",
+      "assets/images/vc-7657cde9.svg",
+      "assets/images/ve-b8c2382a.svg",
+      "assets/images/ve-6f0b1bbd.svg",
+      "assets/images/vg-0ed8b09c.svg",
+      "assets/images/vg-4b65a270.svg",
+      "assets/images/vi-b5682c56.svg",
+      "assets/images/vi-dab8ff6a.svg",
+      "assets/images/vn-5acd191f.svg",
+      "assets/images/vn-b66ae113.svg",
+      "assets/images/vu-63261ee5.svg",
+      "assets/images/vu-9e138716.svg",
+      "assets/images/wf-a2007f09.svg",
+      "assets/images/wf-e5746c60.svg",
+      "assets/images/ws-d8f31cd3.svg",
+      "assets/images/ws-02300e43.svg",
+      "assets/images/ye-24e54880.svg",
+      "assets/images/ye-5a0a5659.svg",
+      "assets/images/yt-a777a4bd.svg",
+      "assets/images/yt-d5ea7bfe.svg",
+      "assets/images/za-4b03f218.svg",
+      "assets/images/za-418f7e11.svg",
+      "assets/images/zm-a6d0fc07.svg",
+      "assets/images/zm-f438d8b9.svg",
+      "assets/images/zw-bfeb5c6b.svg",
+      "assets/images/zw-036d36f3.svg",
+      "assets/images/eu-61095db6.svg",
+      "assets/images/eu-5ff22593.svg",
+      "assets/images/gb-eng-493c7e0b.svg",
+      "assets/images/gb-eng-d05e6763.svg",
+      "assets/images/gb-nir-3632f247.svg",
+      "assets/images/gb-nir-b70e7bf6.svg",
+      "assets/images/gb-sct-04d6456d.svg",
+      "assets/images/gb-sct-495476e3.svg",
+      "assets/images/gb-wls-0b051946.svg",
+      "assets/images/gb-wls-2cd947af.svg",
+      "assets/images/un-134808e7.svg",
+      "assets/images/un-ebf144a0.svg",
+      "assets/images/xk-93535754.svg",
+      "assets/images/xk-7ddb02d4.svg"
     ]
   },
+  "_vendor-edfd1533.js": {
+    "file": "assets/js/vendor-edfd1533.js"
+  },
+  "_ui-c1cefd58.js": {
+    "file": "assets/js/ui-c1cefd58.js"
+  },
   "resources/frontend/sass/app.scss": {
-    "file": "assets/app.9d4f820f.css",
+    "file": "assets/css/app-9d4f820f.css",
     "src": "resources/frontend/sass/app.scss",
     "isEntry": true
   },
+  "resources/frontend/app-optimized.css": {
+    "file": "assets/css/app-optimized-4310ad7e.css",
+    "src": "resources/frontend/app-optimized.css",
+    "isEntry": true
+  },
   "resources/backend/app.css": {
-    "file": "assets/app.6f484ff6.css",
+    "file": "assets/css/app-6f484ff6.css",
     "src": "resources/backend/app.css",
     "isEntry": true
   },
-  "resources/frontend/app.css": {
-    "file": "assets/app.78b8b06a.css",
-    "src": "resources/frontend/app.css",
-    "isEntry": true
-  },
   "resources/frontend/js/app.css": {
-    "file": "assets/app.9407ce34.css",
+    "file": "assets/css/app-e335f7fe.css",
     "src": "resources/frontend/js/app.css"
   }
 }

@@ -55,7 +55,7 @@ class PaymentMarkPaidNotification extends Notification
     {
         return [
             'title' => 'Your payment has been marked as paid. You can now start working on your job.',
-            'url' => route('company.plan'),
+            'url' => route('company.dashboard'),
         ];
     }
 }

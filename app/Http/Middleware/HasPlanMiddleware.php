@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Earning;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -56,11 +55,13 @@ class HasPlanMiddleware
 
     public function checkPendingPlan(object $company): bool
     {
-        $earnings = Earning::where('company_id', $company->id)->where('payment_status', 'unpaid')->first();
-        if ($earnings) {
-            return true;
-        } else {
-            return false;
-        }
+        // Payment removed - no pending plans to check
+        // $earnings = Earning::where('company_id', $company->id)->where('payment_status', 'unpaid')->first();
+        // if ($earnings) {
+        //     return true;
+        // } else {
+        //     return false;
+        // }
+        return false; // Always return false since payments are removed
     }
 }

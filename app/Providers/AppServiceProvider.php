@@ -40,6 +40,9 @@ class AppServiceProvider extends ServiceProvider
             // \URL::forceScheme('https');
         // }
 
+        // Add map view namespace for fallback when map module is disabled
+        view()->addNamespace('map', resource_path('views/map'));
+
         Paginator::useBootstrap();
 
         if (! app()->runningInConsole()) {

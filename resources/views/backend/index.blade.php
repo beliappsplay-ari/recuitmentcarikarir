@@ -201,11 +201,13 @@
             </div>
         </div>
         <div class="col-12 col-lg-7">
+            {{-- DISABLED: Orders/Earnings functionality removed with payment system --}}
+            @if(false && $latest_earnings->count() > 0)
             <div class="card">
                 <div class="card-header">
                     <div class=" d-flex justify-content-between align-items-center">
                         <h3 class="card-title">{{ __('recently_purchased_orders') }}</h3>
-                        <a href="{{ route('order.index') }}" class="btn btn-dark">{{ __('view_all') }}</a>
+                        {{-- <a href="{{ route('order.index') }}" class="btn btn-dark">{{ __('view_all') }}</a> --}}
                     </div>
                 </div>
                 <div class="card-body table-responsive p-0">
@@ -266,17 +268,18 @@
                                         </td>
                                         <td class="text-muted">
                                         <td class="d-flex">
-                                            <a href="{{ route('order.show', $earning->id) }}"
+                                            {{-- DISABLED: Order routes removed with payment system --}}
+                                            {{-- <a href="{{ route('order.show', $earning->id) }}"
                                                 class="btn bg-primary mr-1">
                                                 <i class="fas fa-eye"></i>
-                                            </a>
-                                            <form action="{{ route('admin.transaction.invoice.download', $earning->id) }}"
+                                            </a> --}}
+                                            {{-- <form action="{{ route('admin.transaction.invoice.download', $earning->id) }}"
                                                 method="POST">
                                                 @csrf
                                                 <button type="submit" class="btn btn-info">
                                                     <i class=" fas fa-download"></i>
                                                 </button>
-                                            </form>
+                                            </form> --}}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -293,6 +296,8 @@
                     </table>
                 </div>
             </div>
+            @endif
+            {{-- END: Disabled earnings/orders section --}}
         </div>
         <div class="col-12 col-lg-12">
             <div class="card">

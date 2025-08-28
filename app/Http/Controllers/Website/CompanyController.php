@@ -11,7 +11,6 @@ use App\Models\Candidate;
 use App\Models\cms;
 use App\Models\CompanyBookmarkCategory;
 use App\Models\CompanyQuestion;
-use App\Models\Earning;
 use App\Models\Education;
 use App\Models\Experience;
 use App\Models\IndustryType;
@@ -19,18 +18,17 @@ use App\Models\Job;
 use App\Models\JobCategory;
 use App\Models\JobRole;
 use App\Models\JobType;
-use App\Models\ManualPayment;
 use App\Models\OrganizationType;
-use App\Models\PaymentSetting;
 use App\Models\SalaryType;
 use App\Models\Skill;
 use App\Models\Tag;
 use App\Models\TeamSize;
 use App\Models\User;
-use App\Models\UserPlan;
+// DISABLED: UserPlan model removed with plan system
+// use App\Models\UserPlan;
 use App\Models\AppliedJob;
 use App\Notifications\Website\Company\CandidateBookmarkNotification;
-use App\Services\Midtrans\CreateSnapTokenService;
+use App\Events\ApplicationStatusChanged;
 use App\Services\Website\Company\CompanyAccountProgressService;
 use App\Services\Website\Company\CompanyPromoteJobService;
 use App\Services\Website\Company\CompanySettingUpdateService;
@@ -64,9 +62,11 @@ class CompanyController extends Controller
     public function dashboard()
     {
         try {
-            $data['userplan'] = UserPlan::with('plan')
-                ->companyData()
-                ->firstOrFail();
+            // DISABLED: UserPlan functionality removed
+            // $data['userplan'] = UserPlan::with('plan')
+            //     ->companyData()
+            //     ->firstOrFail();
+            $data['userplan'] = null; // Plan functionality disabled
             $data['openJobCount'] = auth()
                 ->user()
                 ->company->jobs()
@@ -123,8 +123,13 @@ class CompanyController extends Controller
                 $query->where('apply_on', $request->apply_on);
             }
 
+            // project filter
+            if ($request->has('project_id') && $request->project_id != null) {
+                $query->where('project_id', $request->project_id);
+            }
+
             $myJobs = $query
-                ->with('job_type:id,name')
+                ->with(['job_type:id,name', 'project:id,name'])
                 ->latest()
                 ->paginate(12)
                 ->withQueryString();
@@ -138,7 +143,10 @@ class CompanyController extends Controller
                 }
             }
 
-            return view('frontend.pages.company.myjobs', compact('myJobs'));
+            // Get projects for filter dropdown
+            $projects = \App\Models\Project::active()->orderBy('name')->get();
+
+            return view('frontend.pages.company.myjobs', compact('myJobs', 'projects'));
         } catch (\Exception $e) {
             flashError('An error occurred: ' . $e->getMessage());
 
@@ -301,61 +309,30 @@ class CompanyController extends Controller
                 return to_route('purchase.zero.pricing.job', session('payperjob_code'));
             }
 
-            session(['stripe_amount' => currencyConversion($job_total_amount) * 100]);
-            session(['razor_amount' => currencyConversion($job_total_amount, 'INR', 1) * 100]);
-            session(['ssl_amount' => currencyConversion($job_total_amount, 'BDT', 1)]);
+            // Payment removed - job posting is now free
+            // session(['stripe_amount' => currencyConversion($job_total_amount) * 100]);
+            // session(['razor_amount' => currencyConversion($job_total_amount, 'INR', 1) * 100]);
+            // session(['ssl_amount' => currencyConversion($job_total_amount, 'BDT', 1)]);
 
-            $payment_setting = PaymentSetting::first();
-            $manual_payments = ManualPayment::whereStatus(1)->get();
+            // $payment_setting = PaymentSetting::first();
+            // $manual_payments = ManualPayment::whereStatus(1)->get();
 
-            // midtrans snap token
-            if (config('diangraha.midtrans_active') && config('diangraha.midtrans_merchat_id') && config('diangraha.midtrans_client_key') && config('diangraha.midtrans_server_key')) {
-                $usd = $job_total_amount;
-                $checkCurrency = Currency::where('code', 'IDR')->first();
-                if ($usd && $checkCurrency) {
-                    $fromRate = Currency::whereCode(config('diangraha.currency'))->first()->rate;
-                    $toRate = $checkCurrency->rate;
-                    $rate = $fromRate / $toRate;
-                    $amount = round($usd / $rate, 2);
-                }
+            // midtrans snap token - removed
+            // if (config('diangraha.midtrans_active') && config('diangraha.midtrans_merchat_id') && config('diangraha.midtrans_client_key') && config('diangraha.midtrans_server_key')) {
+            //     $usd = $job_total_amount;
+            //     $checkCurrency = Currency::where('code', 'IDR')->first();
+            //     if ($usd && $checkCurrency) {
+            //         $fromRate = Currency::whereCode(config('diangraha.currency'))->first()->rate;
+            //         $toRate = $checkCurrency->rate;
+            //         $rate = $fromRate / $toRate;
+            //         $amount = round($usd / $rate, 2);
+            //     }
 
-                $order['order_no'] = uniqid();
-                $order['total_price'] = $amount;
+            //     $order['order_no'] = uniqid();
+            //     $order['total_price'] = $amount;
 
-                $midtrans = new CreateSnapTokenService($order);
-                $snapToken = $midtrans->getSnapToken();
-
-                session([
-                    'midtrans_details' => [
-                        'order_no' => $order['order_no'],
-                        'total_price' => $order['total_price'],
-                        'snap_token' => $snapToken,
-                    ],
-                ]);
-
-                session([
-                    'order_payment' => [
-                        'payment_provider' => 'midtrans',
-                        'amount' => $amount,
-                        'currency_symbol' => 'Rp',
-                        'usd_amount' => $usd,
-                    ],
-                ]);
-            }
-
-            // Flutterwave Amount
-            if (config('diangraha.flw_public_key') && config('diangraha.flw_secret') && config('diangraha.flw_secret_hash') && config('diangraha.flw_active')) {
-                $flutterwave_amount = currencyConversion($job_total_amount, 'NGN', 1);
-            }
-
-            return view('frontend.pages.company.payperjob_pricing', [
-                'payment_setting' => $payment_setting,
-                'mid_token' => $snapToken ?? null,
-                'manual_payments' => $manual_payments,
-                'job_total_amount' => $job_total_amount,
-                'job_total_amount' => $job_total_amount,
-                'flutterwave_amount' => $flutterwave_amount ?? null,
-            ]);
+            // Payment removed - directly redirect to job creation
+            return redirect()->route('company.job.create');
         } catch (\Exception $e) {
             flashError('An error occurred: ' . $e->getMessage());
 
@@ -371,15 +348,15 @@ class CompanyController extends Controller
     public function createJob()
     {
         try {
+            // DISABLED: Plan limit checking removed
             // Check if user has reached the job limit
-            storePlanInformation();
-            $userPlan = session('user_plan');
+            // storePlanInformation();
+            // $userPlan = session('user_plan');
 
-            if ((int) $userPlan->job_limit < 1) {
-                session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
-
-                return redirect()->route('company.plan');
-            }
+            // if ((int) $userPlan->job_limit < 1) {
+            //     session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
+            //     return redirect()->route('company.plan');
+            // }
 
             $data['jobCategories'] = JobCategory::all()->sortBy('name');
             $data['roles'] = JobRole::all()->sortBy('name');
@@ -398,6 +375,7 @@ class CompanyController extends Controller
             $company_benefits = $all_benefits->where('company_id', currentCompany()->id);
             $data['benefits'] = $non_company_benefits->merge($company_benefits);
             $data['skills'] = Skill::all()->sortBy('name');
+            $data['projects'] = \App\Models\Project::active()->orderBy('name')->get();
 
             return view('frontend.pages.company.postjob', $data);
         } catch (\Exception $e) {
@@ -456,6 +434,7 @@ class CompanyController extends Controller
                 ->company->questions()
                 ->where('reuse', true)
                 ->get();
+            $data['projects'] = \App\Models\Project::active()->orderBy('name')->get();
 
             return view('frontend.pages.company.editjob', $data);
         } catch (\Exception $e) {
@@ -582,7 +561,7 @@ class CompanyController extends Controller
         $hiredCandidates = Candidate::whereHas('appliedJobModels', function ($query) {
             $query->where('application_group_id', 5);
         })
-        ->with(['user', 'appliedJobModels.job']) // ini penting
+        ->with(['user', 'appliedJobModels.job.project']) // menambahkan project relation
         ->get();
 
         return view('frontend.pages.company.hire', compact('hiredCandidates'));
@@ -590,32 +569,95 @@ class CompanyController extends Controller
 
     public function hireCandidate(Request $request)
     {
+        \Log::info('=== HIRE CANDIDATE METHOD CALLED ===');
+        \Log::info('Request method:', [$request->method()]);
+        \Log::info('Request URL:', [$request->url()]);
+        \Log::info('Request headers:', $request->headers->all());
+        \Log::info('Request input:', $request->all());
+        \Log::info('Auth user:', [auth()->user()->id ?? 'no auth']);
+        
         try {
-            $candidateId = $request->candidate_id;
-            $username = $request->username;
-            $project = $request->project;
+            \Log::info('Starting validation...');
             
-            // Find user by candidate relationship
-            $user = User::where('username', $username)
-                   ->where('role', 'candidate')
-                   ->first();
+            $request->validate([
+                'candidate_id' => 'required|exists:candidates,id',
+                'job_id' => 'required|exists:jobs,id'
+            ]);
             
-            if ($user) {
-                // Update project field in users table
-                $user->update(['project' => $project]);
-                
+            \Log::info('Validation passed');
+            
+            $candidate = Candidate::with('user')->findOrFail($request->candidate_id);
+            $job = Job::with('project')->findOrFail($request->job_id);
+            
+            \Log::info('Candidate found:', ['user_id' => $candidate->user->id, 'name' => $candidate->user->name]);
+            \Log::info('Job found:', ['job_id' => $job->id, 'project_id' => $job->project_id]);
+            
+            if (!$candidate->user) {
+                \Log::error('Candidate user not found');
                 return response()->json([
-                    'success' => true,
-                    'message' => "Candidate hired successfully for project: {$project}"
+                    'success' => false,
+                    'message' => 'Candidate user not found'
                 ]);
             }
             
+            if ($job->project_id) {
+                \Log::info('Job has project, updating user project_id...');
+                
+                // Update project_id in users table from the job's project
+                $updated = $candidate->user->update(['project_id' => $job->project_id]);
+                
+                \Log::info('Update result:', ['updated' => $updated, 'new_project_id' => $job->project_id]);
+                \Log::info('User after update:', ['project_id' => $candidate->user->fresh()->project_id]);
+                
+                // Create notification for candidate
+                try {
+                    \Log::info('Attempting to send notification...');
+                    \Log::info('Project details:', ['id' => $job->project->id, 'name' => $job->project->name]);
+                    \Log::info('Job details:', ['id' => $job->id, 'title' => $job->title]);
+                    \Log::info('Candidate user details:', ['id' => $candidate->user->id, 'email' => $candidate->user->email]);
+                    
+                    $notification = new \App\Notifications\Website\Candidate\ProjectAssignedNotification($job->project, $job);
+                    $candidate->user->notify($notification);
+                    
+                    \Log::info('Notification sent successfully to candidate');
+                    
+                    // Verify notification was saved to database
+                    $latestNotification = $candidate->user->notifications()->latest()->first();
+                    if ($latestNotification) {
+                        \Log::info('Latest notification in DB:', [
+                            'id' => $latestNotification->id,
+                            'type' => $latestNotification->type,
+                            'data' => $latestNotification->data,
+                            'created_at' => $latestNotification->created_at
+                        ]);
+                    } else {
+                        \Log::error('No notification found in database after sending');
+                    }
+                    
+                } catch (\Exception $e) {
+                    \Log::error('Notification failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+                }
+                
+                return response()->json([
+                    'success' => true,
+                    'message' => "Candidate assigned successfully to project: {$job->project->name}"
+                ]);
+            } else {
+                \Log::info('Job has no project assigned');
+                return response()->json([
+                    'success' => true,
+                    'message' => "Candidate processed successfully (no project assigned to this job)"
+                ]);
+            }
+            
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \Log::error('Validation error:', $e->errors());
             return response()->json([
                 'success' => false,
-                'message' => 'Candidate not found'
+                'message' => 'Validation failed: ' . implode(', ', $e->errors())
             ]);
-            
         } catch (\Exception $e) {
+            \Log::error('HireCandidate error:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
             return response()->json([
                 'success' => false,
                 'message' => 'Error occurred: ' . $e->getMessage()
@@ -631,7 +673,8 @@ class CompanyController extends Controller
                 'group_id' => 'required|exists:application_groups,id'
             ]);
 
-            $application = AppliedJob::findOrFail($request->application_id);
+            $application = AppliedJob::with(['candidate.user', 'job.company', 'applicationGroup'])
+                                   ->findOrFail($request->application_id);
             
             // Check if application belongs to company
             if ($application->job->company_id != auth()->user()->company->id) {
@@ -641,9 +684,19 @@ class CompanyController extends Controller
                 ], 403);
             }
 
+            // Get old status before update
+            $oldStatus = $application->applicationGroup;
+            
+            // Update application status
             $application->update([
                 'application_group_id' => $request->group_id
             ]);
+
+            // Get new status after update
+            $newStatus = \App\Models\ApplicationGroup::findOrFail($request->group_id);
+
+            // Fire event for notification
+            event(new ApplicationStatusChanged($application, $newStatus, $oldStatus));
 
             return response()->json([
                 'success' => true,
@@ -669,17 +722,18 @@ class CompanyController extends Controller
         $company = currentCompany();
 
         if ($request->cat) {
-            $user_plan = $company->userPlan;
+            // DISABLED: Plan CV view limit removed
+            // $user_plan = $company->userPlan;
 
-            if (isset($user_plan) && $user_plan->candidate_cv_view_limit <= 0) {
-                return response()->json([
-                    'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
-                    'success' => false,
-                    'redirect_url' => route('website.plan'),
-                ]);
-            }
+            // if (isset($user_plan) && $user_plan->candidate_cv_view_limit <= 0) {
+            //     return response()->json([
+            //         'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
+            //         'success' => false,
+            //         'redirect_url' => route('website.plan'),
+            //     ]);
+            // }
 
-            isset($user_plan) ? $user_plan->decrement('candidate_cv_view_limit') : '';
+            // isset($user_plan) ? $user_plan->decrement('candidate_cv_view_limit') : '';
         }
 
         $check = $company->bookmarkCandidates()->toggle($candidate->id);
@@ -717,17 +771,18 @@ class CompanyController extends Controller
         $company = currentCompany();
 
         if ($request->cat) {
-            $user_plan = $company->userPlan;
+            // DISABLED: Plan CV view limit removed
+            // $user_plan = $company->userPlan;
 
-            if (isset($user_plan) && $user_plan->candidate_cv_view_limit <= 0) {
-                return response()->json([
-                    'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
-                    'success' => false,
-                    'redirect_url' => route('website.plan'),
-                ]);
-            }
+            // if (isset($user_plan) && $user_plan->candidate_cv_view_limit <= 0) {
+            //     return response()->json([
+            //         'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
+            //         'success' => false,
+            //         'redirect_url' => route('website.plan'),
+            //     ]);
+            // }
 
-            isset($user_plan) ? $user_plan->decrement('candidate_cv_view_limit') : '';
+            // isset($user_plan) ? $user_plan->decrement('candidate_cv_view_limit') : '';
         }
 
         $check = $company->bookmarkCandidates()->toggle($candidate->id);
@@ -807,78 +862,48 @@ class CompanyController extends Controller
 
     /**
      * Company Plan
+     * DISABLED: Plan functionality removed
      *
      * @return \Illuminate\Http\Response
      */
+    /*
+    // DISABLED: Plan functionality removed
     public function plan()
     {
-        try {
-            $current_language = currentLanguage();
-            $current_language_code = $current_language ? $current_language->code : config('diangraha.default_language');
-            $userplan = UserPlan::with([
-                'plan' => function ($q) use ($current_language_code) {
-                    $q->with([
-                        'descriptions' => function ($q) use ($current_language_code) {
-                            $q->where('locale', $current_language_code);
-                        },
-                    ]);
-                },
-            ])
-                ->companyData()
-                ->firstOrFail();
-            $transactions = Earning::with('plan:id,label', 'manualPayment:id,name')
-                ->companyData()
-                ->latest()
-                ->paginate(6);
+        // Plan system has been disabled
+        flashError('Plan functionality has been disabled.');
+        return redirect()->route('company.dashboard');
+        
+        // try {
+        //     $current_language = currentLanguage();
+        //     $current_language_code = $current_language ? $current_language->code : config('diangraha.default_language');
+        //     $userplan = UserPlan::with([
+        //         'plan' => function ($q) use ($current_language_code) {
+        //             $q->with([
+        //                 'descriptions' => function ($q) use ($current_language_code) {
+        //                     $q->where('locale', $current_language_code);
+        //                 },
+        //             ]);
+        //         },
+        //     ])
+        //         ->companyData()
+        //         ->firstOrFail();
+        //     // $transactions = Earning::with('plan:id,label', 'manualPayment:id,name')
+        //     //     ->companyData()
+        //     //     ->latest()
+        //     //     ->paginate(6);
+        //     $transactions = collect(); // Empty collection since payments removed
 
-            return view('frontend.pages.company.plan', compact('userplan', 'transactions', 'current_language', 'current_language_code'));
-        } catch (\Exception $e) {
-            flashError('An error occurred: ' . $e->getMessage());
+        //     return view('frontend.pages.company.plan', compact('userplan', 'transactions', 'current_language', 'current_language_code'));
+        // } catch (\Exception $e) {
+        //     flashError('An error occurred: ' . $e->getMessage());
 
-            return back();
-        }
+        //     return back();
+        // }
     }
+    */
 
-    /**
-     * Download Transaction Invoice
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function downloadTransactionInvoice(Earning $transaction)
-    {
-        try {
-            $transaction = $transaction->load('plan', 'company.user.contactInfo');
-            $pdf = PDF::loadView('frontend.pages.invoice.download-invoice', compact('transaction'))->setOptions(['defaultFont' => 'sans-serif']);
-
-            return $pdf->download('invoice_' . $transaction->order_id . '.pdf');
-        } catch (\Exception $e) {
-            flashError('An error occurred: ' . $e->getMessage());
-
-            return back();
-        }
-    }
-
-    /**
-     * View Transaction Invoice
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function viewTransactionInvoice(Earning $transaction)
-    {
-        try {
-            if (currentCompany()->id != $transaction->company_id) {
-                abort(404);
-            }
-
-            $transaction = $transaction->load('plan', 'company.user.contactInfo');
-
-            return view('frontend.pages.invoice.website-preview-invoice', compact('transaction'));
-        } catch (\Exception $e) {
-            flashError('An error occurred: ' . $e->getMessage());
-
-            return back();
-        }
-    }
+    // Payment-related methods removed: downloadTransactionInvoice, viewTransactionInvoice
 
     /**
      * Account Progress
@@ -1084,37 +1109,45 @@ class CompanyController extends Controller
     public function jobClone(Job $job)
     {
         try {
+            // DISABLED: Plan limit checking removed
+            // $user = authUser();
+            // $user_plan = $user->company->userPlan;
+
+            // if (!$user_plan->job_limit) {
+            //     session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
+            //     return redirect()->route('company.plan');
+            // }
+
             $user = authUser();
-            $user_plan = $user->company->userPlan;
-
-            if (!$user_plan->job_limit) {
-                session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
-
-                return redirect()->route('company.plan');
-            }
 
             $newJob = $job->replicate();
             $newJob->created_at = now();
 
-            if ($job->featured && $user_plan->featured_job_limit) {
-                $newJob->featured = 1;
-                $user_plan->featured_job_limit = $user_plan->featured_job_limit - 1;
-            } else {
-                $newJob->featured = 0;
-            }
+            // Plan restrictions disabled - all jobs can be featured/highlighted
+            $newJob->featured = $job->featured ? 1 : 0;
+            $newJob->highlight = $job->highlight ? 1 : 0;
 
-            if ($job->highlight && $user_plan->highlight_job_limit) {
-                $newJob->highlight = 1;
-                $user_plan->highlight_job_limit = $user_plan->highlight_job_limit - 1;
-            } else {
-                $newJob->highlight = 0;
-            }
+            // if ($job->featured && $user_plan->featured_job_limit) {
+            //     $newJob->featured = 1;
+            //     $user_plan->featured_job_limit = $user_plan->featured_job_limit - 1;
+            // } else {
+            //     $newJob->featured = 0;
+            // }
+
+            // if ($job->highlight && $user_plan->highlight_job_limit) {
+            //     $newJob->highlight = 1;
+            //     $user_plan->highlight_job_limit = $user_plan->highlight_job_limit - 1;
+            // } else {
+            //     $newJob->highlight = 0;
+            // }
 
             $newJob->save();
-            $user_plan->job_limit = $user_plan->job_limit - 1;
-            $user_plan->save();
+            
+            // Plan restrictions disabled - no job limit reductions
+            // $user_plan->job_limit = $user_plan->job_limit - 1;
+            // $user_plan->save();
 
-            storePlanInformation();
+            // storePlanInformation();
 
             flashSuccess(__('job_cloned_successfully'));
 

@@ -36,16 +36,10 @@ class MapController extends Controller
                 $request->validate(['google_map_key' => 'nullable']);
             }
 
-            if ($request->map_type == 'google-map') {
-                $setting->update([
-                    'default_map' => $request->map_type,
-                    'google_map_key' => $request->google_map_key ?? '',
-                ]);
-            } else {
-                $setting->update([
-                    'default_map' => $request->map_type,
-                ]);
-            }
+            // Force Leaflet map only - Google Maps disabled
+            $setting->update([
+                'default_map' => 'leaflet',
+            ]);
 
             if ($request->has('app_country_type')) {
                 $setting->update(['app_country_type' => $request->app_country_type]);

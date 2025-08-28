@@ -571,6 +571,8 @@
                     </form>
                 </div>
             </div>
+            {{-- Map configuration card hidden because map module is disabled --}}
+            @if(false && Route::has('module.map.update'))
             <div class="card">
                 <form id="" class="form-horizontal" action="{{ route('module.map.update') }}" method="POST">
                     @method('PUT')
@@ -630,10 +632,10 @@
                                 </div>
                                 <div class="custom-control custom-radio custom-control-inline">
                                     <input onclick="changeMapType()" type="radio" id="google-mapp" name="map_type"
-                                        class="custom-control-input" value="google-map"
+                                        class="custom-control-input" value="google-map" disabled
                                         {{ $setting->default_map == 'google-map' ? 'checked' : '' }}>
-                                    <label class="custom-control-label" for="google-mapp">
-                                        {{ __('google_map') }}
+                                    <label class="custom-control-label text-muted" for="google-mapp">
+                                        {{ __('google_map') }} (Disabled)
                                     </label>
                                 </div>
                                 @error('map_type')
@@ -641,13 +643,14 @@
                                 @enderror
                             </div>
                         </div>
-                        <div id="googlemap_key"
-                            class="{{ $setting->default_map == 'google-map' ? '' : 'd-none' }} form-group row">
+                        <div id="googlemap_key" style="display: none;"
+                            class="d-none form-group row">
                             <x-forms.label name="your_google_map_key" class="col-sm-4" />
                             <div class="col-sm-8">
                                 <input value="{{ $setting->google_map_key }}" name="google_map_key" type="text"
                                     class="form-control @error('google_map_key') is-invalid @enderror" autocomplete="off"
-                                    placeholder="{{ __('your_google_map_key') }}">
+                                    placeholder="{{ __('your_google_map_key') }}" disabled>
+                                <small class="text-muted">Google Maps API has been disabled</small>
                                 @error('google_map_key')
                                     <span class="text-left invalid-feedback"
                                         role="alert"><span>{{ $message }}</span></span>
@@ -743,6 +746,7 @@
                     </div>
                 </form>
             </div>
+            @endif
         </div>
     </div>
 @endsection

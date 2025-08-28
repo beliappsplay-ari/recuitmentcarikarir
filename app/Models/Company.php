@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Modules\Plan\Entities\Plan;
+// DISABLED: Plan system removed
+// use Modules\Plan\Entities\Plan;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -187,20 +188,22 @@ class Company extends Model implements HasMedia
     }
 
     /**
-     * User Pricing Plan
+     * User Pricing Plan - DISABLED
      */
-    public function userPlan(): HasOne
-    {
-        return $this->hasOne(UserPlan::class, 'company_id');
-    }
+    // DISABLED: Plan functionality removed
+    // public function userPlan(): HasOne
+    // {
+    //     return $this->hasOne(UserPlan::class, 'company_id');
+    // }
 
     /**
      * User Transactions
      */
-    public function transactions(): HasMany
-    {
-        return $this->hasMany(Earning::class);
-    }
+    // Payment-related relationships removed
+    // public function transactions(): HasMany
+    // {
+    //     return $this->hasMany(Earning::class);
+    // }
 
     /**
      * Get the company team size

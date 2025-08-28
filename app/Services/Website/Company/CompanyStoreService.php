@@ -27,15 +27,16 @@ class CompanyStoreService
      */
     public function execute($request): Job
     {
+        // DISABLED: Plan limit check removed with plan system
         // Check if user has reached the job limit
-        storePlanInformation();
-        $userPlan = session('user_plan');
+        // storePlanInformation();
+        // $userPlan = session('user_plan');
 
-        if ((int) $userPlan->job_limit < 1) {
-            session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
+        // if ((int) $userPlan->job_limit < 1) {
+        //     session()->flash('error', __('you_have_reached_your_plan_limit_please_upgrade_your_plan'));
 
-            return redirect()->route('company.plan');
-        }
+        //     return redirect()->route('company.dashboard');
+        // }
 
         $min = $request->min_salary;
         $max = $request->max_salary;
@@ -121,6 +122,7 @@ class CompanyStoreService
             'featured' => $featured,
             'highlight' => $highlight,
             'is_remote' => $request->is_remote ?? 0,
+            'project_id' => $request->project_id ?? null,
             'status' => setting('job_auto_approved') ? 'active' : 'pending',
         ]);
 
@@ -151,18 +153,19 @@ class CompanyStoreService
         }
 
         if ($jobCreated) {
-            $user_plan = currentCompany()->userPlan()->first();
+            // DISABLED: Plan limit reductions removed
+            // $user_plan = currentCompany()->userPlan()->first();
 
-            $user_plan->job_limit = $user_plan->job_limit - 1;
-            if ($featured) {
-                $user_plan->featured_job_limit = $user_plan->featured_job_limit - 1;
-            }
-            if ($highlight) {
-                $user_plan->highlight_job_limit = $user_plan->highlight_job_limit - 1;
-            }
-            $user_plan->save();
+            // $user_plan->job_limit = $user_plan->job_limit - 1;
+            // if ($featured) {
+            //     $user_plan->featured_job_limit = $user_plan->featured_job_limit - 1;
+            // }
+            // if ($highlight) {
+            //     $user_plan->highlight_job_limit = $user_plan->highlight_job_limit - 1;
+            // }
+            // $user_plan->save();
 
-            storePlanInformation();
+            // storePlanInformation();
 
             Notification::send(authUser(), new JobCreatedNotification($jobCreated));
 

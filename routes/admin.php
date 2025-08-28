@@ -18,11 +18,12 @@ use App\Http\Controllers\Admin\JobCategoryController;
 use App\Http\Controllers\Admin\JobController;
 use App\Http\Controllers\Admin\JobRoleController;
 use App\Http\Controllers\Admin\MenuController;
-use App\Http\Controllers\Admin\OrderController;
+// REMOVED: OrderController - depends on deleted Earning model
+// use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\OrganizationTypeController;
-use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProfessionController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RolesController;
 use App\Http\Controllers\Admin\SalaryTypeController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -94,6 +95,9 @@ Route::prefix('admin')->group(function () {
         Route::get('edited/job/show/{job:slug}', [JobController::class, 'editedShow'])->name('admin.job.edited.show');
         Route::put('edited/job/approved/{job:slug}', [JobController::class, 'editedApproved'])->name('admin.job.edited.approved');
 
+        // Project route resource
+        Route::resource('projects', ProjectController::class, ['as' => 'admin']);
+
         // job role route resource
         Route::resource('jobRole', JobRoleController::class)->except('show', 'create');
         Route::post('/job/role/bulk/import', [JobRoleController::class, 'bulkImport'])->name('admin.job.role.bulk.import');
@@ -140,9 +144,7 @@ Route::prefix('admin')->group(function () {
         // About Page
         Route::controller(CmsController::class)->group(function () {
             Route::get('settings/delete/about/logo/{name}', 'aboutLogoDelete')->name('settings.aboutLogo.delete');
-            Route::get('settings/delete/payment/logo/{name}', 'paymentLogoDelete')->name('settings.paymentLogo.delete');
             Route::put('settings/about', 'aboutupdate')->name('settings.aboutupdate');
-            Route::put('settings/payments', 'paymentupdate')->name('settings.paymentupdate');
             Route::put('settings/others', 'othersupdate')->name('settings.others.update');
             Route::put('settings/home', 'home')->name('settings.home.update');
             Route::put('settings/auth', 'auth')->name('settings.auth.update');
@@ -158,8 +160,9 @@ Route::prefix('admin')->group(function () {
             Route::get('/', 'dashboard');
             Route::get('/dashboard', 'dashboard')->name('admin.dashboard');
             Route::post('/admin/search', 'search')->name('admin.search');
-            Route::post('/admin/download/transaction/invoice/{transaction}', 'downloadTransactionInvoice')->name('admin.transaction.invoice.download');
-            Route::post('/view/transaction/invoice/{transaction}', 'viewTransactionInvoice')->name('admin.transaction.invoice.view');
+            // DISABLED: Transaction invoice routes due to removed payment system
+            // Route::post('/admin/download/transaction/invoice/{transaction}', 'downloadTransactionInvoice')->name('admin.transaction.invoice.download');
+            // Route::post('/view/transaction/invoice/{transaction}', 'viewTransactionInvoice')->name('admin.transaction.invoice.view');
         });
 
         //Profile Route
@@ -170,15 +173,18 @@ Route::prefix('admin')->group(function () {
         });
 
         // Order Route
+        // DISABLED: OrderController functionality due to payment system removal
+        /*
         Route::controller(OrderController::class)->group(function () {
-            Route::get('/orders', 'index')->name('order.index');
-            Route::get('/order/create', 'create')->name('order.create');
-            Route::post('/order/store', 'store')->name('order.store');
-            Route::get('/orders/{id}', 'show')->name('order.show');
-
-            Route::get('/order/user/plan/{earning}', 'updateUserPlan')->name('order.user.plan.update');
-            Route::put('/user/plan/update/{user}', 'UserPlanUpdate')->name('user.plan.update');
+            // DISABLED: Orders functionality removed due to payment system removal
+            // Route::get('/orders', 'index')->name('order.index');
+            // Route::get('/order/create', 'create')->name('order.create');
+            // Route::post('/order/store', 'store')->name('order.store');
+            // Route::get('/orders/{id}', 'show')->name('order.show');
+            // Route::get('/order/user/plan/{earning}', 'updateUserPlan')->name('order.user.plan.update');
+            // Route::put('/user/plan/update/{user}', 'UserPlanUpdate')->name('user.plan.update');
         });
+        */
 
         // ========================================================
         // ====================Setting=============================
@@ -285,24 +291,6 @@ Route::prefix('admin')->group(function () {
             Route::put('settings/social-login', 'update')->name('settings.social.login.update');
             Route::post('settings/social-login/status', 'updateStatus')->name('settings.social.login.status.update');
         });
-
-        // Payment Route
-        Route::controller(PaymentController::class)
-            ->prefix('settings/payment')
-            ->name('settings.')
-            ->group(function () {
-                // Automatic Payment
-                Route::get('/auto', 'autoPayment')->name('payment');
-                Route::put('/', 'update')->name('payment.update');
-
-                // Manual Payment
-                Route::get('/manual', 'manualPayment')->name('payment.manual');
-                Route::post('/manual/store', 'manualPaymentStore')->name('payment.manual.store');
-                Route::get('/manual/{manual_payment}/edit', 'manualPaymentEdit')->name('payment.manual.edit');
-                Route::put('/manual/{manual_payment}/update', 'manualPaymentUpdate')->name('payment.manual.update');
-                Route::delete('/manual/{manual_payment}/delete', 'manualPaymentDelete')->name('payment.manual.delete');
-                Route::get('/manual/status/change', 'manualPaymentStatus')->name('payment.manual.status');
-            });
 
         // candidate language
         Route::resource('candidate/language/index', CandidateLanguageController::class, ['names' => 'admin.candidate.language']);

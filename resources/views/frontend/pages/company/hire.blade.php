@@ -90,36 +90,32 @@
                                                     <span class="loacton text-gray-400 ">
                                                         @foreach ($candidate->appliedJobModels->where('application_group_id', 5) as $applied)
                                                             hired as {{ $applied->job->title ?? 'Unknown Job' }}
+                                                            @if($applied->job->project)
+                                                                - Project: {{ $applied->job->project->name }}
+                                                            @endif
                                                         @endforeach
                                                     </span>
                                                 </div>
                                             </div>
                                             <div class="iconbox-extra align-self-center">
                                                 <div>
-                                                    <a onclick="hireCandidateWithProject('{{ $candidate->id }}', '{{ $candidate->user->username }}')"
+                                                    @php
+                                                        $appliedJob = $candidate->appliedJobModels->where('application_group_id', 5)->first();
+                                                        $jobId = $appliedJob ? $appliedJob->job->id : null;
+                                                    @endphp
+                                                    <a onclick="assignCandidateToProject('{{ $candidate->id }}', '{{ $jobId }}')"
                                                     class="btn btn-primary2-50" href="javascript:void(0)">
                                                         <span class="button-content-wrapper">
                                                             <span class="button-icon align-icon-right">
                                                                 <i class="ph-check"></i>
                                                             </span>
                                                             <span class="button-text">
-                                                                Hire
+                                                                Assign
                                                             </span>
                                                         </span>
                                                     </a>
                                                 </div>
                                                 
-                                                <!-- Project Select -->
-                                                <div style="min-width: 150px;">
-                                                    <select class="select2-taggable form-control" 
-                                                            id="projectDropdown{{ $candidate->id }}" 
-                                                            style="width: 100%;">
-                                                        <option value="">Select Project</option>
-                                                        <option value="CMI-DGE">CMI-DGE</option>
-                                                        <option value="NSN-DGE">NSN-DGE</option>
-                                                        <option value="NSN-ERAJASA">NSN-ERAJASA</option>
-                                                    </select>
-                                                </div>
                                                 <div class="rt">
                                                     <button type="button" class="btn btn-icon hover:bg-gray-50"
                                                         id="dropdownMenuButton1" data-bs-toggle="dropdown"
@@ -217,117 +213,175 @@
         allowClear: true,
         width: '100%'
     });
-    
-    // Handle project selection change
-    $('[id^="projectDropdown"]').on('change', function() {
-        const candidateId = this.id.replace('projectDropdown', '');
-        const selectedProject = $(this).val();
-        
-        if (selectedProject) {
-            // Store selected project
-            selectedProjects[candidateId] = selectedProject;
-            toastr.success(`Project "${selectedProject}" selected for candidate`);
-        } else {
-            // Remove from selected projects if deselected
-            delete selectedProjects[candidateId];
-        }
-    });
 });
 
-// Global variable to store selected projects
-let selectedProjects = {};
-
-// Updated hire function
-function hireCandidateWithProject(candidateId, username) {
-    const selectedProject = selectedProjects[candidateId];
+// Updated assign function
+function assignCandidateToProject(candidateId, jobId) {
+    console.log('=== ASSIGNMENT FUNCTION CALLED ===');
+    console.log('Candidate ID:', candidateId);
+    console.log('Job ID:', jobId);
+    console.log('Route URL:', "{{ route('company.hire.candidate') }}");
+    console.log('CSRF Token:', "{{ csrf_token() }}");
     
-    if (!selectedProject) {
-        toastr.error('Please select a project first before hiring the candidate');
-        
-        // Highlight the select box
-        const selectElement = $('#projectDropdown' + candidateId);
-        selectElement.next('.select2-container').find('.select2-selection').addClass('border-danger');
-        
-        setTimeout(() => {
-            selectElement.next('.select2-container').find('.select2-selection').removeClass('border-danger');
-        }, 3000);
-        
+    if (!jobId) {
+        console.log('ERROR: Job ID is missing');
+        toastr.error('Job information not available');
         return;
     }
 
     Swal.fire({
-        title: 'Hire Candidate',
+        title: 'Assign Candidate to Project',
         html: `
-            <p>Are you sure you want to hire this candidate?</p>
-            <div class="alert alert-info mt-3">
-                <strong>Selected Project:</strong> ${selectedProject}
+            <p style="font-size: 16px; margin-bottom: 15px;">Are you sure you want to assign this candidate to the project?</p>
+            <div class="alert alert-warning mt-3" style="text-align: left;">
+                <i class="ph-warning-circle"></i>
+                <strong>Warning:</strong> This will update the candidate's project assignment based on the job's project.
             </div>
         `,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#28a745',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, Hire!'
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fas fa-check"></i> Yes, Assign Now!',
+        cancelButtonText: '<i class="fas fa-times"></i> Cancel',
+        buttonsStyling: true,
+        customClass: {
+            confirmButton: 'btn btn-success btn-lg',
+            cancelButton: 'btn btn-secondary btn-lg'
+        },
+        focusConfirm: true,
+        allowEscapeKey: false,
+        allowOutsideClick: false
     }).then((result) => {
-        if (result.isConfirmed) {
-            // AJAX call to hire candidate
+        console.log('=== SWEETALERT RESPONSE ===');
+        console.log('Full result object:', result);
+        console.log('isConfirmed:', result.isConfirmed);
+        console.log('isDismissed:', result.isDismissed);
+        console.log('isDenied:', result.isDenied);
+        console.log('value:', result.value);
+        console.log('dismiss reason:', result.dismiss);
+        
+        // Check multiple conditions for confirmation
+        var isUserConfirmed = result.isConfirmed === true || 
+                             result.value === true || 
+                             (result.isDenied === false && result.isDismissed === false);
+        
+        console.log('Final confirmation check:', isUserConfirmed);
+        
+        if (isUserConfirmed) {
+            console.log('=== USER CONFIRMED ASSIGNMENT ===');
+            console.log('Proceeding with assignment...');
+            
+            var requestData = {
+                candidate_id: candidateId,
+                job_id: jobId,
+                _token: "{{ csrf_token() }}"
+            };
+            
+            console.log('Request data:', requestData);
+            console.log('AJAX URL:', "{{ route('company.hire.candidate') }}");
+            
+            // AJAX call to assign candidate
             $.ajax({
                 url: "{{ route('company.hire.candidate') }}",
                 type: "POST",
-                data: {
-                    candidate_id: candidateId,
-                    username: username,
-                    project: selectedProject,
-                    _token: "{{ csrf_token() }}"
-                },
-                beforeSend: function() {
+                data: requestData,
+                dataType: 'json',
+                beforeSend: function(xhr) {
+                    console.log('=== AJAX REQUEST STARTING ===');
+                    console.log('XHR object:', xhr);
+                    
                     // Show loading
                     Swal.fire({
                         title: 'Processing...',
-                        text: 'Hiring candidate, please wait.',
+                        text: 'Assigning candidate to project',
                         allowOutsideClick: false,
-                        allowEscapeKey: false,
                         showConfirmButton: false,
-                        didOpen: () => {
+                        willOpen: () => {
                             Swal.showLoading();
                         }
                     });
                 },
                 success: function(response) {
-                    Swal.close();
+                    console.log('=== AJAX SUCCESS ===');
+                    console.log('Raw response:', response);
+                    console.log('Response type:', typeof response);
+                    console.log('Response success:', response.success);
+                    console.log('Response message:', response.message);
                     
                     if (response.success) {
-                        toastr.success(response.message || `Candidate hired successfully for project: ${selectedProject}`);
-                        
-                        // Reset selected project
-                        delete selectedProjects[candidateId];
-                        
-                        // Reset select2
-                        $('#projectDropdown' + candidateId).val(null).trigger('change');
-                        
-                        // Optionally disable the hire button or reload page
-                        // $(`a[onclick*="${candidateId}"]`).addClass('disabled').off('click');
-                        // location.reload();
-                        
+                        console.log('Assignment was successful');
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message,
+                            icon: 'success',
+                            timer: 3000,
+                            showConfirmButton: true
+                        }).then(() => {
+                            console.log('Reloading page...');
+                            location.reload();
+                        });
                     } else {
-                        toastr.error(response.message || 'Failed to hire candidate');
+                        console.log('Assignment failed:', response.message);
+                        Swal.fire({
+                            title: 'Error!',
+                            text: response.message || 'Assignment failed',
+                            icon: 'error'
+                        });
                     }
                 },
                 error: function(xhr, status, error) {
-                    Swal.close();
-                    console.log('Error:', xhr.responseText);
+                    console.log('=== AJAX ERROR ===');
+                    console.log('XHR status:', xhr.status);
+                    console.log('XHR readyState:', xhr.readyState);
+                    console.log('Status:', status);
+                    console.log('Error:', error);
+                    console.log('Response text:', xhr.responseText);
+                    console.log('Response headers:', xhr.getAllResponseHeaders());
                     
-                    let errorMessage = 'An error occurred while hiring the candidate';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        errorMessage = xhr.responseJSON.message;
+                    var errorMessage = 'An error occurred while assigning the candidate';
+                    
+                    if (xhr.responseText) {
+                        try {
+                            var errorResponse = JSON.parse(xhr.responseText);
+                            console.log('Parsed error response:', errorResponse);
+                            if (errorResponse.message) {
+                                errorMessage = errorResponse.message;
+                            }
+                        } catch (e) {
+                            console.log('Could not parse error response as JSON:', e);
+                            errorMessage += ': ' + xhr.responseText;
+                        }
                     }
                     
-                    toastr.error(errorMessage);
+                    Swal.fire({
+                        title: 'Error!',
+                        text: errorMessage,
+                        icon: 'error'
+                    });
                 }
             });
+        } else {
+            console.log('=== USER CANCELLED OR DISMISSED ASSIGNMENT ===');
+            console.log('Assignment was not confirmed');
+            console.log('isConfirmed:', result.isConfirmed);
+            console.log('isDenied:', result.isDenied);
+            console.log('isDismissed:', result.isDismissed);
+            console.log('value:', result.value);
+            console.log('Dismiss reason:', result.dismiss);
+            
+            if (result.dismiss === Swal.DismissReason.cancel) {
+                console.log('User clicked Cancel button');
+            } else if (result.dismiss === Swal.DismissReason.esc) {
+                console.log('User pressed Escape key');
+            } else if (result.dismiss === Swal.DismissReason.backdrop) {
+                console.log('User clicked outside the dialog');
+            } else {
+                console.log('Unknown dismiss reason or different response structure');
+            }
         }
     });
-}       
+}
 
         function CategoryForm() {
             $('#categoryForm').on('change', function() {

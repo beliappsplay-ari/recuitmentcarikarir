@@ -1,5 +1,6 @@
 
-@if ($setting->default_map == 'google-map')
+{{-- Google Maps API completely disabled --}}
+@if (false)
 <script>
     var google_map_key = "{{ $setting->google_map_key }}";
     axios.get(`https://maps.googleapis.com/maps/api/geocode/json?key=${google_map_key}&address=Dhaka`)

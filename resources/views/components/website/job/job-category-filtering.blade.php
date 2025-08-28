@@ -87,17 +87,12 @@
             <div class="col-lg-7 tw-p-3">
                 <div class="tw-flex tw-flex-wrap md:tw-flex-nowrap tw-gap-3">
                     <div class="tw-w-full tw-relative fromGroup">
-                        @if ($map == 'google-map')
-                            <input type="text" id="searchInput" placeholder="{{ __('enter_location') }}"
-                                name="location" value="{{ request('location') }}" class="tw-border-0 tw-pl-12" />
-                            <div id="google-map" class="d-none"></div>
-                        @else
-                            <input name="long" class="leaf_lon" type="hidden" value="{{ request('lat') }}">
-                            <input name="lat" class="leaf_lat" type="hidden" value="{{ request('long') }}">
-                            <input type="text" id="leaflet_search" placeholder="{{ __('enter_location') }}"
-                                name="location" value="{{ request('location') }}" class="tw-border-0 tw-pl-12"
-                                autocomplete="off" />
-                        @endif
+                        {{-- Google Maps disabled - using Leaflet only --}}
+                        <input name="long" class="leaf_lon" type="hidden" value="{{ request('lat') }}">
+                        <input name="lat" class="leaf_lat" type="hidden" value="{{ request('long') }}">
+                        <input type="text" id="leaflet_search" placeholder="{{ __('enter_location') }}"
+                            name="location" value="{{ request('location') }}" class="tw-border-0 tw-pl-12"
+                            autocomplete="off" />
 
                         <div class="tw-absolute tw-top-1/2 -tw-translate-y-1/2 tw-left-3">
                             <x-svg.location-icon width="24" height="24"
@@ -130,7 +125,7 @@
 @push('frontend_links')
     <link rel="stylesheet" href="{{ asset('frontend') }}/plugins/nouislider/nouislider.min.css">
     <link rel="stylesheet" href="{{ asset('backend') }}/plugins/fontawesome-free/css/all.min.css">
-    @if ($map == 'leaflet')
+    @if ($map == 'leaflet' && config('diangraha.map_show'))
         <x-map.leaflet.autocomplete_links />
     @endif
     <style>
@@ -225,89 +220,8 @@
             }
         });
     </script>
-    @if ($map == 'leaflet')
+    @if ($map == 'leaflet' && config('diangraha.map_show'))
         <x-map.leaflet.autocomplete_scripts />
-    @elseif ($map == 'google-map')
-        <!-- ============== gooogle map ========== -->
-        <script>
-            function initMap() {
-                var token = "{{ $setting->google_map_key }}";
-                var oldlat = {{ Session::has('location') ? Session::get('location')['lat'] : $setting->default_lat }};
-                var oldlng = {{ Session::has('location') ? Session::get('location')['lng'] : $setting->default_long }};
-                const map = new google.maps.Map(document.getElementById("google-map"), {
-                    zoom: 7,
-                    center: {
-                        lat: oldlat,
-                        lng: oldlng
-                    },
-                });
-                // Search
-                var input = document.getElementById('searchInput');
-                map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-
-                let country_code = '{{ current_country_code() }}';
-                if (country_code) {
-                    var options = {
-                        componentRestrictions: {
-                            country: country_code
-                        }
-                    };
-                    var autocomplete = new google.maps.places.Autocomplete(input, options);
-                } else {
-                    var autocomplete = new google.maps.places.Autocomplete(input);
-                }
-
-                autocomplete.bindTo('bounds', map);
-                var infowindow = new google.maps.InfoWindow();
-                var marker = new google.maps.Marker({
-                    map: map,
-                    anchorPoint: new google.maps.Point(0, -29)
-                });
-                autocomplete.addListener('place_changed', function() {
-                    infowindow.close();
-                    marker.setVisible(false);
-                    var place = autocomplete.getPlace();
-                    const total = place.address_components.length;
-                    let amount = '';
-                    if (total > 1) {
-                        amount = total - 2;
-                    }
-                    const result = place.address_components.slice(amount);
-                    let country = '';
-                    let region = '';
-                    for (let index = 0; index < result.length; index++) {
-                        const element = result[index];
-                        if (element.types[0] == 'country') {
-                            country = element.long_name;
-                        }
-                        if (element.types[0] == 'administrative_area_level_1') {
-                            const str = element.long_name;
-                            const first = str.split(',').shift()
-                            region = first;
-                        }
-                    }
-                    const text = country;
-                    $('#insertlocation').val(text);
-                    $('#lat').val(place.geometry.location.lat());
-                    $('#long').val(place.geometry.location.lng());
-                    if (place.geometry.viewport) {
-                        map.fitBounds(place.geometry.viewport);
-                    } else {
-                        map.setCenter(place.geometry.location);
-                        map.setZoom(17);
-                    }
-                });
-            }
-            window.initMap = initMap;
-        </script>
-        <script>
-            @php
-                $link1 = 'https://maps.googleapis.com/maps/api/js?key=';
-                $link2 = $setting->google_map_key;
-                $Link3 = '&callback=initMap&libraries=places,geometry';
-                $scr = $link1 . $link2 . $Link3;
-            @endphp;
-        </script>
-        <script src="{{ $scr }}" async defer></script>
     @endif
+    {{-- Google Maps completely removed --}}
 @endpush

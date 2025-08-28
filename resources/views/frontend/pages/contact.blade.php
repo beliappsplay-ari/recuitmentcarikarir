@@ -135,7 +135,10 @@
     </style>
 @endsection
 @section('script')
+    {{-- reCAPTCHA - only load when actually needed --}}
+    @if(config('captcha.active'))
     <script src='https://www.google.com/recaptcha/api.js'></script>
+    @endif
     <script>
         $(document).ready(function() {
             validate();

@@ -5,6 +5,7 @@ namespace App\Http\Traits;
 use App\Models\ApplicationGroup;
 use App\Models\AppliedJob;
 use App\Models\Job;
+use App\Events\ApplicationStatusChanged;
 use Illuminate\Http\Request;
 
 trait HasCompanyApplication
@@ -25,15 +26,29 @@ trait HasCompanyApplication
                 $order = $i + 1;
 
                 if ($application['application_group_id'] !== $applicationGroup['id'] || $application['order'] != $order) {
-                    $applications = AppliedJob::where('id', $application['id'])
+                    $applications = AppliedJob::with(['candidate.user', 'job.company', 'applicationGroup'])
+                        ->where('id', $application['id'])
                         ->where('application_group_id', $application['application_group_id'])
                         ->first();
 
                     if ($applications) {
+                        // Get old status before update
+                        $oldStatus = $applications->applicationGroup;
+                        
+                        // Update application
                         $applications->update([
                             'order' => $order,
                             'application_group_id' => $applicationGroup['id'],
                         ]);
+
+                        // Get new status after update
+                        $newStatus = ApplicationGroup::find($applicationGroup['id']);
+
+                        // Send notification only if status actually changed
+                        if ($oldStatus && $newStatus && $oldStatus->id !== $newStatus->id) {
+                            // Fire event for notification
+                            event(new ApplicationStatusChanged($applications, $newStatus, $oldStatus));
+                        }
                     }
                 }
             }

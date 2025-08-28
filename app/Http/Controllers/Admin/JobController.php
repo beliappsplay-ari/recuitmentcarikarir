@@ -86,6 +86,7 @@ class JobController extends Controller
 
             $data['countries'] = Country::all();
             $data['companies'] = Company::all();
+            $data['projects'] = \App\Models\Project::active()->orderBy('name')->get();
             $data['job_category'] = JobCategory::all()->sortBy('name');
             $data['job_roles'] = JobRole::all()->sortBy('name');
             $data['experiences'] = Experience::all();
@@ -191,6 +192,7 @@ class JobController extends Controller
             abort_if(! userCan('job.update'), 403);
 
             $data['companies'] = Company::all();
+            $data['projects'] = \App\Models\Project::active()->orderBy('name')->get();
             $data['job_category'] = JobCategory::all()->sortBy('name');
             $data['job_roles'] = JobRole::all()->sortBy('name');
             $data['experiences'] = Experience::all();

@@ -255,8 +255,10 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('backend') }}/plugins/fontawesome-free/css/all.min.css">
-    <x-map.leaflet.autocomplete_links />
-    @include('map::links')
+    @if(config('diangraha.map_show', false))
+        <x-map.leaflet.autocomplete_links />
+        @include('map::links')
+    @endif
     <style>
         span.select2-container--default .select2-selection--single {
             border: none !important;
@@ -273,7 +275,9 @@
 @endsection
 
 @section('script')
-    <x-map.leaflet.autocomplete_scripts />
+    @if(config('diangraha.map_show', false))
+        <x-map.leaflet.autocomplete_scripts />
+    @endif
     <!-- ============== gooogle map ========== -->
     @if ($map == 'google-map')
         <script>

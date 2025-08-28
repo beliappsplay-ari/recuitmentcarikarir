@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Candidate;
 use App\Models\Company;
-use App\Models\Earning;
 use App\Models\Job;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -50,9 +49,12 @@ class AdminController extends Controller
         $data['verified_users'] = User::whereNotNull('email_verified_at')->count();
         $data['candidates'] = Candidate::all()->count();
         $data['companies'] = Company::all()->count();
-        $data['earnings'] = currencyConversion(Earning::sum('usd_amount'));
+        // DISABLED: Earnings model was removed with payment system
+        $data['earnings'] = 0; // currencyConversion(Earning::sum('usd_amount'));
         $data['email_verification'] = setting('email_verification');
 
+        // DISABLED: Earnings queries due to removed payment system
+        /*
         $months = Earning::select(
             \DB::raw('MIN(created_at) AS created_at'),
             \DB::raw('sum(usd_amount) as `amount`'),
@@ -62,10 +64,13 @@ class AdminController extends Controller
             ->orderBy('created_at')
             ->groupBy('month')
             ->get();
+        */
+        $months = collect(); // Empty collection since earnings disabled
 
         $earnings = $this->formatEarnings($months);
         $latest_jobs = Job::withoutEdited()->with(['company', 'job_type', 'experience'])->latest()->get()->take(10);
-        $latest_earnings = Earning::with('plan', 'manualPayment:id,name')->latest()->take(10)->get();
+        // DISABLED: Latest earnings due to removed payment system
+        $latest_earnings = collect(); // Earning::with('plan', 'manualPayment:id,name')->latest()->take(10)->get();
         $users = User::select(['id', 'name', 'email', 'role', 'status', 'email_verified_at', 'created_at', 'image', 'username'])->latest()->take(10)->get();
         $popular_countries = DB::table('jobs')
             ->select('country', DB::raw('count(*) as total'))
@@ -127,10 +132,12 @@ class AdminController extends Controller
 
     /*
     * Download transaction invoice
+    * DISABLED: Earning model removed with payment system
     *
     * @param Earning $transaction
     * @return Response
     */
+    /*
     public function downloadTransactionInvoice(Earning $transaction)
     {
         $transaction = $transaction->load('plan', 'company.user.contactInfo');
@@ -140,17 +147,21 @@ class AdminController extends Controller
 
         return $pdf->download('invoice_'.$transaction->order_id.'.pdf');
     }
+    */
 
     /*
     * View transaction invoice
+    * DISABLED: Earning model removed with payment system
     *
     * @param Earning $transaction
     * @return Response
     */
+    /*
     public function viewTransactionInvoice(Earning $transaction)
     {
         $transaction = $transaction->load('plan', 'company.user.contactInfo');
 
         return view('frontend.pages.invoice.preview-invoice', compact('transaction'));
     }
+    */
 }

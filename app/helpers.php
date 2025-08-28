@@ -141,6 +141,28 @@ if (! function_exists('uploadFileToPublic')) {
     }
 }
 
+// Secure image upload function - NEW SECURE VERSION
+if (! function_exists('uploadImageSecurely')) {
+    function uploadImageSecurely($file, string $path, array $options = [])
+    {
+        try {
+            $uploadService = new \App\Services\SecureImageUploadService();
+            return $uploadService->uploadImage($file, $path, $options);
+        } catch (\Exception $e) {
+            \Log::error('Secure image upload failed: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+}
+
+// Get image upload validation rules
+if (! function_exists('getImageValidationRules')) {
+    function getImageValidationRules(string $fieldName = 'image', array $customRules = [])
+    {
+        return \App\Services\SecureImageUploadService::getValidationRules($fieldName, $customRules);
+    }
+}
+
 // =====================================================
 // ===================Env Function====================
 // =====================================================
@@ -894,11 +916,12 @@ if (! function_exists('metaData')) {
 }
 
 if (! function_exists('storePlanInformation')) {
-
+    // DISABLED: Plan functionality removed
     function storePlanInformation()
     {
-        session()->forget('user_plan');
-        session(['user_plan' => isset(auth()->user()->company->userPlan) ? auth()->user()->company->userPlan : []]);
+        // Plan system has been disabled - no session storage needed
+        // session()->forget('user_plan');
+        // session(['user_plan' => isset(auth()->user()->company->userPlan) ? auth()->user()->company->userPlan : []]);
     }
 }
 
@@ -986,6 +1009,8 @@ if (! function_exists('updateMap')) {
             $region = '';
             $region = array_key_exists('region', $location) ? $location['region'] : '';
             $country = array_key_exists('country', $location) ? $location['country'] : '';
+            $district = array_key_exists('district', $location) ? $location['district'] : '';
+            
             if ($region == 'undefined') {
                 $address = Str::slug($country);
                 $region = '';
@@ -993,18 +1018,42 @@ if (! function_exists('updateMap')) {
                 $address = Str::slug($region . '-' . $country);
             }
 
+            // Find IDs for the location relationships
+            $country_id = null;
+            $state_id = null;
+            $city_id = null;
+            
+            if ($country) {
+                $countryModel = \App\Models\SearchCountry::where('name', $country)->first();
+                $country_id = $countryModel ? $countryModel->id : null;
+            }
+            
+            if ($region && $country_id) {
+                $stateModel = \App\Models\State::where('name', $region)->where('country_id', $country_id)->first();
+                $state_id = $stateModel ? $stateModel->id : null;
+            }
+            
+            if ($district && $state_id) {
+                $cityModel = \App\Models\City::where('name', $district)->where('state_id', $state_id)->first();
+                $city_id = $cityModel ? $cityModel->id : null;
+            }
+
             $data->update([
                 'address' => $address,
                 'neighborhood' => array_key_exists('neighborhood', $location) ? $location['neighborhood'] : '',
                 'locality' => array_key_exists('locality', $location) ? $location['locality'] : '',
                 'place' => array_key_exists('place', $location) ? $location['place'] : '',
-                'district' => array_key_exists('district', $location) ? $location['district'] : '',
+                'district' => $district,
                 'postcode' => array_key_exists('postcode', $location) ? $location['postcode'] : '',
                 'region' => $region ?? '',
-                'country' => array_key_exists('country', $location) ? $location['country'] : '',
+                'country' => $country,
                 'long' => array_key_exists('lng', $location) ? $location['lng'] : '',
                 'lat' => array_key_exists('lat', $location) ? $location['lat'] : '',
                 'exact_location' => array_key_exists('exact_location', $location) ? $location['exact_location'] : '',
+                // New ID fields for proper relationships
+                'country_id' => $country_id,
+                'state_id' => $state_id,
+                'city_id' => $city_id,
             ]);
             session()->forget('location');
             session([
@@ -1510,7 +1559,11 @@ if (! function_exists('loadSetting')) {
     function loadSetting()
     {
         return Cache::remember('setting', now()->addDay(2), function () {
-            return Setting::first();
+            $setting = Setting::first();
+            // Force disable Google Maps - always use Leaflet
+            $setting->default_map = 'leaflet';
+            $setting->google_map_key = '';
+            return $setting;
         });
     }
 }

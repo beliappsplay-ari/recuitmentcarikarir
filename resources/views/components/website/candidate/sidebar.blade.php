@@ -71,6 +71,19 @@
                 </a>
             </li> -->
             <li>
+                <a class="{{ request()->routeIs('candidate.allNotification') ? 'active' : '' }}"
+                    href="{{ route('candidate.allNotification') }}">
+                    <span class="button-content-wrapper ">
+                        <span class="button-icon align-icon-left tw-flex tw-items-center">
+                            <i class="ph-bell"></i>
+                        </span>
+                        <span class="button-text">
+                            {{ __('notifications') }}
+                        </span>
+                    </span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('candidate.messages') }}" class="{{ linkActive('candidate.messages') }}">
                     <span class="button-content-wrapper tw-items-center">
                         <span class="button-icon align-icon-left tw-flex tw-items-center">

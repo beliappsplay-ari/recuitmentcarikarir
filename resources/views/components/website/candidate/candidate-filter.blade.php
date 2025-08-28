@@ -43,16 +43,8 @@
                         $map = $setting->default_map;
                     @endphp
 
-                    @if ($map == 'google-map')
-                        <div class="inputbox_2 flex-grow-1 fromGroup has-icon">
-                            <input type="text" id="searchInput" placeholder="Enter a location..." name="location"
-                                value="{{ $oldLocation }}" />
-                            <div id="google-map" class="d-none"></div>
-                            <div class="icon-badge">
-                                <x-svg.location-icon stroke="{{ $setting->frontend_primary_color }}" width="24"
-                                    height="24" />
-                            </div>
-                        </div>
+                    @if (false)
+                        {{-- Google Maps disabled --}}
                     @else
                         <div class="flex-grow-1 flex-grow-1 fromGroup has-icon banner-select">
                             <select class="rt-selectactive candidate-profession" name="region">
@@ -391,8 +383,11 @@
 </form>
 
 @section('frontend_links')
-    @include('map::links')
-    <x-map.leaflet.autocomplete_links />
+    {{-- Map functionality disabled --}}
+    @if(config('diangraha.map_show'))
+        @include('map::links')
+        <x-map.leaflet.autocomplete_links />
+    @endif
     <style>
         .candidate-profession+.select2-container--default .select2-selection--single {
             border: none !important;
@@ -401,7 +396,10 @@
 @endsection
 
 @section('frontend_scripts')
-    <x-map.leaflet.autocomplete_scripts />
+    {{-- Map functionality disabled --}}
+    @if(config('diangraha.map_show'))
+        <x-map.leaflet.autocomplete_scripts />
+    @endif
 
     <script>
         function professionFilter(profession) {
@@ -418,87 +416,5 @@
         //     $('#form').submit();
         // });
     </script>
-    <!-- ============== gooogle map ========== -->
-    @if ($map == 'google-map')
-        <script>
-            function initMap() {
-                var token = "{{ $setting->google_map_key }}";
-                var oldlat = {{ Session::has('location') ? Session::get('location')['lat'] : $setting->default_lat }};
-                var oldlng = {{ Session::has('location') ? Session::get('location')['lng'] : $setting->default_long }};
-                const map = new google.maps.Map(document.getElementById("google-map"), {
-                    zoom: 7,
-                    center: {
-                        lat: oldlat,
-                        lng: oldlng
-                    },
-                });
-                // Search
-                var input = document.getElementById('searchInput');
-                map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-
-                let country_code = '{{ current_country_code() }}';
-                if (country_code) {
-                    var options = {
-                        componentRestrictions: {
-                            country: country_code
-                        }
-                    };
-                    var autocomplete = new google.maps.places.Autocomplete(input, options);
-                } else {
-                    var autocomplete = new google.maps.places.Autocomplete(input);
-                }
-
-                autocomplete.bindTo('bounds', map);
-                var infowindow = new google.maps.InfoWindow();
-                var marker = new google.maps.Marker({
-                    map: map,
-                    anchorPoint: new google.maps.Point(0, -29)
-                });
-                autocomplete.addListener('place_changed', function() {
-                    infowindow.close();
-                    marker.setVisible(false);
-                    var place = autocomplete.getPlace();
-                    const total = place.address_components.length;
-                    let amount = '';
-                    if (total > 1) {
-                        amount = total - 2;
-                    }
-                    const result = place.address_components.slice(amount);
-                    let country = '';
-                    let region = '';
-                    for (let index = 0; index < result.length; index++) {
-                        const element = result[index];
-                        if (element.types[0] == 'country') {
-                            country = element.long_name;
-                        }
-                        if (element.types[0] == 'administrative_area_level_1') {
-                            const str = element.long_name;
-                            const first = str.split(',').shift()
-                            region = first;
-                        }
-                    }
-                    const text = region + ',' + country;
-                    $('#insertlocation').val(text);
-                    $('#lat').val(place.geometry.location.lat());
-                    $('#long').val(place.geometry.location.lng());
-                    if (place.geometry.viewport) {
-                        map.fitBounds(place.geometry.viewport);
-                    } else {
-                        map.setCenter(place.geometry.location);
-                        map.setZoom(17);
-                    }
-                });
-            }
-            window.initMap = initMap;
-        </script>
-        <script>
-            @php
-                $link1 = 'https://maps.googleapis.com/maps/api/js?key=';
-                $link2 = $setting->google_map_key;
-                $Link3 = '&callback=initMap&libraries=places,geometry';
-                $scr = $link1 . $link2 . $Link3;
-            @endphp;
-        </script>
-        <script src="{{ $scr }}" async defer></script>
-    @endif
+    {{-- Google Maps removed completely --}}
 @endsection
