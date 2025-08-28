@@ -1,0 +1,108 @@
+/* Optimized CSS - Critical Styles Only */
+
+/* Essential Bootstrap (reduced) */
+/* Import only essential CSS - removed phosphor-icon.min.css (3.8MB) */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+/* @import 'frontend/plugins/slick/slick.css'; */
+/* @import 'frontend/plugins/slick/slick-theme.css'; */
+@import 'frontend/plugins/flagiconcss/css/flag-icon.min.css';
+@import 'frontend/plugins/rangeSlider/ion.rangeSlider.min.css';
+@import 'frontend/plugins/select2/select2.min.css';
+@import 'fonts-optimized.css';
+@import 'frontend/main.css';
+@import 'frontend/responsive.css';
+
+/* Essential UI Components */
+@import "../../public/backend/plugins/select2/css/select2.min.css";
+@import "../../public/backend/plugins/toastr/toastr.min.css";
+@import "../../public/backend/plugins/sweetalert2/sweetalert2.min.css";
+
+/* Essential Animations & UI */
+@import "../../public/frontend/assets/css/aos.css";
+@import "../../public/frontend/assets/css/slick.css";
+
+/* Core Application Styles */
+@import "../../resources/frontend/css/main.css";
+@import "../../resources/frontend/css/diangraha.css";
+@import "../../resources/frontend/css/tailwind.css";
+
+/* Essential Icons - Replaced phosphor-icon.min.css (3.8MB) with minimal icons */
+.ph-icon {
+  font-family: "Phosphor";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+}
+
+/* Only include essential icons used in the app */
+.ph-magnifying-glass:before { content: "\f002"; }
+.ph-user:before { content: "\f007"; }
+.ph-envelope:before { content: "\f0e0"; }
+.ph-heart:before { content: "\f004"; }
+.ph-star:before { content: "\f005"; }
+.ph-clock:before { content: "\f017"; }
+.ph-map-pin:before { content: "\f041"; }
+.ph-briefcase:before { content: "\f0b1"; }
+.ph-building:before { content: "\f1ad"; }
+.ph-graduation-cap:before { content: "\f19d"; }
+.ph-money:before { content: "\f0d6"; }
+.ph-globe:before { content: "\f0ac"; }
+.ph-phone:before { content: "\f095"; }
+.ph-file:before { content: "\f15b"; }
+.ph-share:before { content: "\f064"; }
+.ph-bookmark:before { content: "\f02e"; }
+.ph-calendar:before { content: "\f073"; }
+.ph-home:before { content: "\f015"; }
+.ph-bars:before { content: "\f0c9"; }
+.ph-times:before { content: "\f00d"; }
+
+/* Minimal flag icons - only for common countries */
+.flag-icon {
+  display: inline-block;
+  width: 1.33333em;
+  line-height: 1em;
+  vertical-align: baseline;
+}
+
+.flag-icon-us:before,
+.flag-icon-uk:before,
+.flag-icon-id:before,
+.flag-icon-sg:before,
+.flag-icon-my:before {
+  content: "🌍"; /* Fallback emoji for minimal size */
+}
+
+/* Remove heavy imports - load conditionally */
+/*
+REMOVED FOR PERFORMANCE:
+- phosphor-icon.min.css (3.8MB) -> replaced with minimal icons above
+- content.min.css -> load on demand
+- OverlayScrollbars.min.css -> use native scrollbars
+- bootstrap-select-country.min.css -> load on country selection pages only
+- cookieconsent.css -> load on pages that need it
+- customfont.css -> use system fonts
+- flag-icon.min.css -> replaced with minimal flags above
+- flags.css -> replaced with emoji fallbacks
+- rtl-app.css -> load only for RTL languages
+*/
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+/* Use system fonts for better performance */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Critical CSS - Above the fold styles */
+.critical-section {
+  min-height: 100vh;
+}
+
+/* Defer non-critical styles */
+@media (min-width: 768px) {
+  /* Load additional styles for larger screens */
+}

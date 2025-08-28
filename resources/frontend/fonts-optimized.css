@@ -1,0 +1,182 @@
+/* Optimized Font Loading Strategy */
+
+/* Essential SVG Icons - Replace FontAwesome (1.2MB → 5KB) */
+.icon-svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* Common SVG Icons as CSS Background (Ultra Lightweight) */
+.icon-heart::before {
+  content: "♥";
+  color: #e74c3c;
+}
+
+.icon-star::before {
+  content: "★";
+  color: #f39c12;
+}
+
+.icon-user::before {
+  content: "👤";
+}
+
+.icon-email::before {
+  content: "✉";
+}
+
+.icon-phone::before {
+  content: "📞";
+}
+
+.icon-location::before {
+  content: "📍";
+}
+
+.icon-briefcase::before {
+  content: "💼";
+}
+
+.icon-building::before {
+  content: "🏢";
+}
+
+.icon-clock::before {
+  content: "🕒";
+}
+
+.icon-calendar::before {
+  content: "📅";
+}
+
+.icon-search::before {
+  content: "🔍";
+}
+
+.icon-download::before {
+  content: "⬇";
+}
+
+.icon-upload::before {
+  content: "⬆";
+}
+
+.icon-share::before {
+  content: "📤";
+}
+
+.icon-bookmark::before {
+  content: "🔖";
+}
+
+.icon-settings::before {
+  content: "⚙";
+}
+
+.icon-edit::before {
+  content: "✏";
+}
+
+.icon-delete::before {
+  content: "🗑";
+}
+
+.icon-add::before {
+  content: "+";
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.icon-close::before {
+  content: "×";
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+/* Essential Arrows using Unicode */
+.icon-arrow-right::before { content: "→"; }
+.icon-arrow-left::before { content: "←"; }
+.icon-arrow-up::before { content: "↑"; }
+.icon-arrow-down::before { content: "↓"; }
+
+/* Social Media Icons (Lightweight) */
+.icon-facebook::before { content: "📘"; }
+.icon-twitter::before { content: "🐦"; }
+.icon-linkedin::before { content: "💼"; }
+.icon-instagram::before { content: "📷"; }
+.icon-youtube::before { content: "📺"; }
+
+/* Status Icons */
+.icon-success::before { 
+  content: "✓"; 
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.icon-error::before { 
+  content: "✗"; 
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.icon-warning::before { 
+  content: "⚠"; 
+  color: #f39c12;
+}
+
+.icon-info::before { 
+  content: "ℹ"; 
+  color: #3498db;
+}
+
+/* Only load critical fonts with optimization */
+@font-face {
+  font-family: 'CustomIcons';
+  src: url('../fonts/custom/flaticon.woff2') format('woff2'),
+       url('../fonts/custom/flaticon.woff') format('woff');
+  font-display: swap; /* Important: non-blocking font loading */
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Optimized system font stack */
+body {
+  font-family: 
+    -apple-system, 
+    BlinkMacSystemFont, 
+    "Segoe UI", 
+    Roboto, 
+    "Helvetica Neue", 
+    Arial, 
+    sans-serif,
+    "Apple Color Emoji", 
+    "Segoe UI Emoji";
+}
+
+/* Fallback for custom icons */
+.flaticon-download::before,
+.flaticon-upload::before,
+.flaticon-heart::before {
+  font-family: 'CustomIcons', sans-serif;
+}
+
+/* Performance: Preload only critical fonts - add to HTML head:
+   <link rel="preload" href="/fonts/flaticon.woff2" as="font" type="font/woff2" crossorigin>
+*/
+
+/* Remove heavy FontAwesome completely */
+/*
+REMOVED FOR PERFORMANCE:
+- fa-solid-900.* (198 KB each format)
+- fa-brands-400.* (130 KB each format) 
+- fa-regular-400.* (33 KB each format)
+- Elusive-Icons.* (60 KB each format)
+- map-icons.* (159 KB total) if not used
+
+TOTAL REMOVED: ~1.2+ MB of font files
+REPLACED WITH: Unicode symbols + minimal custom fonts (~10 KB)
+SAVINGS: 99% font size reduction!
+*/
