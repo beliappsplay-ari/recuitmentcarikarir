@@ -16,6 +16,7 @@ use App\Models\Education;
 use App\Models\Experience;
 use App\Models\JobRole;
 use App\Models\Profession;
+use App\Models\Project;
 use App\Models\Skill;
 use App\Services\Website\Candidate\CandidateSettingUpdateService;
 use App\Services\Website\Candidate\DashboardService;
@@ -190,9 +191,23 @@ class CandidateController extends Controller
             // $hasGroup5 = AppliedJob::where('candidate_id', $userCandidateId) // or another foreign key
             // ->where('application_group_id', 5)
             // ->exists();
+            
+            $user = Auth::user();
+            
+            // Get project name from user's project_id
+            $projectName = 'CMI-DGE'; // default value
+            if ($user->project_id) {
+                $project = \App\Models\Project::find($user->project_id);
+                if ($project) {
+                    $projectName = $project->name;
+                }
+            }
+            
             $client = new Client();
             $response = $client->request('POST', env('API_URL').'employee/generateEmpno', [
-                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],'form_params' => ['project' => 'CMI-DGE']]);
+                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
+                'form_params' => ['project' => $projectName]
+            ]);
             $body = $response->getBody()->getContents();
 
             $data = json_decode($body, true);

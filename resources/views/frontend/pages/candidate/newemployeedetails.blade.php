@@ -70,7 +70,7 @@
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <x-forms.input type="text" name="dateOfBirth"
                                         id="dateOfBirth"
-                                        placeholder="" class="" />
+                                        placeholder="" class="datepicker" />
                                 </div>
                                 <div class="col-lg-6 mb-3">
                                     <x-forms.label :required="false" name="Birth Place"
@@ -212,6 +212,15 @@
     <script>
         $(document).ready(function() {
             $('.select21').select2();
+            
+            // Initialize datepicker for Birthday field
+            $('.datepicker').datepicker({
+                format: 'yyyy-mm-dd',
+                autoclose: true,
+                todayHighlight: true,
+                orientation: 'bottom auto',
+                endDate: new Date() // Prevent future dates
+            });
         });
         window.addEventListener('render-select2', event => {
             console.log('fired');

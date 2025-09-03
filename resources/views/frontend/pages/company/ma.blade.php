@@ -155,7 +155,7 @@
                                                         <div>
                                                             <a href="{{ route('company.bookmark.category.index') }}"
                                                                class="text-center btn btn-warning rt-mr-10">
-                                                                <span class="button-content-wrapper ">
+                                                                <span class="button-content-wrapper">
                                                                     <span class="button-icon align-icon-right">
                                                                         <i class="ph-arrow-left"></i>
                                                                     </span>
