@@ -338,14 +338,18 @@ class WebsiteController extends Controller
                     'success' => false,
                 ]);
             } else {
-                $user_plan = $user->company->userPlan;
+                // DISABLED: Plan system removed
+                // $user_plan = $user->company->userPlan;
+                $user_plan = null; // Plan functionality disabled
             }
-            if (! $user_plan) {
-                return response()->json([
-                    'message' => __('you_dont_have_a_chosen_plan_please_choose_a_plan_to_continue'),
-                    'success' => false,
-                ]);
-            }
+            
+            // DISABLED: Plan system removed
+            // if (! $user_plan) {
+            //     return response()->json([
+            //         'message' => __('you_dont_have_a_chosen_plan_please_choose_a_plan_to_continue'),
+            //         'success' => false,
+            //     ]);
+            // }
 
             $already_view = CandidateCvView::join('candidates', 'candidate_cv_views.candidate_id', '=', 'candidates.id')
                             ->join('users', 'candidates.user_id', '=', 'users.id')
@@ -354,13 +358,14 @@ class WebsiteController extends Controller
                             ->first();
 
             if(empty($already_view)){
-                if (isset($user_plan) && $user_plan->candidate_cv_view_limitation == 'limited' && $user_plan->candidate_cv_view_limit <= 0) {
-                    return response()->json([
-                        'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
-                        'success' => false,
-                        'redirect_url' => route('website.plan'),
-                    ]);
-                }
+                // DISABLED: Plan system removed
+                // if (isset($user_plan) && $user_plan->candidate_cv_view_limitation == 'limited' && $user_plan->candidate_cv_view_limit <= 0) {
+                //     return response()->json([
+                //         'message' => __('you_have_reached_your_limit_for_viewing_candidate_cv_please_upgrade_your_plan'),
+                //         'success' => false,
+                //         'redirect_url' => route('website.plan'),
+                //     ]);
+                // }
             }
 
 

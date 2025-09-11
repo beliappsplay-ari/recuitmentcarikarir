@@ -85,7 +85,6 @@
                                                             onclick="showCandidateProfileModal('{{ $candidate->user->username }}')">
                                                             {{ $candidate->user->name }}
                                                         </a>
-
                                                     </div>
                                                     <span class="loacton text-gray-400 ">
                                                         @foreach ($candidate->appliedJobModels->where('application_group_id', 5) as $applied)
@@ -95,6 +94,51 @@
                                                             @endif
                                                         @endforeach
                                                     </span>
+                                                    <div class="mt-2">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <span class="badge {{ $candidate->form_completed ? 'bg-success' : 'bg-warning' }}">
+                                                                    Form: {{ $candidate->form_completed ? 'Completed' : 'Pending' }}
+                                                                </span>
+                                                                @if($candidate->form_completed_at)
+                                                                    @php
+                                                                        try {
+                                                                            $formattedDate = $candidate->form_completed_at instanceof \Carbon\Carbon 
+                                                                                ? $candidate->form_completed_at->format('d M Y H:i')
+                                                                                : \Carbon\Carbon::parse($candidate->form_completed_at)->format('d M Y H:i');
+                                                                        } catch (\Exception $e) {
+                                                                            $formattedDate = 'Date unavailable';
+                                                                        }
+                                                                    @endphp
+                                                                    <small class="text-muted d-block">{{ $formattedDate }}</small>
+                                                                @endif
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <span class="badge {{ $candidate->documents_uploaded ? 'bg-success' : 'bg-warning' }}">
+                                                                    Documents: {{ $candidate->documents_uploaded ? 'Uploaded' : 'Pending' }}
+                                                                </span>
+                                                                @if($candidate->documents_uploaded && !empty($candidate->uploaded_documents))
+                                                                    <div class="mt-1">
+                                                                        @foreach(['ktp_file' => 'KTP', 'photo_file' => 'Photo', 'diploma_file' => 'Diploma', 'transcript_file' => 'Transcript'] as $key => $label)
+                                                                            @if(isset($candidate->uploaded_documents[$key]))
+                                                                                @php
+                                                                                    $filename = basename($candidate->uploaded_documents[$key]);
+                                                                                @endphp
+                                                                                <a href="{{ route('employee.documents.view', $filename) }}" 
+                                                                                   target="_blank" class="btn btn-sm btn-outline-primary me-1 mb-1"
+                                                                                   title="View {{ $label }}">
+                                                                                    <i class="fas fa-eye me-1"></i>{{ $label }}
+                                                                                </a>
+                                                                            @endif
+                                                                        @endforeach
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                        @if($candidate->ready_for_assignment)
+                                                            <span class="badge bg-primary mt-1">Ready for Assignment</span>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="iconbox-extra align-self-center">
@@ -102,18 +146,46 @@
                                                     @php
                                                         $appliedJob = $candidate->appliedJobModels->where('application_group_id', 5)->first();
                                                         $jobId = $appliedJob ? $appliedJob->job->id : null;
+                                                        $candidateUserId = $candidate->user->id ?? null;
                                                     @endphp
-                                                    <a onclick="assignCandidateToProject('{{ $candidate->id }}', '{{ $jobId }}')"
-                                                    class="btn btn-primary2-50" href="javascript:void(0)">
-                                                        <span class="button-content-wrapper">
-                                                            <span class="button-icon align-icon-right">
-                                                                <i class="ph-check"></i>
+                                                    @if($candidate->ready_for_assignment && $jobId && $candidateUserId)
+                                                        <a class="btn btn-primary2-50 assign-candidate-btn" href="javascript:void(0)"
+                                                        data-candidate-id="{{ $candidate->id }}"
+                                                        data-job-id="{{ $jobId }}"
+                                                        data-candidate-name="{{ $candidate->user->name }}"
+                                                        data-user-id="{{ $candidateUserId }}">
+                                                            <span class="button-content-wrapper">
+                                                                <span class="button-icon align-icon-right">
+                                                                    <i class="ph-check"></i>
+                                                                </span>
+                                                                <span class="button-text">
+                                                                    Assign
+                                                                </span>
                                                             </span>
-                                                            <span class="button-text">
-                                                                Assign
+                                                        </a>
+                                                    @elseif(!$candidate->ready_for_assignment)
+                                                        <button class="btn btn-secondary" disabled title="Form and documents must be completed first">
+                                                            <span class="button-content-wrapper">
+                                                                <span class="button-icon align-icon-right">
+                                                                    <i class="ph-clock"></i>
+                                                                </span>
+                                                                <span class="button-text">
+                                                                    Waiting
+                                                                </span>
                                                             </span>
-                                                        </span>
-                                                    </a>
+                                                        </button>
+                                                    @else
+                                                        <button class="btn btn-warning" disabled title="Missing job or candidate information">
+                                                            <span class="button-content-wrapper">
+                                                                <span class="button-icon align-icon-right">
+                                                                    <i class="ph-warning"></i>
+                                                                </span>
+                                                                <span class="button-text">
+                                                                    Data Missing
+                                                                </span>
+                                                            </span>
+                                                        </button>
+                                                    @endif
                                                 </div>
                                                 
                                                 <div class="rt">
@@ -197,6 +269,7 @@
 @endsection
 
 @section('frontend_links')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         #categoryForm {
             width: 60% !important;
@@ -207,452 +280,233 @@
 @section('script')
     <script>
         $(document).ready(function() {
-    // Initialize Select2 for all project dropdowns
-    $('[id^="projectDropdown"]').select2({
-        placeholder: "Select Project",
-        allowClear: true,
-        width: '100%'
-    });
-});
-
-// Updated assign function
-function assignCandidateToProject(candidateId, jobId) {
-    console.log('=== ASSIGNMENT FUNCTION CALLED ===');
-    console.log('Candidate ID:', candidateId);
-    console.log('Job ID:', jobId);
-    console.log('Route URL:', "{{ route('company.hire.candidate') }}");
-    console.log('CSRF Token:', "{{ csrf_token() }}");
-    
-    if (!jobId) {
-        console.log('ERROR: Job ID is missing');
-        toastr.error('Job information not available');
-        return;
-    }
-
-    Swal.fire({
-        title: 'Assign Candidate to Project',
-        html: `
-            <p style="font-size: 16px; margin-bottom: 15px;">Are you sure you want to assign this candidate to the project?</p>
-            <div class="alert alert-warning mt-3" style="text-align: left;">
-                <i class="ph-warning-circle"></i>
-                <strong>Warning:</strong> This will update the candidate's project assignment based on the job's project.
-            </div>
-        `,
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonColor: '#28a745',
-        cancelButtonColor: '#6c757d',
-        confirmButtonText: '<i class="fas fa-check"></i> Yes, Assign Now!',
-        cancelButtonText: '<i class="fas fa-times"></i> Cancel',
-        buttonsStyling: true,
-        customClass: {
-            confirmButton: 'btn btn-success btn-lg',
-            cancelButton: 'btn btn-secondary btn-lg'
-        },
-        focusConfirm: true,
-        allowEscapeKey: false,
-        allowOutsideClick: false
-    }).then((result) => {
-        console.log('=== SWEETALERT RESPONSE ===');
-        console.log('Full result object:', result);
-        console.log('isConfirmed:', result.isConfirmed);
-        console.log('isDismissed:', result.isDismissed);
-        console.log('isDenied:', result.isDenied);
-        console.log('value:', result.value);
-        console.log('dismiss reason:', result.dismiss);
-        
-        // Check multiple conditions for confirmation
-        var isUserConfirmed = result.isConfirmed === true || 
-                             result.value === true || 
-                             (result.isDenied === false && result.isDismissed === false);
-        
-        console.log('Final confirmation check:', isUserConfirmed);
-        
-        if (isUserConfirmed) {
-            console.log('=== USER CONFIRMED ASSIGNMENT ===');
-            console.log('Proceeding with assignment...');
+            console.log('=== DOCUMENT READY FIRED ===');
+            console.log('jQuery is loaded:', typeof $ !== 'undefined');
+            console.log('Swal is loaded:', typeof Swal !== 'undefined');
             
-            var requestData = {
-                candidate_id: candidateId,
-                job_id: jobId,
-                _token: "{{ csrf_token() }}"
-            };
-            
-            console.log('Request data:', requestData);
-            console.log('AJAX URL:', "{{ route('company.hire.candidate') }}");
-            
-            // AJAX call to assign candidate
-            $.ajax({
-                url: "{{ route('company.hire.candidate') }}",
-                type: "POST",
-                data: requestData,
-                dataType: 'json',
-                beforeSend: function(xhr) {
-                    console.log('=== AJAX REQUEST STARTING ===');
-                    console.log('XHR object:', xhr);
-                    
-                    // Show loading
-                    Swal.fire({
-                        title: 'Processing...',
-                        text: 'Assigning candidate to project',
-                        allowOutsideClick: false,
-                        showConfirmButton: false,
-                        willOpen: () => {
-                            Swal.showLoading();
-                        }
+            // Only initialize Select2 if it exists and elements are found
+            if (typeof $.fn.select2 !== 'undefined') {
+                var projectDropdowns = $('[id^="projectDropdown"]');
+                if (projectDropdowns.length > 0) {
+                    projectDropdowns.select2({
+                        placeholder: "Select Project",
+                        allowClear: true,
+                        width: '100%'
                     });
-                },
-                success: function(response) {
-                    console.log('=== AJAX SUCCESS ===');
-                    console.log('Raw response:', response);
-                    console.log('Response type:', typeof response);
-                    console.log('Response success:', response.success);
-                    console.log('Response message:', response.message);
-                    
-                    if (response.success) {
-                        console.log('Assignment was successful');
-                        Swal.fire({
-                            title: 'Success!',
-                            text: response.message,
-                            icon: 'success',
-                            timer: 3000,
-                            showConfirmButton: true
-                        }).then(() => {
-                            console.log('Reloading page...');
-                            location.reload();
-                        });
-                    } else {
-                        console.log('Assignment failed:', response.message);
-                        Swal.fire({
-                            title: 'Error!',
-                            text: response.message || 'Assignment failed',
-                            icon: 'error'
-                        });
-                    }
-                },
-                error: function(xhr, status, error) {
-                    console.log('=== AJAX ERROR ===');
-                    console.log('XHR status:', xhr.status);
-                    console.log('XHR readyState:', xhr.readyState);
-                    console.log('Status:', status);
-                    console.log('Error:', error);
-                    console.log('Response text:', xhr.responseText);
-                    console.log('Response headers:', xhr.getAllResponseHeaders());
-                    
-                    var errorMessage = 'An error occurred while assigning the candidate';
-                    
-                    if (xhr.responseText) {
-                        try {
-                            var errorResponse = JSON.parse(xhr.responseText);
-                            console.log('Parsed error response:', errorResponse);
-                            if (errorResponse.message) {
-                                errorMessage = errorResponse.message;
-                            }
-                        } catch (e) {
-                            console.log('Could not parse error response as JSON:', e);
-                            errorMessage += ': ' + xhr.responseText;
-                        }
-                    }
-                    
+                    console.log('Select2 initialized for', projectDropdowns.length, 'dropdowns');
+                } else {
+                    console.log('No project dropdowns found');
+                }
+            } else {
+                console.log('Select2 not available');
+            }
+            
+            // Assignment button click event handler
+            $(document).on('click', '.assign-candidate-btn', function(e) {
+                e.preventDefault();
+                console.log('=== ASSIGN BUTTON CLICKED ===');
+                
+                var candidateId = $(this).data('candidate-id');
+                var jobId = $(this).data('job-id');
+                var candidateName = $(this).data('candidate-name');
+                var userId = $(this).data('user-id');
+                
+                console.log('Candidate ID:', candidateId);
+                console.log('Job ID:', jobId);
+                console.log('Candidate Name:', candidateName);
+                console.log('User ID:', userId);
+                
+                // Test Swal immediately
+                console.log('Testing Swal...');
+                Swal.fire({
+                    title: 'Button Clicked!',
+                    text: 'Assignment button was clicked successfully',
+                    icon: 'info',
+                    timer: 2000
+                }).then(() => {
+                    console.log('Test Swal completed, proceeding with confirmation...');
+                    confirmAssignment(candidateId, jobId, candidateName, userId);
+                });
+            });
+            
+            // Confirm assignment function
+            function confirmAssignment(candidateId, jobId, candidateName, userId) {
+                console.log('=== CONFIRM ASSIGNMENT FUNCTION ===');
+                
+                // Validate required data
+                if (!candidateId || !jobId) {
+                    console.log('ERROR: Missing required data');
+                    console.log('candidateId:', candidateId, 'jobId:', jobId);
                     Swal.fire({
                         title: 'Error!',
-                        text: errorMessage,
-                        icon: 'error'
+                        text: 'Missing candidate or job information. Cannot proceed with assignment.',
+                        icon: 'error',
+                        timer: 3000
                     });
+                    return;
                 }
-            });
-        } else {
-            console.log('=== USER CANCELLED OR DISMISSED ASSIGNMENT ===');
-            console.log('Assignment was not confirmed');
-            console.log('isConfirmed:', result.isConfirmed);
-            console.log('isDenied:', result.isDenied);
-            console.log('isDismissed:', result.isDismissed);
-            console.log('value:', result.value);
-            console.log('Dismiss reason:', result.dismiss);
-            
-            if (result.dismiss === Swal.DismissReason.cancel) {
-                console.log('User clicked Cancel button');
-            } else if (result.dismiss === Swal.DismissReason.esc) {
-                console.log('User pressed Escape key');
-            } else if (result.dismiss === Swal.DismissReason.backdrop) {
-                console.log('User clicked outside the dialog');
-            } else {
-                console.log('Unknown dismiss reason or different response structure');
-            }
-        }
-    });
-}
 
-        function CategoryForm() {
+                // Show confirmation dialog
+                Swal.fire({
+                    title: 'Assign Candidate',
+                    html: 'Are you sure you want to assign <strong>' + candidateName + '</strong> to this project?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, assign now!',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    console.log('Confirmation result:', result);
+                    console.log('result.isConfirmed:', result.isConfirmed);
+                    console.log('result.value:', result.value);
+                    
+                    // Handle both SweetAlert v1 and v2 formats
+                    const isConfirmed = result.isConfirmed || result.value === true;
+                    
+                    if (isConfirmed) {
+                        console.log('User confirmed, calling assignCandidate...');
+                        assignCandidate(candidateId, jobId);
+                    } else {
+                        console.log('User cancelled assignment');
+                    }
+                });
+            }
+            
+            // Assignment function
+            function assignCandidate(candidateId, jobId) {
+                console.log('=== ASSIGNMENT FUNCTION CALLED ===');
+                console.log('Candidate ID:', candidateId);
+                console.log('Job ID:', jobId);
+                console.log('Route URL:', "{{ route('company.hire.candidate') }}");
+                console.log('CSRF Token:', "{{ csrf_token() }}");
+                
+                var requestData = {
+                    candidate_id: candidateId,
+                    job_id: jobId,
+                    _token: "{{ csrf_token() }}"
+                };
+                
+                console.log('Request data:', requestData);
+                
+                // Show loading state
+                Swal.fire({
+                    title: 'Processing...',
+                    text: 'Assigning candidate to project...',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    willOpen: () => {
+                        console.log('Loading modal opened');
+                        Swal.showLoading();
+                    }
+                });
+                
+                // AJAX call to assign candidate
+                console.log('Starting AJAX request...');
+                
+                $.ajax({
+                    url: "{{ route('company.hire.candidate') }}",
+                    type: "POST",
+                    data: requestData,
+                    dataType: 'json',
+                    timeout: 30000,
+                    beforeSend: function() {
+                        console.log('AJAX beforeSend called');
+                    },
+                    success: function(response) {
+                        console.log('=== AJAX SUCCESS ===');
+                        console.log('Response:', response);
+                        
+                        if (response.success) {
+                            console.log('Assignment successful');
+                            Swal.fire({
+                                title: 'Success!',
+                                text: response.message || 'Candidate has been successfully assigned to the project!',
+                                icon: 'success',
+                                timer: 5000,
+                                showConfirmButton: true,
+                                confirmButtonText: 'OK'
+                            }).then(() => {
+                                console.log('Reloading page...');
+                                location.reload();
+                            });
+                        } else {
+                            console.log('Assignment failed:', response.message);
+                            Swal.fire({
+                                title: 'Assignment Failed',
+                                text: response.message || 'Something went wrong. Please try again.',
+                                icon: 'error',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.log('=== AJAX ERROR ===');
+                        console.log('Status:', xhr.status);
+                        console.log('Response:', xhr.responseText);
+                        console.log('Error:', error);
+                        
+                        let errorMessage = 'Something went wrong. Please try again.';
+                        
+                        if (xhr.status === 422) {
+                            try {
+                                const errorResponse = JSON.parse(xhr.responseText);
+                                if (errorResponse.errors) {
+                                    const firstError = Object.values(errorResponse.errors)[0];
+                                    errorMessage = Array.isArray(firstError) ? firstError[0] : firstError;
+                                } else if (errorResponse.message) {
+                                    errorMessage = errorResponse.message;
+                                }
+                            } catch (e) {
+                                console.log('Error parsing response:', e);
+                            }
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Server error occurred. Please contact support.';
+                        } else if (xhr.status === 0) {
+                            errorMessage = 'Network error. Please check your connection.';
+                        }
+                        
+                        Swal.fire({
+                            title: 'Assignment Failed',
+                            text: errorMessage,
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                });
+            }
+            
+            // CategoryForm function
             $('#categoryForm').on('change', function() {
                 $(this).submit();
-            })
-        }
+            });
+        });
 
-          // candidate profile modal data by ajax
-          function showCandidateProfileModal(username) {
+        // Candidate profile modal function - outside document ready for onclick access
+        function showCandidateProfileModal(username) {
+            console.log('Opening profile modal for:', username);
+            
+            // AJAX request to get candidate profile data
             $.ajax({
-                url: "{{ route('website.candidate.application.profile.details') }}",
+                url: "{{ route('website.candidate.details', '') }}/" + username,
                 type: "GET",
-                data: {
-                    username: username,
-                    count_view: 1
+                beforeSend: function() {
+                    // Show loading
+                    $('#candidateProfile').html('<div class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</div>');
                 },
-                success: function(response) {
-                    if (!response.success) {
-                        if (response.redirect_url) {
-                            return Swal.fire({
-                                title: 'Oops...',
-                                text: response.message,
-                                icon: 'error',
-                                showCancelButton: true,
-                                confirmButtonColor: '#3085d6',
-                                cancelButtonColor: '#d33',
-                                confirmButtonText: "{{ __('upgrade_plan') }}"
-                            }).then((result) => {
-                                if (result.value) {
-                                    window.location.href = response.redirect_url;
-                                }
-                            })
-                        } else {
-                            return Swal.fire('Error', response.message, 'error');
-                        }
-                    }
-
-                    let data = response.data;
-                    let social = data.social_info
-                    let candidate = response.data.candidate;
-
-                    $('#candidate_id').val(data.candidate.id)
-                    if (data.candidate.bookmarked) {
-                        $('#removeBookmakCandidate').removeClass('d-none')
-                        $('#bookmakCandidate').addClass('d-none')
-                    } else {
-                        $('#bookmakCandidate').removeClass('d-none')
-                        $('#removeBookmakCandidate').addClass('d-none')
-                    }
-
-                    data.name ? $('.candidate-profile-info h2').html(data.name) : '';
-                    data.bio ? $('.tab-pane p').html(data.bio) : '';
-                    data.candidate.photo ? $('#candidate_image').attr("src", data.candidate.photo) : '';
-                    data.candidate.profession ? $('.candidate-profile-info h4').html(capitalizeFirstLetter(data
-                        .candidate.profession.name)) : '';
-                    data.candidate.bio ? $('.biography p').html(data.candidate.bio) : '';
-
-                    if (data.candidate.status == 'available') {
-                       $('.candidate-profile-info h6').removeClass('d-none');
-                    }
-
-                    //social media Link
-                    candidate.social_info[0] ? $('#facebook').attr('href', candidate.social_info[0]['url']) :
-                        '';
-                    candidate.social_info[1] ? $('#twitter').attr('href', candidate.social_info[1]['url']) : '';
-                    candidate.social_info[2] ? $('#youtube').attr('href', candidate.social_info[2]['url']) : '';
-                    candidate.social_info[3] ? $('#linkedin').attr('href', candidate.social_info[3]['url']) :
-                        '';
-                    candidate.social_info[4] ? $('#pinterest').attr('href', candidate.social_info[4]['url']) :
-                        '';
-                    candidate.social_info[5] ? $('#github').attr('href', candidate.social_info[5]['url']) : '';
-
-                    // Social info
-                    if (social.facebook || social.twitter || social.linkedin || social.youtube || social
-                        .instagram) {
-                        $('#candidate_social_profile_modal').show()
-                        social.facebook ? $('.social-media ul li:nth-child(1)').attr("href", social.facebook) :
-                            '';
-                        social.twitter ? $('.social-media ul li:nth-child(2)').attr("href", social.twitter) :
-                            '';
-                        social.linkedin ? $('.social-media ul li:nth-child(3)').attr("href", social.linkedin) :
-                            '';
-                        social.instagram ? $('.social-media ul li:nth-child(4)').attr("href", social
-                                .instagram) :
-                            '';
-                        social.youtube ? $('.social-media ul li:nth-child(5)').attr("href", social.youtube) :
-                            '';
-
-                    } else {
-                        $('#candidate_social_profile_modal').hide()
-                    }
-
-                    // skills & languages
-                    if (candidate.skills.length != 0) {
-                        $("#candidate_skills span").remove();
-                        console.log(123)
-
-                        $.each(candidate.skills, function(key, value) {
-                            $('#candidate_skills').append(
-                                `<span class="tw-bg-[#E7F0FA] tw-rounded-[4px] tw-text-sm tw-text-[#0A65CC] tw-px-3 tw-py-1.5">
-                                    ${value.name}
-                                </span>`
-                            )
-                        });
-                    }
-
-                    if (candidate.languages.length != 0) {
-                        $("#candidate_languages div").remove();
-
-                        $.each(candidate.languages, function(key, value) {
-                            $('#candidate_languages').append(
-                                `<div class="tw-inline-block tw-p-3 tw-bg-[#F1F2F4] tw-rounded-[4px]">
-                                    <h4 class="tw-text-sm tw-text-[#474C54] tw-font-medium tw-mb-[2px]">${value.name}</h4>
-                                </div>`
-
-                            )
-                        });
-                    }
-
-                    if (candidate.educations.length != 0) {
-                        $("#candidate_profile_educations tr").remove();
-
-                        $.each(candidate.educations, function(key, value) {
-                            $('#candidate_profile_educations').append(
-                                `<tr>
-                                    <td>${value.level}</td>
-                                    <td>${value.degree}</td>
-                                    <td>${value.year}</td>
-                                    <td>${value.year_end}</td>
-                                </tr>`
-                            )
-                        });
-                    }else{
-                        $('#candidate_profile_educations').append(
-                            `<tr>
-                                <td>No data found</td>
-                            </tr>`
-                        )
-                    }
-
-                    if (candidate.experiences.length != 0) {
-                        $("#candidate_profile_experiences tr").remove();
-
-                        $.each(candidate.experiences, function(key, value) {
-                            let formatted_end = value.currently_working ? 'Currently Working' : value.formatted_end
-
-                            $('#candidate_profile_experiences').append(
-                                `<tr>
-                                    <td>${value.company}</td>
-                                    <td>${value.department} / ${value.designation}</td>
-                                    <td>${value.formatted_start} - ${formatted_end}</td>
-                                </tr>
-                                `
-                            )
-                        });
-                    }else{
-                        $('#candidate_profile_experiences').append(
-                            `<tr>
-                                <td>No data found</td>
-                            </tr>`
-                        )
-                    }
-
-                    // other info
-                    data.candidate.bio ? $('#candidate-bio').html(data.candidate.bio) : '';
-
-                    // experience info
-                    const experienceList = document.getElementById("experience-list");
-
-                    // Clear the experience list container before populating the data
-                    $('#experience-list').empty();
-
-                    // Loop through the experiences array in reverse order
-                    for (let i = data.candidate.experiences.length - 1; i >= 0; i--) {
-                        const experience = data.candidate.experiences[i];
-
-                        if (experience.created_at) {
-
-                            experienceHTML = `
-                            <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
-                                <div class="tw-flex tw-flex-col tw-gap-1">
-                                    <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5">${experience.formatted_start}</p>
-                                    <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${experience.designation}</h4>
-                                    <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${experience.company}/${experience.department}</p>
-                                </div>
-                                <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.responsibilities}</p>
-                                <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${experience.resign_reason}</p>
-                            </li>
-                            `;
-                        }
-
-                        $('#experience-list').append(experienceHTML);
-                    }
-
-                    // education info
-                    const educationlist = document.getElementById("education-list");
-
-                    $('#education-list').empty();
-
-                    // Loop through the education array in reverse order
-                    for (let i = data.candidate.educations.length - 1; i >= 0; i--) {
-                        const education = data.candidate.educations[i];
-
-                        // Check if created_at property exists and is not empty
-                        if (education.created_at) {
-
-                            const educationHtml = `
-                                <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
-                                    <div class="tw-flex tw-flex-col tw-gap-1">
-                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year">${education.year}</p>
-                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year_end">${education.year_end}</p>
-                                        <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${education.degree}</h4>
-                                        <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${education.degree} / ${education.level}</p>
-                                    </div>
-                                    <p class="tw-m-0 tw-text-sm tw-text-[#3C4649]">${education.notes}</p>
-                                </li>
-                            `;
-
-                            $('#education-list').append(educationHtml);
-                        }
-                    }
-
-                    data.candidate.birth_date ? $('#candidate_birth_date').html(data.candidate.birth_date) : '';
-                    data.contact_info && data.contact_info.country ? $('#candidate_nationality').html(data.contact_info.country
-                        .name) : ''
-                    data.candidate.marital_status ? $('#candidate_marital_status').html(capitalizeFirstLetter(
-                        data.candidate.marital_status)) : ''
-                    data.candidate.gender ? $('#candidate_gender').html(capitalizeFirstLetter(data.candidate
-                        .gender)) : ''
-                    data.candidate.experience ? $('#candidate_experience').html(data.candidate.experience
-                        .name) : ''
-                    data.candidate.education ? $('#candidate_education').html(capitalizeFirstLetter(data
-                        .candidate.education.name)) : ''
-
-                    if (data.candidate.website) {
-                        $('#candidate_website').attr('href', data.candidate.website);
-                        $('#candidate_website').html(data.candidate.website);
-                    }
-                    $('#candidate_location').html(data.candidate.exact_location ? data.candidate
-                        .exact_location : data.candidate.full_address)
-
-                    data.contact_info && data.contact_info.phone ? $('#candidate_phone').html(data.contact_info
-                        .phone) : ''
-                    data.contact_info && data.contact_info.secondary_phone ? $('#candidate_seconday_phone')
-                        .html(data.contact_info
-                            .secondary_phone) : ''
-                    data.contact_info && data.contact_info.email ? $('#contact_info_email').html(data
-                        .contact_info.email) : ''
-
-                    if (data.candidate.whatsapp_number && data.candidate.whatsapp_number.length) {
-                        $("#contact_whatsapp").attr("href", 'https://wa.me/' + data.candidate.whatsapp_number)
-                        $('#contact_whatsapp_part').removeClass('d-none')
-                    } else {
-                        $('#contact_whatsapp_part').addClass('d-none')
-                    }
-
-                    $('#candidate-profile-modal').modal('show');
-                    if (response.profile_view_limit && response.profile_view_limit.length) {
-                        if (!response.data.candidate.already_view) {
-                            toastr.success(response.profile_view_limit, 'Success');
-                        }
-                    }
-
-                    $('#cv_view' + candidate.id).removeClass("d-none");
+                success: function(data) {
+                    console.log('Profile data loaded');
+                    $('#candidateProfile').html(data);
+                    $('#cvModal').modal('show');
                 },
-                error: function(error) {
-                    console.log(error.data);
-                    Swal.fire('Error', 'Something Went Wrongs!', 'error');
+                error: function(xhr, status, error) {
+                    console.error('Error loading profile:', error);
+                    $('#candidateProfile').html('<div class="alert alert-danger">Error loading profile data</div>');
                 }
             });
         }
+
         function capitalizeFirstLetter(string) {
             return string[0].toUpperCase() + string.slice(1);
         }

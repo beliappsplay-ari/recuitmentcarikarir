@@ -107,21 +107,20 @@
                         plus_icon="" icon="fas fa-dollar-sign">
                         {{ __('currency') }}
                     </x-admin.sidebar-list>
-                    {{-- DISABLED: Payment gateway removed with payment system --}}
-                    {{-- <x-admin.sidebar-dropdown :linkActive="Route::is('settings.payment') || Route::is('settings.payment.manual') ? true : false" :subLinkActive="Route::is('settings.payment') || Route::is('settings.payment.manual') ? true : false" icon="fas fa-credit-card">
+                    {{-- DISABLED: Payment gateway removed with payment system
+                    <x-admin.sidebar-dropdown :linkActive="Route::is('settings.payment') || Route::is('settings.payment.manual') ? true : false" :subLinkActive="Route::is('settings.payment') || Route::is('settings.payment.manual') ? true : false" icon="fas fa-credit-card">
                         @slot('title')
                             {{ __('payment_gateway') }}
                         @endslot
-                        @if (userCan('country.view'))
+                        IF (userCan('country.view'))
                             <ul class="nav nav-treeview">
                                 <x-admin.sidebar-list :linkActive="Route::is('settings.payment') ? true : false" route="settings.payment" path="settings.payment"
                                     plus_icon="" icon="fas fa-circle">
                                     {{ __('auto_payment') }}
                                 </x-admin.sidebar-list>
                             </ul>
-                        @endif
-                        {{-- Map menu hidden because map module is disabled --}}
-                        @if (false && userCan('map.view'))
+                        ENDIF
+                        Map menu hidden because map module is disabled
                             <ul class="nav nav-treeview">
                                 <x-admin.sidebar-list :linkActive="Route::is('settings.payment.manual') ? true : false" route="settings.payment.manual"
                                     path="settings.payment.manual" plus_icon="" parameter=""
@@ -129,7 +128,6 @@
                                     {{ __('manual_payment') }}
                                 </x-admin.sidebar-list>
                             </ul>
-                        @endif
                     </x-admin.sidebar-dropdown> --}}
                     <x-admin.sidebar-list :linkActive="Route::is('settings.upgrade') ? true : false" path="settings.upgrade" plus_icon=""
                         route="settings.upgrade" icon="fas fa-upload">

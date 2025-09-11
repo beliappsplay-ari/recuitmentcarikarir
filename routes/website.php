@@ -131,6 +131,31 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::post('/cv/show', 'cvShow')->name('cv.show');
     });
 
+    // Employee Documents Access Route
+    Route::get('/employee-documents/{filename}', function ($filename) {
+        // Security check - only authenticated users can access
+        if (!auth()->check()) {
+            abort(403);
+        }
+        
+        $path = storage_path('app/public/employee_documents/' . $filename);
+        
+        if (!file_exists($path)) {
+            abort(404);
+        }
+        
+        // Additional security: check if user can access this document
+        $userId = auth()->id();
+        $userIdFromFilename = explode('_', $filename)[0] ?? null;
+        
+        // Only allow users to access their own documents, or company users can access all
+        if (auth()->user()->role !== 'company' && $userIdFromFilename != $userId) {
+            abort(403);
+        }
+        
+        return response()->file($path);
+    })->name('employee.documents.view');
+
     // Company Routes - Plan middleware removed
     Route::controller(CompanyController::class)->prefix('company')->middleware(['company'])->name('company.')->group(function () {
         Route::middleware('company.profile')->group(function () {
@@ -162,6 +187,7 @@ Route::middleware('auth:user', 'verified')->group(function () {
             Route::delete('delete/{job:id}/application', 'destroyApplication')->name('application.delete');
             Route::get('bookmarks', 'bookmarks')->name('bookmark');
             Route::get('hire', 'hires')->name('hire');
+            Route::post('hire-candidate', 'hireCandidate')->name('hire.candidate');
             Route::get('settings', 'setting')->name('setting');
             Route::put('settings/update', 'settingUpdateInformation')->name('settingUpdateInformation');
             Route::get('/all/notifications', 'allNotification')->name('allNotification');
@@ -184,7 +210,6 @@ Route::middleware('auth:user', 'verified')->group(function () {
         Route::delete('/bookmark/categories/destroy/{category}', 'bookmarkCategoriesDestroy')->name('bookmark.category.destroy');
         Route::post('username/change', 'usernameUpdate')->name('username.change');
         Route::post('/company/hire/{candidate}', 'companyHireCandidate')->name('companyhirecandidate')->middleware('user_active');
-        Route::post('/hire-candidate', [CompanyController::class, 'hireCandidate'])->name('hire.candidate');
     });
 
     Route::prefix('company')->middleware(['company'])->group(function () {

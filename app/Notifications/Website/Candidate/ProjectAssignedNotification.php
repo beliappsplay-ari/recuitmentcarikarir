@@ -32,7 +32,21 @@ class ProjectAssignedNotification extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
+    }
+    /**
+     * Get the mail representation of the notification.
+     */
+    public function toMail(object $notifiable)
+    {
+        return (new MailMessage)
+            ->subject('Project Assignment Notification')
+            ->greeting('Hello ' . ($notifiable->name ?? 'Candidate') . ',')
+            ->line("You have been assigned to project: {$this->project->name}.")
+            ->line("Job: {$this->job->title}")
+            ->line("Company: " . ($this->job->company->name ?? 'Company'))
+            ->action('View Project', url('/candidate/dashboard'))
+            ->line('Please check your dashboard for more details.');
     }
 
     /**

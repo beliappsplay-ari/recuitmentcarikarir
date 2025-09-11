@@ -172,26 +172,22 @@ class CandidateController extends Controller
                     'empno' => $empno
                 ]
             ]);
-            // $response = $client->request('POST', 'http://192.168.10.99:1234/apiconnect/APIHS.php?function=get_karyawan_id', [
-            //     'form_params' => [
-            //         'empno' => $empno
-            //     ],
-            //     'auth' => ['APIHS', 'rZ4qX5bA0yP6iD6yT1lK4bC1jN7cG9cC0hV8wH9t']
-            // ]);
             $statusCode = $response->getStatusCode();
             $body = $response->getBody()->getContents();
 
             $data = json_decode($body, true);
-            // dd($data);
-
-            return view('frontend.pages.candidate.employeedetails',compact('user'), ['data' => $data]);
+            
+            // Add uploaded documents info
+            $uploadedDocuments = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+            
+            return view('frontend.pages.candidate.employeedetails',compact('user'), [
+                'data' => $data,
+                'uploadedDocuments' => $uploadedDocuments,
+                'formCompleted' => $user->employee_form_completed ?? false,
+                'documentsUploaded' => $user->documents_uploaded ?? false
+            ]);
 
         } else {
-            // $userCandidateId = Auth::user()->candidate->id;
-            // $hasGroup5 = AppliedJob::where('candidate_id', $userCandidateId) // or another foreign key
-            // ->where('application_group_id', 5)
-            // ->exists();
-            
             $user = Auth::user();
             
             // Get project name from user's project_id
@@ -211,27 +207,92 @@ class CandidateController extends Controller
             $body = $response->getBody()->getContents();
 
             $data = json_decode($body, true);
-            return view('frontend.pages.candidate.newemployeedetails',compact('user'), ['data' => $data]);
+            
+            // Add uploaded documents info for new employee form
+            $uploadedDocuments = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+            
+            return view('frontend.pages.candidate.newemployeedetails',compact('user'), [
+                'data' => $data,
+                'uploadedDocuments' => $uploadedDocuments,
+                'formCompleted' => $user->employee_form_completed ?? false,
+                'documentsUploaded' => $user->documents_uploaded ?? false
+            ]);
         }
     }
 
     public function employeedetailscreate(Request $request)
     {
-        $request->validate([
-            'empno' => 'required|string|unique:users,empno',
-        ]);
-
         $user = Auth::user();
-        // dd($request->all());
+        
+        // Get existing uploaded documents
+        $existingDocuments = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+        
+        // Build validation rules based on existing documents
+        $validationRules = [
+            'empno' => 'required|string|unique:users,empno,' . $user->id,
+        ];
+        
+        // Only require files that haven't been uploaded yet
+        $fileTypes = ['ktp_file', 'photo_file', 'diploma_file', 'transcript_file'];
+        foreach ($fileTypes as $fileType) {
+            if (!isset($existingDocuments[$fileType])) {
+                // File is required if not already uploaded
+                if ($fileType == 'photo_file') {
+                    $validationRules[$fileType] = 'required|file|mimes:jpg,jpeg,png|max:2048';
+                } else {
+                    $validationRules[$fileType] = 'required|file|mimes:jpg,jpeg,png,pdf|max:2048';
+                }
+            } else {
+                // File is optional if already exists
+                if ($fileType == 'photo_file') {
+                    $validationRules[$fileType] = 'nullable|file|mimes:jpg,jpeg,png|max:2048';
+                } else {
+                    $validationRules[$fileType] = 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048';
+                }
+            }
+        }
+        
+        $request->validate($validationRules);
+        
+        // Handle file uploads
+        $uploadedFiles = $existingDocuments; // Start with existing files
+        
+        foreach ($fileTypes as $fileType) {
+            if ($request->hasFile($fileType)) {
+                $file = $request->file($fileType);
+                $fileName = $user->id . '_' . $fileType . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $filePath = $file->storeAs('employee_documents', $fileName, 'public');
+                $uploadedFiles[$fileType] = $filePath;
+            }
+        }
 
-
-        // 1. Simpan ke database lokal
-        $user = User::updateOrCreate(['email' => $user->email],[
+        // Update user with form completion and documents
+        $user = User::updateOrCreate(['email' => $user->email], [
             'empno' => $request->empno,
             'name' => $user->name,
-            'email' => $user->email
-            // tambahkan kolom lain jika perlu
+            'email' => $user->email,
+            'ktp' => $request->ktp,
+            'npwp_no' => $request->NPWPNo,
+            'jamsostek_no' => $request->JamsostekNo,
+            'date_of_birth' => $request->dateOfBirth,
+            'place_of_birth' => $request->PlaceOfBirth,
+            'sex' => $request->Sex,
+            'marital_status' => $request->MaritalStatus,
+            'religion' => $request->Religion,
+            'nationality' => $request->Nationality,
+            'permanent_address' => $request->PermanentAddress,
+            'permanent_city' => $request->PermanentCity,
+            'correspondence_address' => $request->CorrespondenceAddress,
+            'correspondence_city' => $request->CorrespondenceCity,
+            'telephone_no' => $request->TelephoneNo,
+            'employee_form_completed' => true,
+            'employee_form_completed_at' => now(),
+            'documents_uploaded' => true,
+            'uploaded_documents' => json_encode($uploadedFiles),
+            'ready_for_assignment' => true,
         ]);
+        
+        // Send to external API
         $client = new Client();
         $response = $client->request('POST', env('API_URL').'employee/create', [
             'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
@@ -256,23 +317,64 @@ class CandidateController extends Controller
             ],
         ]);
 
-        return \Redirect::route('candidate.employeedetails');
-
-        // if ($response->successful()) {
-        //     return redirect()->back()->with('success', 'Data berhasil dikirim!');
-        // } else {
-        //     return back()->withErrors(['msg' => 'Gagal mengirim data.']);
-        // }
+        return redirect()->route('candidate.employeedetails')->with('success', 'Employee form and documents submitted successfully! Please wait for company review.');
     }
     public function employeedetailsupdate(Request $request)
     {
-        $request->validate([
-            'empno' => 'required|string:users,empno',
+        $user = Auth::user();
+        
+        // Get existing uploaded documents
+        $existingDocuments = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+        
+        // Build validation rules
+        $validationRules = [
+            'empno' => 'required|string',
+        ];
+        
+        // Handle file uploads
+        $fileTypes = ['ktp_file', 'photo_file', 'diploma_file', 'transcript_file'];
+        foreach ($fileTypes as $fileType) {
+            if ($fileType == 'photo_file') {
+                $validationRules[$fileType] = 'nullable|file|mimes:jpg,jpeg,png|max:2048';
+            } else {
+                $validationRules[$fileType] = 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048';
+            }
+        }
+        
+        $request->validate($validationRules);
+        
+        // Handle file uploads
+        $uploadedFiles = $existingDocuments; // Start with existing files
+        
+        foreach ($fileTypes as $fileType) {
+            if ($request->hasFile($fileType)) {
+                $file = $request->file($fileType);
+                $fileName = $user->id . '_' . $fileType . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $filePath = $file->storeAs('employee_documents', $fileName, 'public');
+                $uploadedFiles[$fileType] = $filePath;
+            }
+        }
+
+        // Update user with new data and documents
+        $user->update([
+            'ktp' => $request->ktp,
+            'npwp_no' => $request->NPWPNo,
+            'jamsostek_no' => $request->JamsostekNo,
+            'date_of_birth' => $request->dateOfBirth,
+            'place_of_birth' => $request->PlaceOfBirth,
+            'sex' => $request->Sex,
+            'marital_status' => $request->MaritalStatus,
+            'religion' => $request->Religion,
+            'nationality' => $request->Nationality,
+            'permanent_address' => $request->PermanentAddress,
+            'permanent_city' => $request->PermanentCity,
+            'correspondence_address' => $request->CorrespondenceAddress,
+            'correspondence_city' => $request->CorrespondenceCity,
+            'telephone_no' => $request->TelephoneNo,
+            'uploaded_documents' => json_encode($uploadedFiles),
         ]);
 
-        $user = Auth::user();
-        // dd($request->all());
-
+        // Send to external API
         $client = new Client();
         $response = $client->request('POST', env('API_URL').'employee/update', [
             'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
@@ -297,7 +399,7 @@ class CandidateController extends Controller
             ],
         ]);
 
-        return \Redirect::route('candidate.employeedetails');
+        return redirect()->route('candidate.employeedetails')->with('success', 'Employee details updated successfully!');
     }
 
     /**

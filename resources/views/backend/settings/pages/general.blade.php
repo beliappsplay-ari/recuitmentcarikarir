@@ -571,8 +571,7 @@
                     </form>
                 </div>
             </div>
-            {{-- Map configuration card hidden because map module is disabled --}}
-            @if(false && Route::has('module.map.update'))
+            {{-- Map configuration card hidden because map module is disabled
             <div class="card">
                 <form id="" class="form-horizontal" action="{{ route('module.map.update') }}" method="POST">
                     @method('PUT')
@@ -746,7 +745,7 @@
                     </div>
                 </form>
             </div>
-            @endif
+            --}}
         </div>
     </div>
 @endsection

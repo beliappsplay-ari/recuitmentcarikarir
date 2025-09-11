@@ -28,6 +28,7 @@ use App\Models\User;
 // use App\Models\UserPlan;
 use App\Models\AppliedJob;
 use App\Notifications\Website\Company\CandidateBookmarkNotification;
+use Illuminate\Support\Facades\Mail;
 use App\Events\ApplicationStatusChanged;
 use App\Services\Website\Company\CompanyAccountProgressService;
 use App\Services\Website\Company\CompanyPromoteJobService;
@@ -561,8 +562,34 @@ class CompanyController extends Controller
         $hiredCandidates = Candidate::whereHas('appliedJobModels', function ($query) {
             $query->where('application_group_id', 5);
         })
-        ->with(['user', 'appliedJobModels.job.project']) // menambahkan project relation
-        ->get();
+        ->with([
+            'user', 
+            'appliedJobModels.job.project',
+            'appliedJobModels' => function($query) {
+                $query->where('application_group_id', 5);
+            }
+        ])
+        ->get()
+        ->map(function($candidate) {
+            // Add form completion status to each candidate
+            $candidate->form_completed = $candidate->user->employee_form_completed ?? false;
+            $candidate->documents_uploaded = $candidate->user->documents_uploaded ?? false;
+            $candidate->ready_for_assignment = $candidate->user->ready_for_assignment ?? false;
+            $candidate->uploaded_documents = $candidate->user->uploaded_documents ? json_decode($candidate->user->uploaded_documents, true) : [];
+            
+            // Properly handle the timestamp
+            $formCompletedAt = $candidate->user->employee_form_completed_at;
+            if ($formCompletedAt) {
+                // If it's already a Carbon instance, use it; otherwise parse it
+                $candidate->form_completed_at = $formCompletedAt instanceof \Carbon\Carbon 
+                    ? $formCompletedAt 
+                    : \Carbon\Carbon::parse($formCompletedAt);
+            } else {
+                $candidate->form_completed_at = null;
+            }
+            
+            return $candidate;
+        });
 
         return view('frontend.pages.company.hire', compact('hiredCandidates'));
     }
@@ -609,38 +636,56 @@ class CompanyController extends Controller
                 \Log::info('Update result:', ['updated' => $updated, 'new_project_id' => $job->project_id]);
                 \Log::info('User after update:', ['project_id' => $candidate->user->fresh()->project_id]);
                 
-                // Create notification for candidate
+                // Send notifications and emails
                 try {
-                    \Log::info('Attempting to send notification...');
-                    \Log::info('Project details:', ['id' => $job->project->id, 'name' => $job->project->name]);
-                    \Log::info('Job details:', ['id' => $job->id, 'title' => $job->title]);
-                    \Log::info('Candidate user details:', ['id' => $candidate->user->id, 'email' => $candidate->user->email]);
+                    \Log::info('Sending notifications and emails...');
                     
-                    $notification = new \App\Notifications\Website\Candidate\ProjectAssignedNotification($job->project, $job);
-                    $candidate->user->notify($notification);
+                    // Send notification to candidate
+                    $candidateNotification = new \App\Notifications\Website\Candidate\ProjectAssignedNotification($job->project, $job);
+                    $candidate->user->notify($candidateNotification);
+                    \Log::info('Candidate notification sent successfully');
                     
-                    \Log::info('Notification sent successfully to candidate');
+                    // Send notification to company
+                    $company = auth()->user(); // Company user who performed the assignment
+                    $companyNotification = new \App\Notifications\Website\Company\CandidateAssignedNotification($candidate, $job->project, $job);
+                    $company->notify($companyNotification);
+                    \Log::info('Company notification sent successfully');
                     
-                    // Verify notification was saved to database
-                    $latestNotification = $candidate->user->notifications()->latest()->first();
-                    if ($latestNotification) {
-                        \Log::info('Latest notification in DB:', [
-                            'id' => $latestNotification->id,
-                            'type' => $latestNotification->type,
-                            'data' => $latestNotification->data,
-                            'created_at' => $latestNotification->created_at
-                        ]);
-                    } else {
-                        \Log::error('No notification found in database after sending');
-                    }
+                    // Send email to candidate
+                    \Mail::to($candidate->user->email)->send(new \App\Mail\CandidateAssignedMail($candidate->user, $job->project, $job));
+                    \Log::info('Email sent to candidate: ' . $candidate->user->email);
+                    
+                    // Send email to company
+                    \Mail::to($company->email)->send(new \App\Mail\CompanyAssignmentConfirmationMail($company, $candidate->user, $job->project, $job));
+                    \Log::info('Email sent to company: ' . $company->email);
                     
                 } catch (\Exception $e) {
-                    \Log::error('Notification failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+                    \Log::error('Notification/Email failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+                }
+                
+                // Call employeedetailscreate function
+                try {
+                    \Log::info('Updating candidate employee status...');
+                    
+                    // Instead of calling employeedetailscreate (which overwrites data),
+                    // just update the ready_for_assignment and project assignment status
+                    $candidate->user->update([
+                        'project_id' => $job->project_id,
+                        'ready_for_assignment' => true,
+                        'assignment_date' => now(),
+                        'assigned_by_company_id' => auth()->id()
+                    ]);
+                    
+                    \Log::info('Candidate status updated successfully');
+                    
+                } catch (\Exception $e) {
+                    \Log::error('Candidate status update failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+                    // Don't fail the whole assignment if status update fails
                 }
                 
                 return response()->json([
                     'success' => true,
-                    'message' => "Candidate assigned successfully to project: {$job->project->name}"
+                    'message' => "Candidate assigned successfully to project: {$job->project->name}. Notifications and emails sent."
                 ]);
             } else {
                 \Log::info('Job has no project assigned');

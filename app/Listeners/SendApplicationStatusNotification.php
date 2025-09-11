@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Events\ApplicationStatusChanged;
 use App\Notifications\Website\Candidate\ApplicationStatusChangedNotification;
 use App\Notifications\Website\Candidate\CandidateHiredNotification;
+use App\Notifications\Website\Candidate\CandidateHiredFormNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
@@ -50,6 +51,10 @@ class SendApplicationStatusNotification
             if ($newStatus->id == 5) {
                 Log::info('ApplicationStatusChanged: Sending hire notification to user ID: ' . $user->id);
                 $user->notify(new CandidateHiredNotification($appliedJob));
+                
+                // Also send form completion notification
+                Log::info('ApplicationStatusChanged: Sending form completion notification to user ID: ' . $user->id);
+                $user->notify(new CandidateHiredFormNotification($appliedJob->job));
             }
 
         } catch (\Exception $e) {

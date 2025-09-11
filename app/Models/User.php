@@ -18,7 +18,14 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'name', 'email', 'password', 'username', 'role', 'image', 'email_verified_at',
+        'empno', 'ktp', 'npwp_no', 'jamsostek_no', 'date_of_birth', 'place_of_birth',
+        'sex', 'marital_status', 'religion', 'nationality', 'permanent_address',
+        'permanent_city', 'correspondence_address', 'correspondence_city', 'telephone_no',
+        'employee_form_completed', 'employee_form_completed_at', 'documents_uploaded',
+        'uploaded_documents', 'ready_for_assignment', 'project_id', 'assignment_date', 'assigned_by_company_id'
+    ];
 
 
     protected $appends = ['image_url'];
@@ -40,6 +47,10 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'employee_form_completed_at' => 'datetime',
+        'employee_form_completed' => 'boolean',
+        'documents_uploaded' => 'boolean',
+        'ready_for_assignment' => 'boolean',
     ];
 
     protected static function booted()

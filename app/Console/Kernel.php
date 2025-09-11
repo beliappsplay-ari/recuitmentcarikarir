@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         ResetDB::class,
         'App\Console\Commands\UpdateJobStatus',
+        'App\Console\Commands\TestHiringWorkflowCommand',
     ];
 
     /**

@@ -451,7 +451,7 @@
                             experienceHTML = `
                             <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
                                 <div class="tw-flex tw-flex-col tw-gap-1">
-                                    <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5">${experience.formatted_start}</p>
+                                    <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5">${experience.formatted_start} - ${experience.formatted_end || 'Present'}</p>
                                     <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${experience.designation}</h4>
                                     <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${experience.company}/${experience.department}</p>
                                 </div>
@@ -479,8 +479,7 @@
                             const educationHtml = `
                                 <li class="tw-text-sm tw-flex tw-flex-col tw-gap-3">
                                     <div class="tw-flex tw-flex-col tw-gap-1">
-                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year">${education.year}</p>
-                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5" id="candidate-edu-year_end">${education.year_end}</p>
+                                        <p class="tw-m-0 tw-text-sm tw-text-[#0066CC] tw-font-medium -tw-mt-1.5">${education.year} - ${education.year_end}</p>
                                         <h4 class="tw-m-0 tw-text-sm tw-text-[#14181A] tw-font-medium">${education.degree}</h4>
                                         <p class="tw-m-0 tw-text-sm tw-text-[#707A7D]">${education.degree} / ${education.level}</p>
                                     </div>
