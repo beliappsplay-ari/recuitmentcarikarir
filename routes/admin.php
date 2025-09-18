@@ -77,6 +77,14 @@ Route::prefix('admin')->group(function () {
         Route::get('/company/verify/status', [CompanyController::class, 'verificationChange'])->name('company.verify.change');
         Route::get('/company/profile/verify/status', [CompanyController::class, 'profileVerificationChange'])->name('company.profile.verify.change');
 
+        // Visitor Analytics Routes
+        Route::prefix('visitor-analytics')->name('admin.visitor-analytics.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'index'])->name('index');
+            Route::get('/export', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'export'])->name('export');
+            Route::get('/{id}', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'show'])->name('show');
+            Route::delete('/cleanup', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'destroy'])->name('cleanup');
+        });
+
         // Candidate Route
         Route::resource('candidate', CandidateController::class);
         Route::get('/candidate/change/status', [CandidateController::class, 'statusChange'])->name('candidate.status.change');

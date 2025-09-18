@@ -260,6 +260,13 @@
                         </x-admin.sidebar-list>
                     @endif
 
+                    <!--=========== Visitor Analytics ========= -->
+                    @if (userCan('admin.view'))
+                        <x-admin.sidebar-list :linkActive="Route::is('admin.visitor-analytics*') ? true : false" route="admin.visitor-analytics.index" icon="fas fa-chart-line">
+                            {{ __('Visitor Analytics') }}
+                        </x-admin.sidebar-list>
+                    @endif
+
                     <!--=========== User Role And Permission ========= -->
                     @if (userCan('admin.view'))
                         <x-admin.sidebar-list :linkActive="Route::is('user.*') ? true : false" route="user.index"  path="user.create" plus_icon="fa fa-plus-circle"  parameter="" icon="fas fa-users">

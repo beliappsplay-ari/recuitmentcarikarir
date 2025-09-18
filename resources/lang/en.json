@@ -1493,5 +1493,7 @@
     "create_country": "Create Country",
     "edit_country": "Edit Country",
     "systemInfo": "System Info",
-    "connect_with_us"  : " Connect With Us"
+    "connect_with_us"  : " Connect With Us",
+    "candidate_registration_only": "Candidate Registration Only",
+    "company_registration_disabled_message": "Company registration is currently disabled. Only job seekers (candidates) can create new accounts. Companies must be registered by administrators."
     }

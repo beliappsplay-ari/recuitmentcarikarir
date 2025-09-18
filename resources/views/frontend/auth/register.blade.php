@@ -103,10 +103,20 @@
                                         @endif
                                     </div>
                                 @endif
+                                <!-- Hidden input to force candidate role -->
+                                <input type="hidden" name="role" value="candidate">
+                                
+                                <div class="rt-mb-15">
+                                    <div class="alert alert-info">
+                                        <i class="ph-info"></i>
+                                        <strong>{{ __('candidate_registration_only') }}:</strong> 
+                                        {{ __('company_registration_disabled_message') }}
+                                    </div>
+                                </div>
+                                
                                 <div class="rt-mb-30">
                                     <div class="form-check from-chekbox-custom align-items-center">
-                                        <input id="term" class="form-check-input" type="checkbox" value="candidate" name="role"
-                                            required>
+                                        <input id="term" class="form-check-input" type="checkbox" required>
                                         <label class="form-check-label pointer text-gray-700 f-size-14" for="term">
                                             {{ __('i_have_read_and_agree_with') }}
                                         </label>
@@ -115,7 +125,6 @@
                                             {{ __('terms_of_service') }}
                                         </a>
                                     </div>
-
                                 </div>
                                 <button id="submitButton" type="submit" class="btn btn-primary d-block rt-mb-15">
                                     <span class="button-content-wrapper ">
@@ -148,50 +157,7 @@
             </div>
         </div>
     </div>
-    <!-- The Modal -->
-    <div id="ModalBtn" class="modal">
-        <div class="row justify-content-center m-2 mt-5 pt-5">
-            <div class="col-sm-12 col-lg-4">
-                <div class="rt-rounded-12">
-                    <div class="card border border-gray-500">
-                        <div class="card-header bg-primary text-white font-size-25">
-                            {{ __('select_one') }}
-                        </div>
-                        <form id="LoginFormHit" class="d-inline justify-content-center" method="GET">
-                            <div class="card-body">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label class="form-label"
-                                            for="experience">{{ __('employer_or_candidate') }}</label>
-                                        <select name="user" class="form-controll rounded" id="">
-                                            <option value="candidate">{{ __('candidate') }}</option>
-                                            <option value="company">{{ __('employer') }}</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-footer d-flex justify-content-between">
-                                <button onclick="CloseModoal()" type="button" class="close btn btn-danger">
-                                    <div class="button-content-wrapper ">
-                                        <span class="button-text">
-                                            {{ __('cancel') }}
-                                        </span>
-                                    </div>
-                                </button>
-                                <button type="submit" class="btn btn-primary">
-                                    <div class="button-content-wrapper ">
-                                        <span class="button-text">
-                                            {{ __('register_now') }}
-                                        </span>
-                                    </div>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Company registration disabled - no modal needed -->
 @endsection
 
 @section('script')
@@ -200,20 +166,11 @@
     <script src='https://www.google.com/recaptcha/api.js'></script>
     @endif
     <script>
-        function LoginService(value) {
-            $("#ModalBtn").css("display", "block");
-            var action = "auth/" + value + "/redirect";
-            $("#LoginFormHit").attr("action", action);
-        }
-
-        function CloseModoal() {
-            $("#ModalBtn").css("display", "none");
-        }
-    </script>
-    <script>
         $(document).ready(function() {
             validate();
             $('#name, #email, #password, #password_confirmation, #term').keyup(validate);
+            $('#name, #email, #password, #password_confirmation').change(validate);
+            $('#term').change(validate);
         });
 
         function validate() {
@@ -222,7 +179,7 @@
                 $('#email').val().length > 0 &&
                 $('#password').val().length > 0 &&
                 $('#password_confirmation').val().length > 0 &&
-                $('#term').val().length > 0) {
+                $('#term').is(':checked')) {
                 $('#submitButton').attr('disabled', false);
             } else {
                 $('#submitButton').attr('disabled', true);

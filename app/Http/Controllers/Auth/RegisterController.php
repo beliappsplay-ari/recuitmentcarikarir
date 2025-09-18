@@ -92,11 +92,13 @@ class RegisterController extends Controller
                     'ends_with:.com,.net,.org',
                 ],
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
+                'role' => ['required', 'in:candidate'], // Only allow candidate role
                 'g-recaptcha-response' => config('captcha.active') ? 'required|captcha' : '',
             ],
             [
                 'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
                 'g-recaptcha-response.captcha' => 'Captcha error! try again later or contact site admin.',
+                'role.in' => 'Company registration is currently disabled. Only candidate registration is allowed.',
             ],
         );
     }
@@ -117,8 +119,9 @@ class RegisterController extends Controller
             $username = Str::slug($newUsername);
         }
 
+        // Force role to be candidate only - company registration is disabled
         $user = User::create([
-            'role' => $data['role'] == 'candidate' ? 'candidate' : 'company',
+            'role' => 'candidate', // Only allow candidate registration
             'name' => $data['name'],
             'username' => $username,
             'email' => $data['email'],
