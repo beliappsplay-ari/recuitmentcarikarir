@@ -20,7 +20,7 @@
                 <div class="row">
                     <div class="col-xl-6">
                         <div class="banner-content5">
-                            <div class="mx-727" data-aos="fadeindown" data-aos-duration="1000">
+                            <div class="mx-727">
                                 <h1 class="text-gray-900 rt-mb-24">
                                     {{ __('discover_your_perfect_job_matching_your_interests_and_skills') }}
                                 </h1>
@@ -29,8 +29,7 @@
                                 </div>
                             </div>
                             <form action="{{ route('website.job') }}" method="GET" id="job_search_form">
-                                <div class="jobsearchBox d-flex flex-column flex-md-row bg-gray-10 input-transparent rt-mb-24"
-                                    data-aos="fadeinup" data-aos-duration="400" data-aos-delay="50">
+                                <div class="jobsearchBox d-flex flex-column flex-md-row bg-gray-10 input-transparent rt-mb-24">
                                     <div class="flex-grow-1 fromGroup has-icon">
                                         <input id="index_search" name="keyword" type="text"
                                             placeholder="{{ __('job_title_keyword') }}" value="{{ request('keyword') }}"
@@ -77,8 +76,7 @@
                                 </div>
                             </form>
                             @if ($top_categories->count())
-                                <div class="f-size-14 banner-quciks-links " data-aos="" data-aos-duration="1000"
-                                    data-aos-delay="500">
+                                <div class="f-size-14 banner-quciks-links">
                                     <span class="text-gray-400">{{ __('suggestion') }}: </span>
                                     @foreach ($top_categories as $item)
                                         @if ($item->slug)

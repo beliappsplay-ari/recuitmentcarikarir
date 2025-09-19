@@ -106,13 +106,13 @@
                                 <!-- Hidden input to force candidate role -->
                                 <input type="hidden" name="role" value="candidate">
                                 
-                                <div class="rt-mb-15">
+                                <!-- <div class="rt-mb-15">
                                     <div class="alert alert-info">
                                         <i class="ph-info"></i>
                                         <strong>{{ __('candidate_registration_only') }}:</strong> 
                                         {{ __('company_registration_disabled_message') }}
                                     </div>
-                                </div>
+                                </div> -->
                                 
                                 <div class="rt-mb-30">
                                     <div class="form-check from-chekbox-custom align-items-center">
