@@ -68,7 +68,7 @@ return [
     |
     */
 
-    'timezone' => config('diangraha.timezone', 'UTC'),
+    'timezone' => env('APP_TIMEZONE', 'UTC'),
 
     /*
     |--------------------------------------------------------------------------

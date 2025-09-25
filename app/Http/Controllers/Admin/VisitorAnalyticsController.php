@@ -98,7 +98,7 @@ class VisitorAnalyticsController extends Controller
         // Get all results for export (limit to prevent memory issues)
         $analytics = $query->orderBy('visited_at', 'desc')->limit(10000)->get();
 
-        $filename = 'visitor_analytics_' . now()->format('Y-m-d_H-i-s') . '.csv';
+        $filename = 'visitor_analytics_' . now('Asia/Jakarta')->format('Y-m-d_H-i-s') . '.csv';
 
         $headers = [
             'Content-Type' => 'text/csv',
@@ -127,7 +127,7 @@ class VisitorAnalyticsController extends Controller
             // Add data rows
             foreach ($analytics as $analytic) {
                 fputcsv($file, [
-                    $analytic->visited_at->format('Y-m-d H:i:s'),
+                    $analytic->visited_at->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s'),
                     $analytic->ip_address,
                     $analytic->visitor_name,
                     $analytic->user_role ?? 'Guest',

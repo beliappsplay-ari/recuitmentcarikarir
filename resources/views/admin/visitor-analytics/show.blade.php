@@ -22,7 +22,7 @@
                                 <table class="table table-borderless">
                                     <tr>
                                         <td><strong>{{ __('Visit Time:') }}</strong></td>
-                                        <td>{{ $analytic->visited_at->format('Y-m-d H:i:s') }} ({{ $analytic->visited_at->diffForHumans() }})</td>
+                                        <td>{{ $analytic->formatted_visited_at }} ({{ $analytic->visited_at_jakarta->diffForHumans() }})</td>
                                     </tr>
                                     <tr>
                                         <td><strong>{{ __('IP Address:') }}</strong></td>
@@ -142,7 +142,7 @@
                                     </tr>
                                     <tr>
                                         <td><strong>{{ __('Registration Date:') }}</strong></td>
-                                        <td>{{ $analytic->user->created_at->format('Y-m-d H:i:s') }}</td>
+                                        <td>{{ $analytic->user->created_at->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') }}</td>
                                     </tr>
                                 </table>
                             </div>

@@ -178,8 +178,8 @@
                                     @forelse($analytics as $analytic)
                                         <tr>
                                             <td>
-                                                <span title="{{ $analytic->visited_at->format('Y-m-d H:i:s') }}">
-                                                    {{ $analytic->visited_at->format('M j, H:i') }}
+                                                <span title="{{ $analytic->formatted_visited_at }}">
+                                                    {{ $analytic->short_formatted_visited_at }}
                                                 </span>
                                             </td>
                                             <td>

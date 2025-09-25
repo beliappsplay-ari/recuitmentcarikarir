@@ -118,4 +118,28 @@ class VisitorAnalytic extends Model
     {
         return $this->is_guest ? 'Guest' : $this->username;
     }
+
+    /**
+     * Get visited_at in Asia/Jakarta timezone
+     */
+    public function getVisitedAtJakartaAttribute()
+    {
+        return $this->visited_at ? $this->visited_at->setTimezone('Asia/Jakarta') : null;
+    }
+
+    /**
+     * Get formatted visited_at for display (Asia/Jakarta timezone)
+     */
+    public function getFormattedVisitedAtAttribute()
+    {
+        return $this->visited_at_jakarta ? $this->visited_at_jakarta->format('Y-m-d H:i:s') : '';
+    }
+
+    /**
+     * Get short formatted visited_at for table display (Asia/Jakarta timezone)
+     */
+    public function getShortFormattedVisitedAtAttribute()
+    {
+        return $this->visited_at_jakarta ? $this->visited_at_jakarta->format('M j, H:i') : '';
+    }
 }
