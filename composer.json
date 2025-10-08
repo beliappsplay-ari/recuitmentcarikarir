@@ -20,6 +20,7 @@
         "f9webltd/laravel-api-response-helpers": "^1.5",
         "fruitcake/php-cors": "^1.2",
         "google/apiclient": "^2.12.1",
+        "google/cloud-vision": "^1.10",
         "guzzlehttp/guzzle": "^7.8",
         "instamojo/instamojo-php": "^1.0",
         "intervention/image": "^2.7",
@@ -46,6 +47,7 @@
         "stevebauman/location": "^6.5",
         "stichoza/google-translate-php": "^4.1",
         "stripe/stripe-php": "^7.119",
+        "thiagoalessio/tesseract_ocr": "^2.13",
         "torann/geoip": "^3.0"
     },
     "require-dev": {

@@ -139,6 +139,132 @@
                                                             <span class="badge bg-primary mt-1">Ready for Assignment</span>
                                                         @endif
                                                     </div>
+                                                    
+                                                    {{-- Employee Details Section --}}
+                                                    @if($candidate->user->employee_form_completed && ($candidate->user->full_name || $candidate->user->nik || $candidate->user->birth_place))
+                                                        <div class="employee-details">
+                                                            <h6 class="text-primary mb-2">
+                                                                <i class="fas fa-user-tie me-1"></i>Employee Details
+                                                            </h6>
+                                                            <div class="row g-2 text-sm">
+                                                                @if($candidate->user->full_name)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Full Name:</strong> {{ $candidate->user->full_name }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->nik)
+                                                                    <div class="col-md-6">
+                                                                        <strong>NIK:</strong> {{ $candidate->user->nik }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->birth_place)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Birth Place:</strong> {{ $candidate->user->birth_place }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->birth_date)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Birth Date:</strong> {{ $candidate->user->birth_date }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->gender)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Gender:</strong> {{ ucfirst($candidate->user->gender) }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->marital_status)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Marital Status:</strong> {{ $candidate->user->marital_status }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->phone_number)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Phone:</strong> {{ $candidate->user->phone_number }}
+                                                                    </div>
+                                                                @endif
+                                                                @if($candidate->user->email_address)
+                                                                    <div class="col-md-6">
+                                                                        <strong>Email:</strong> {{ $candidate->user->email_address }}
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                            
+                                                            {{-- Address Information --}}
+                                                            @if($candidate->user->ktp_address || $candidate->user->permanent_address)
+                                                                <div class="mt-3">
+                                                                    <h6 class="text-secondary mb-2">
+                                                                        <i class="fas fa-map-marker-alt me-1"></i>Address Information
+                                                                    </h6>
+                                                                    <div class="row g-2 text-sm">
+                                                                        @if($candidate->user->ktp_address)
+                                                                            <div class="col-12">
+                                                                                <strong>KTP Address:</strong><br>
+                                                                                <span class="text-muted">{{ $candidate->user->ktp_address }}</span>
+                                                                            </div>
+                                                                        @endif
+                                                                        @if($candidate->user->permanent_address)
+                                                                            <div class="col-12 mt-2">
+                                                                                <strong>Permanent Address:</strong><br>
+                                                                                <span class="text-muted">{{ $candidate->user->permanent_address }}</span>
+                                                                            </div>
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            {{-- Work Information --}}
+                                                            @if($candidate->user->npwp || $candidate->user->bpjs_kesehatan || $candidate->user->bpjs_ketenagakerjaan)
+                                                                <div class="mt-3">
+                                                                    <h6 class="text-info mb-2">
+                                                                        <i class="fas fa-id-card me-1"></i>Work Documents
+                                                                    </h6>
+                                                                    <div class="row g-2 text-sm">
+                                                                        @if($candidate->user->npwp)
+                                                                            <div class="col-md-6">
+                                                                                <strong>NPWP:</strong> {{ $candidate->user->npwp }}
+                                                                            </div>
+                                                                        @endif
+                                                                        @if($candidate->user->bpjs_kesehatan)
+                                                                            <div class="col-md-6">
+                                                                                <strong>BPJS Kesehatan:</strong> {{ $candidate->user->bpjs_kesehatan }}
+                                                                            </div>
+                                                                        @endif
+                                                                        @if($candidate->user->bpjs_ketenagakerjaan)
+                                                                            <div class="col-md-6">
+                                                                                <strong>BPJS Ketenagakerjaan:</strong> {{ $candidate->user->bpjs_ketenagakerjaan }}
+                                                                            </div>
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            {{-- Emergency Contact --}}
+                                                            @if($candidate->user->emergency_contact_name || $candidate->user->emergency_contact_phone)
+                                                                <div class="mt-3">
+                                                                    <h6 class="text-warning mb-2">
+                                                                        <i class="fas fa-phone-alt me-1"></i>Emergency Contact
+                                                                    </h6>
+                                                                    <div class="row g-2 text-sm">
+                                                                        @if($candidate->user->emergency_contact_name)
+                                                                            <div class="col-md-6">
+                                                                                <strong>Name:</strong> {{ $candidate->user->emergency_contact_name }}
+                                                                            </div>
+                                                                        @endif
+                                                                        @if($candidate->user->emergency_contact_phone)
+                                                                            <div class="col-md-6">
+                                                                                <strong>Phone:</strong> {{ $candidate->user->emergency_contact_phone }}
+                                                                            </div>
+                                                                        @endif
+                                                                        @if($candidate->user->emergency_contact_relationship)
+                                                                            <div class="col-md-6">
+                                                                                <strong>Relationship:</strong> {{ $candidate->user->emergency_contact_relationship }}
+                                                                            </div>
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                    @endif
                                                 </div>
                                             </div>
                                             <div class="iconbox-extra align-self-center">
@@ -273,6 +399,47 @@
     <style>
         #categoryForm {
             width: 60% !important;
+        }
+        
+        /* Employee Details Styling */
+        .employee-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .employee-details h6 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .employee-details .text-sm {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .employee-details strong {
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .employee-details .text-muted {
+            color: #6c757d !important;
+        }
+        
+        .saved-candidate .card-body {
+            padding: 20px;
+        }
+        
+        .iconbox-content {
+            flex: 1;
+        }
+        
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
         }
     </style>
 @endsection

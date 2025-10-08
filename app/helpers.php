@@ -1336,7 +1336,14 @@ if (! function_exists('currentCandidate')) {
 if (! function_exists('currentCompany')) {
     function currentCompany()
     {
-        return authUser()->company;
+        // If admin is logged in, return null as admins don't have companies
+        if (isAdmin()) {
+            return null;
+        }
+        
+        // For regular users, return their company
+        $user = authUser();
+        return $user ? $user->company : null;
     }
 }
 
@@ -1347,6 +1354,26 @@ if (! function_exists('authUser')) {
     function authUser()
     {
         return auth('user')->user();
+    }
+}
+
+/**
+ * Check if current user is admin
+ */
+if (! function_exists('isAdmin')) {
+    function isAdmin()
+    {
+        return auth('admin')->check();
+    }
+}
+
+/**
+ * Get current admin user
+ */
+if (! function_exists('currentAdmin')) {
+    function currentAdmin()
+    {
+        return auth('admin')->user();
     }
 }
 

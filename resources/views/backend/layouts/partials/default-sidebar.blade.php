@@ -66,6 +66,14 @@
                             {{ __('jobs') }}
                         </x-admin.sidebar-list>
                     @endif
+                    
+                    <!-- ======= Job Applications ======== -->
+                    @if (userCan('job.view'))
+                        <x-admin.sidebar-list :linkActive="Request::is('admin/applications*') ? true : false" route="applications.index" icon="fas fa-users">
+                            {{ __('Job Applications') }}
+                        </x-admin.sidebar-list>
+                    @endif
+                    
                     <!-- ======= Projects ======== -->
                     @if (userCan('job.view'))
                         <x-admin.sidebar-list :linkActive="Request::is('admin/projects*') ? true : false" route="admin.projects.index"  path="admin.projects.create" plus_icon="fa fa-plus-circle"  icon="fas fa-project-diagram">

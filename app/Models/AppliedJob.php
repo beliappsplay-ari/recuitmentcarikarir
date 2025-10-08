@@ -34,9 +34,15 @@ class AppliedJob extends Model
      */
     public function candidate()
     {
-
-        return $this->belongsTo(Candidate::class, 'candidate_id', 'id')->withCount(['bookmarkCandidates as bookmarked' => function ($q) {
-            $q->where('company_id', currentCompany()->id);
+        $company = currentCompany();
+        
+        return $this->belongsTo(Candidate::class, 'candidate_id', 'id')->withCount(['bookmarkCandidates as bookmarked' => function ($q) use ($company) {
+            if ($company) {
+                $q->where('company_id', $company->id);
+            } else {
+                // For admin or when no company context, don't filter bookmarks
+                $q->whereRaw('0 = 1'); // Always false - admin won't see bookmarks
+            }
         }])
             ->withCasts(['bookmarked' => 'boolean']);
     }

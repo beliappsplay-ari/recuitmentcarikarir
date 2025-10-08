@@ -66,7 +66,10 @@
                         <ul class="nav nav-tabs tw-gap-x-6 !tw-border-b !tw-border-[#E3E5E6]" id="myTab"
                             role="tablist">
                             <li class="nav-item" role="presentation">
-                                <button class="ll-nav-link nav-link" id="profile-tab" data-bs-toggle="tab" ata-bs-target="#profile" type="button" role="tab" aria-controls="profile" ria-selected="false"> {{ __('about_me') }} </button>
+                                <button class="ll-nav-link nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="true"> {{ __('about_me') }} </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="ll-nav-link nav-link" id="employee-details-tab" data-bs-toggle="tab" data-bs-target="#employee-details" type="button" role="tab" aria-controls="employee-details" aria-selected="false"> Employee Details </button>
                             </li>
                         </ul>
                         <div class="tab-content" id="myTabContent">
@@ -162,6 +165,16 @@
                                             </li>
                                         </ul>
 
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {{-- Employee Details Tab --}}
+                            <div class="tab-pane fade" id="employee-details" role="tabpanel" aria-labelledby="employee-details-tab">
+                                <div class="tw-py-6">
+                                    <h4 class="tw-text-lg tw-font-medium tw-leading-[100%] tw-text-[#18191C] tw-mb-4">Employee Information</h4>
+                                    <div id="employee-details-content">
+                                        <p class="tw-text-sm tw-text-[#5E6670]">Employee details will be displayed here when available.</p>
                                     </div>
                                 </div>
                             </div>

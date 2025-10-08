@@ -185,6 +185,7 @@ return [
         App\Providers\BladeServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
         Ladumor\LaravelPwa\PWAServiceProvider::class,
+        App\Providers\GoogleCloudServiceProvider::class,
     ],
 
     /*

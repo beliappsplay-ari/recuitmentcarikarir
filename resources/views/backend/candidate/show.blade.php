@@ -196,6 +196,189 @@
                     </div>
                 </div>
                 <div class="desc-skills-wrapper">
+                    <!-- Employee Details Section -->
+                    @if($user->ktp || $user->npwp_no || $user->jamsostek_no || $user->date_of_birth || $user->place_of_birth || $user->sex || $user->marital_status || $user->religion || $user->nationality || $user->permanent_address || $user->permanent_city || $user->correspondence_address || $user->correspondence_city || $user->telephone_no)
+                        <div class="employee-details-section mb-4">
+                            <div class="ll-card">
+                                <div class="ll-card-header">
+                                    <h4 class="ll-card-title text-bold">{{ __('Employee Details') }}</h4>
+                                </div>
+                                <div class="ll-card-body">
+                                    <div class="row">
+                                        @if($user->ktp)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-card />
+                                                    <div>
+                                                        <p>{{ __('KTP Number') }}</p>
+                                                        <h4>{{ $user->ktp }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->npwp_no)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-package />
+                                                    <div>
+                                                        <p>{{ __('NPWP Number') }}</p>
+                                                        <h4>{{ $user->npwp_no }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->jamsostek_no)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-shield />
+                                                    <div>
+                                                        <p>{{ __('Jamsostek Number') }}</p>
+                                                        <h4>{{ $user->jamsostek_no }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->date_of_birth)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-calendar-blank />
+                                                    <div>
+                                                        <p>{{ __('Date of Birth') }}</p>
+                                                        <h4>{{ date('d M Y', strtotime($user->date_of_birth)) }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->place_of_birth)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-map-pin />
+                                                    <div>
+                                                        <p>{{ __('Place of Birth') }}</p>
+                                                        <h4>{{ $user->place_of_birth }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->sex)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-leyers />
+                                                    <div>
+                                                        <p>{{ __('Gender') }}</p>
+                                                        <h4>{{ $user->sex }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->marital_status)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-heart />
+                                                    <div>
+                                                        <p>{{ __('Marital Status') }}</p>
+                                                        <h4>{{ $user->marital_status }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->religion)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-star />
+                                                    <div>
+                                                        <p>{{ __('Religion') }}</p>
+                                                        <h4>{{ $user->religion }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->nationality)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-globe-simple />
+                                                    <div>
+                                                        <p>{{ __('Nationality') }}</p>
+                                                        <h4>{{ $user->nationality }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->permanent_address)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-home />
+                                                    <div>
+                                                        <p>{{ __('Permanent Address') }}</p>
+                                                        <h4>{{ $user->permanent_address }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->permanent_city)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-map-pin />
+                                                    <div>
+                                                        <p>{{ __('Permanent City') }}</p>
+                                                        <h4>{{ $user->permanent_city }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->correspondence_address)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-envelope />
+                                                    <div>
+                                                        <p>{{ __('Correspondence Address') }}</p>
+                                                        <h4>{{ $user->correspondence_address }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->correspondence_city)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-map-pin />
+                                                    <div>
+                                                        <p>{{ __('Correspondence City') }}</p>
+                                                        <h4>{{ $user->correspondence_city }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($user->telephone_no)
+                                            <div class="col-md-6 mb-3">
+                                                <div class="d-flex">
+                                                    <x-svg.details-phone-call />
+                                                    <div>
+                                                        <p>{{ __('Phone Number') }}</p>
+                                                        <h4>{{ $user->telephone_no }}</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                    <!-- End Employee Details Section -->
+                    
                     <div class="desc-wrap">
                         <div class="text-bold">
                             {{ __('description') }}

@@ -39,6 +39,85 @@
                                 </div>
                             @endif
                         <div class="dashboard-account-setting-item">
+                            <!-- Document Upload Section - Separate container -->
+                            <!-- <div class="dashboard-account-setting-item mt-4">
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <h4 class="f-size-16 mb-3">Upload Documents</h4>
+                                        <p class="text-gray-500 mb-4">Please upload the required documents below. All documents must be in PDF format and less than 2MB in size.</p>
+                                    </div> -->
+                                    
+                                    <!-- Show uploaded documents if any -->
+                                    <!-- @if($documentsUploaded && !empty($uploadedDocuments))
+                                    @endif -->
+                                
+                                    <!-- KTP Upload -->
+                                    <!-- <div class="col-lg-6 mb-4">
+                                        <div class="upload-document-box border rounded p-3">
+                                            <h5 class="mb-3">KTP Document</h5>
+                                            <div class="upload-area">
+                                                <input type="file" name="ktp_file" id="ktp_file" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                                            </div>
+                                            <div id="ktp_preview"  class="preview-area mt-3" style="display: none;">
+                                                <i class="fas fa-check-circle text-success"></i>
+                                                File selected: <span id="ktp_filename" class="font-weight-bold"></span>
+                                            </div>
+                                            <div class="ocr-status mt-2 text-primary" style="display: none;">
+                                                <i class="fas fa-spinner fa-spin"></i> Processing KTP...
+                                            </div>
+                                            <div class="ocr-result mt-2 text-success" style="display: none;">
+                                                <i class="fas fa-check-circle"></i> KTP processed successfully!
+                                            </div>
+                                            <div class="ocr-error mt-2 text-danger" style="display: none;">
+                                                <i class="fas fa-exclamation-circle"></i> <span>Error processing KTP</span>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    
+                                    <!-- Photo Upload -->
+                                    <!-- <div class="col-lg-6 mb-4">
+                                        <div class="upload-document-box border rounded p-3">
+                                            <h5 class="mb-3">Photo</h5>
+                                            <div class="upload-area">
+                                                <input type="file" name="photo_file" id="photo_file" class="form-control" accept=".jpg,.jpeg,.png">
+                                            </div>
+                                            <div id="photo_preview" class="preview-area mt-3" style="display: none;">
+                                                <i class="fas fa-check-circle text-success"></i>
+                                                File selected: <span id="photo_filename" class="font-weight-bold"></span>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    
+                                    <!-- Diploma Upload -->
+                                    <!-- <div class="col-lg-6 mb-4">
+                                        <div class="upload-document-box border rounded p-3">
+                                            <h5 class="mb-3">Diploma</h5>
+                                            <div class="upload-area">
+                                                <input type="file" name="diploma_file" id="diploma_file" class="form-control" accept=".pdf">
+                                            </div>
+                                            <div id="diploma_preview" class="preview-area mt-3" style="display: none;">
+                                                <i class="fas fa-check-circle text-success"></i>
+                                                File selected: <span id="diploma_filename" class="font-weight-bold"></span>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    
+                                    <!-- Transcript Upload -->
+                                    <!-- <div class="col-lg-6 mb-4">
+                                        <div class="upload-document-box border rounded p-3">
+                                            <h5 class="mb-3">Transcript</h5>
+                                            <div class="upload-area">
+                                                <input type="file" name="transcript_file" id="transcript_file" class="form-control" accept=".pdf">
+                                            </div>
+                                            <div id="transcript_preview" class="preview-area mt-3" style="display: none;">
+                                                <i class="fas fa-check-circle text-success"></i>
+                                                File selected: <span id="transcript_filename" class="font-weight-bold"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+
                             <div class="row">
                                 <div class="col-lg-6 mb-3">
                                     <x-forms.label :required="false" name="Employee Number"
@@ -117,23 +196,19 @@
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <select name="MaritalStatus" id="MaritalStatus" class="form-control">
                                         <option value="">Select Status</option>
-                                        <option value="Single" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Single' ? 'selected' : '' }}>Single</option>
-                                        <option value="Married" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Married' ? 'selected' : '' }}>Married</option>
-                                        <option value="Divorced" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Divorced' ? 'selected' : '' }}>Divorced</option>
+                                        <option value="Belum Kawin" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Belum Kawin' ? 'selected' : '' }}>Belum Kawin</option>
+                                        <option value="Kawin" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Kawin' ? 'selected' : '' }}>Kawin</option>
+                                        <option value="Cerai Hidup" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Cerai Hidup' ? 'selected' : '' }}>Cerai Hidup</option>
+                                        <option value="Cerai Mati" {{ old('MaritalStatus', $user->marital_status ?? (isset($data['result']['MaritalStatus']) ? $data['result']['MaritalStatus'] : '')) == 'Cerai Mati' ? 'selected' : '' }}>Cerai Mati</option>
                                     </select>
                                 </div>
                                 <div class="col-lg-6 mb-3">
                                     <x-forms.label :required="false" name="Religion"
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
-                                    <select name="Religion" id="Religion" class="form-control">
-                                        <option value="">Select Religion</option>
-                                        <option value="Islam" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Islam' ? 'selected' : '' }}>Islam</option>
-                                        <option value="Christian" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Christian' ? 'selected' : '' }}>Christian</option>
-                                        <option value="Catholic" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Catholic' ? 'selected' : '' }}>Catholic</option>
-                                        <option value="Hindu" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Hindu' ? 'selected' : '' }}>Hindu</option>
-                                        <option value="Buddhist" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Buddhist' ? 'selected' : '' }}>Buddhist</option>
-                                        <option value="Other" {{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) == 'Other' ? 'selected' : '' }}>Other</option>
-                                    </select>
+                                    <x-forms.input type="text" name="Religion"
+                                        value="{{ old('Religion', $user->religion ?? (isset($data['result']['Religion']) ? $data['result']['Religion'] : '')) }}"
+                                        id="Religion"
+                                        placeholder="" class="" />
                                 </div>
                                 <div class="col-lg-6 mb-3">
                                     <x-forms.label :required="false" name="Nationality"
@@ -231,15 +306,33 @@
                                         <x-forms.label :required="true" name="KTP/ID Card"
                                             class="body-font-4 d-block text-gray-900 rt-mb-8" />
                                         <div class="upload-area">
-                                            <input type="file" name="ktp_file" id="ktp_file" class="form-control mb-2" accept=".jpg,.jpeg,.png,.pdf" 
+                                            <input type="file" name="ktp_file" id="ktp_file" class="form-control mb-2" accept=".jpg,.jpeg,.png" 
                                                    {{ !$documentsUploaded || !isset($uploadedDocuments['ktp_file']) ? 'required' : '' }}>
                                             <small class="text-muted d-block">
                                                 <i class="fas fa-info-circle me-1"></i>
-                                                Upload scan/photo of your ID card (JPG, PNG, PDF, max 2MB)
+                                                Upload scan/photo of your ID card (JPG, PNG, max 2MB)
                                                 @if($documentsUploaded && isset($uploadedDocuments['ktp_file']))
                                                     <br><strong>Current: Already uploaded</strong>
                                                 @endif
                                             </small>
+                                            <div class="ocr-status mt-2" style="display: none;">
+                                                <div class="alert alert-info">
+                                                    <i class="fas fa-spinner fa-spin me-2"></i>
+                                                    <span>Processing KTP data...</span>
+                                                </div>
+                                            </div>
+                                            <div class="ocr-result mt-2" style="display: none;">
+                                                <div class="alert alert-success">
+                                                    <i class="fas fa-check-circle me-2"></i>
+                                                    <span>KTP data extracted successfully!</span>
+                                                </div>
+                                            </div>
+                                            <div class="ocr-error mt-2" style="display: none;">
+                                                <div class="alert alert-danger">
+                                                    <i class="fas fa-exclamation-circle me-2"></i>
+                                                    <span></span>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="preview-area mt-2" id="ktp_preview" style="display: none;">
                                             <small class="text-success">
@@ -491,6 +584,69 @@
 
             // Setup file previews for all upload inputs
             setupFilePreview('ktp_file', 'ktp_preview', 'ktp_filename');
+
+            // Setup OCR processing for KTP
+            $('#ktp_file').on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    if (file.size > 2 * 1024 * 1024) {
+                        alert('File size must be less than 2MB');
+                        $(this).val('');
+                        return;
+                    }
+
+                    // Show processing status
+                    $('.ocr-status').show();
+                    $('.ocr-result, .ocr-error').hide();
+
+                    // Create form data
+                    const formData = new FormData();
+                    formData.append('ktp_file', file);
+
+                    // Send to OCR endpoint
+                    $.ajax({
+                        url: '{{ route("api.ocr.process") }}',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                // Show success message
+                                $('.ocr-status').hide();
+                                $('.ocr-result').show();
+                                $('.ocr-error').hide();
+
+                                // Auto-fill form fields
+                                const data = response.data;
+                                if (data.nik) $('#ktp').val(data.nik);
+                                if (data.name && $('#name').val() === '') $('#name').val(data.name);
+                                if (data.place_of_birth) $('#PlaceOfBirth').val(data.place_of_birth);
+                                if (data.date_of_birth) $('#dateOfBirth').val(data.date_of_birth);
+                                if (data.gender) $('#Sex').val(data.gender);
+                                if (data.address) $('#PermanentAddress').val(data.address);
+                                if (data.religion) $('#Religion').val(data.religion);
+                                if (data.marital_status) $('#MaritalStatus').val(data.marital_status);
+                                if (data.nationality) $('#Nationality').val(data.nationality);
+                            } else {
+                                // Show error message
+                                $('.ocr-status').hide();
+                                $('.ocr-result').hide();
+                                $('.ocr-error').show().find('span').text(response.message || 'Failed to process KTP');
+                            }
+                        },
+                        error: function(xhr) {
+                            // Show error message
+                            $('.ocr-status').hide();
+                            $('.ocr-result').hide();
+                            $('.ocr-error').show().find('span').text('Error processing KTP: ' + (xhr.responseJSON?.message || 'Unknown error'));
+                        }
+                    });
+                }
+            });
             setupFilePreview('photo_file', 'photo_preview', 'photo_filename');
             setupFilePreview('diploma_file', 'diploma_preview', 'diploma_filename');
             setupFilePreview('transcript_file', 'transcript_preview', 'transcript_filename');

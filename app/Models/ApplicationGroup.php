@@ -15,4 +15,9 @@ class ApplicationGroup extends Model
     {
         return $this->hasMany(AppliedJob::class, 'application_group_id');
     }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AffiliateSettingsController;
+use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
@@ -102,6 +103,15 @@ Route::prefix('admin')->group(function () {
         Route::get('edited/job/list', [JobController::class, 'editedJobList'])->name('admin.job.edited.index');
         Route::get('edited/job/show/{job:slug}', [JobController::class, 'editedShow'])->name('admin.job.edited.show');
         Route::put('edited/job/approved/{job:slug}', [JobController::class, 'editedApproved'])->name('admin.job.edited.approved');
+
+        // Job Applications Routes
+        Route::prefix('applications')->name('applications.')->group(function () {
+            Route::get('/', [ApplicationController::class, 'index'])->name('index');
+            Route::get('/job/{job}', [ApplicationController::class, 'show'])->name('show');
+            Route::put('/sync', [ApplicationController::class, 'sync'])->name('sync');
+            Route::put('/update-stage', [ApplicationController::class, 'updateStage'])->name('update.stage');
+            Route::get('/candidate/{candidate_id}', [ApplicationController::class, 'candidateDetails'])->name('candidate.details');
+        });
 
         // Project route resource
         Route::resource('projects', ProjectController::class, ['as' => 'admin']);

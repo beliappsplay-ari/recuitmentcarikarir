@@ -54,16 +54,28 @@ trait HasCompanyApplication
             }
         }
 
-        return $request->user()
-            ->company
-            ->applicationGroups()
-            ->with(['applications' => function ($query) {
+        // Return applications for the appropriate user type
+        if (isAdmin()) {
+            // Admin can access all application groups
+            return \App\Models\ApplicationGroup::with(['applications' => function ($query) {
                 $query->with(['candidate' => function ($query) {
                     return $query->select('id', 'user_id', 'profession_id', 'experience_id', 'education_id')
                         ->with('profession', 'education:id', 'experience:id', 'user:id,name,username,image');
                 }]);
-            }])
-            ->get();
+            }])->get();
+        } else {
+            // Company can only access their own application groups
+            return $request->user()
+                ->company
+                ->applicationGroups()
+                ->with(['applications' => function ($query) {
+                    $query->with(['candidate' => function ($query) {
+                        return $query->select('id', 'user_id', 'profession_id', 'experience_id', 'education_id')
+                            ->with('profession', 'education:id', 'experience:id', 'user:id,name,username,image');
+                    }]);
+                }])
+                ->get();
+        }
     }
 
     /**
@@ -73,19 +85,39 @@ trait HasCompanyApplication
      */
     public function jobApplications(Request $request)
     {
-        $application_groups = auth()->user()
-            ->company
-            ->applicationGroups()
-            ->with(['applications' => function ($query) use ($request) {
-                $query->where('job_id', $request->job)->with(['candidate' => function ($query) {
-                    return $query->select('id', 'user_id', 'profession_id', 'experience_id', 'education_id')
-                        ->with('profession', 'education:id', 'experience:id', 'user:id,name,username,image');
+        $query = null;
+        
+        // If admin, can access all applications
+        if (isAdmin()) {
+            $query = \App\Models\ApplicationGroup::query()
+                ->with(['applications' => function ($q) use ($request) {
+                    $q->where('job_id', $request->job)->with(['candidate' => function ($query) {
+                        return $query->select('id', 'user_id', 'profession_id', 'experience_id', 'education_id')
+                            ->with('profession', 'education:id', 'experience:id', 'user:id,name,username,image');
+                    }]);
                 }]);
-            }])
-            ->get();
+        } else {
+            // Company can only access their own applications
+            $query = auth()->user()
+                ->company
+                ->applicationGroups()
+                ->with(['applications' => function ($query) use ($request) {
+                    $query->where('job_id', $request->job)->with(['candidate' => function ($query) {
+                        return $query->select('id', 'user_id', 'profession_id', 'experience_id', 'education_id')
+                            ->with('profession', 'education:id', 'experience:id', 'user:id,name,username,image');
+                    }]);
+                }]);
+        }
+        
+        $application_groups = $query->get();
 
         $job = Job::findOrFail($request->job, ['id', 'title', 'company_id']);
-        abort_if(currentCompany()->id != $job->company_id, 404);
+        
+        // Admin can access all jobs, company can only access their own
+        if (!isAdmin()) {
+            $company = currentCompany();
+            abort_if(!$company || $company->id != $job->company_id, 404);
+        }
 
         return view('frontend.pages.company.mycandidates', compact('application_groups', 'job'));
     }
