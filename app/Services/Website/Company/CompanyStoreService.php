@@ -100,8 +100,25 @@ class CompanyStoreService
 
         $deadline = Carbon::parse(now()->addDays(setting('job_deadline_expiration_limit')))->format('Y-m-d');
 
+        // Handle image upload
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+            $imagePath = 'uploads/jobs/' . $imageName;
+            
+            // Create directory if it doesn't exist
+            $uploadPath = public_path('uploads/jobs');
+            if (!file_exists($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+            
+            $image->move($uploadPath, $imageName);
+        }
+
         $jobCreated = Job::create([
             'title' => $request->title,
+            'image' => $imagePath,
             'company_id' => currentCompany()->id,
             'category_id' => $job_category_id,
             'role_id' => $job_role_id,

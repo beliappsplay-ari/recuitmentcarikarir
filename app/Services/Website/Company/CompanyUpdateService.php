@@ -92,7 +92,8 @@ class CompanyUpdateService
                 $job->update(['title' => $request->title]);
             }
 
-            $job->update([
+            // Handle image upload  
+            $updateData = [
                 'category_id' => $job_category_id,
                 'role_id' => $job_role_id,
                 'education_id' => $request->education,
@@ -111,7 +112,30 @@ class CompanyUpdateService
                 'description' => $request->description,
                 'is_remote' => $request->is_remote ?? 0,
                 'project_id' => $request->project_id ?? null,
-            ]);
+            ];
+
+            // Handle image upload
+            if ($request->hasFile('image')) {
+                // Delete old image if exists
+                if ($job->image && file_exists(public_path($job->image))) {
+                    unlink(public_path($job->image));
+                }
+                
+                $image = $request->file('image');
+                $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+                $imagePath = 'uploads/jobs/' . $imageName;
+                
+                // Create directory if it doesn't exist
+                $uploadPath = public_path('uploads/jobs');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+                
+                $image->move($uploadPath, $imageName);
+                $updateData['image'] = $imagePath;
+            }
+
+            $job->update($updateData);
             $main_job = $job;
         } else {
             $edited_exist = Job::where('parent_job_id', $job->id)->where('company_id', auth()->user()->company->id)->first();

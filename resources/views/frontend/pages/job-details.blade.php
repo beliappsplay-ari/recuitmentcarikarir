@@ -305,6 +305,17 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-7 rt-mb-lg-30">
+                    {{-- Job Image Section --}}
+                    @if($job->image)
+                        <div class="job-image-section rt-mb-30">
+                            <div class="job-image-wrapper-centered">
+                                <img src="{{ asset($job->image) }}" 
+                                     alt="{{ $job->title }}" 
+                                     class="job-detail-image-centered">
+                            </div>
+                        </div>
+                    @endif
+                    
                     {{-- <div class="body-font-1 ft-wt-5 rt-mb-20">
                         {{ __('job_description') }}
                     </div> --}}
@@ -642,6 +653,50 @@
             padding-top: 24px;
             padding-bottom: 16px;
             padding-left: 24px
+        }
+
+        /* Job Image Styling */
+        .job-image-section {
+            margin-bottom: 30px;
+        }
+
+        .job-image-wrapper-centered {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: #fff;
+        }
+
+        .job-detail-image-centered {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .job-detail-image-centered:hover {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .job-image-wrapper-centered {
+                max-width: 100%;
+                border-radius: 8px;
+            }
+            
+            .job-detail-image-centered {
+                max-height: 200px;
+                border-radius: 8px;
+            }
         }
 
         /* Sticky Job Details Title Heading Start */

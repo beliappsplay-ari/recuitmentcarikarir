@@ -20,9 +20,31 @@
                         <h2 class="tw-text-2xl tw-font-medium tw-text-[#18191C] tw-mb-8">
                             {{ __('post_a_job') }}
                         </h2>
-                        <form action="{{ route('company.job.store') }}" method="POST" class="rt-from">
+                        <form action="{{ route('company.job.store') }}" method="POST" class="rt-from" enctype="multipart/form-data">
                             @csrf
                             <div class="post-job-item rt-mb-15 tw-w-full tw-overflow-hidden">
+                                {{-- Job Image Upload --}}
+                                <div class="row rt-mb-20">
+                                    <div class="col-lg-12">
+                                        <x-forms.label name="job_image" class="tw-text-sm tw-mb-2" />
+                                        <div class="custom-file-upload">
+                                            <input type="file" name="image" id="job_image" accept="image/*" 
+                                                class="form-control @error('image') is-invalid @enderror">
+                                            <label for="job_image" class="upload-label">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <span>{{ __('Choose job image (optional)') }}</span>
+                                            </label>
+                                            <div id="image-preview" style="display: none; margin-top: 10px;">
+                                                <img id="preview-img" src="" alt="Preview" style="max-width: 200px; max-height: 150px; border-radius: 8px;">
+                                            </div>
+                                        </div>
+                                        @error('image')
+                                            <span class="error invalid-feedback">{{ $message }}</span>
+                                        @enderror
+                                        <small class="text-muted">{{ __('Upload an image to make your job posting more attractive. Recommended size: 1200x600px') }}</small>
+                                    </div>
+                                </div>
+                                
                                 <div class="row">
                                     <div class="col-lg-8 rt-mb-20">
                                         <x-forms.label name="job_title" :required="true" class="tw-text-sm tw-mb-2" />
@@ -635,6 +657,50 @@
             .custom-checkbox-wrap .main input:checked~.custom-checkbox:after {
                 left: 8% !important;
             }
+
+            /* Job Image Upload Styling */
+            .custom-file-upload {
+                position: relative;
+                border: 2px dashed #e3e5e8;
+                border-radius: 8px;
+                padding: 20px;
+                text-align: center;
+                transition: border-color 0.3s ease;
+            }
+
+            .custom-file-upload:hover {
+                border-color: #0066cc;
+            }
+
+            .custom-file-upload input[type="file"] {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+            }
+
+            .upload-label {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                color: #767f8c;
+                font-size: 14px;
+            }
+
+            .upload-label i {
+                font-size: 24px;
+                color: #0066cc;
+            }
+
+            .custom-file-upload.dragover {
+                border-color: #0066cc;
+                background-color: #f8f9fa;
+            }
         </style>
     @endsection
 
@@ -895,6 +961,20 @@
                 $('#apply_on_email').removeClass('d-none');
             }
 
+            // Image upload preview
+            $('#job_image').on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#preview-img').attr('src', e.target.result);
+                        $('#image-preview').show();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    $('#image-preview').hide();
+                }
+            });
 
             function showHideCreateBenefit() {
                 $('#create_benefit').toggleClass('d-none');
