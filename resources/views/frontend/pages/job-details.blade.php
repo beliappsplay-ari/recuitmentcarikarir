@@ -676,7 +676,7 @@
         .job-detail-image-centered {
             width: 100%;
             height: auto;
-            max-height: 300px;
+            max-height: 600px;
             object-fit: contain;
             object-position: center;
             transition: transform 0.3s ease;
