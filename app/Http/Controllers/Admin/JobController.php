@@ -435,4 +435,78 @@ class JobController extends Controller
             return back();
         }
     }
+
+    /**
+     * Export jobs to CSV.
+     *
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     */
+    public function export()
+    {
+        $fileName = 'jobs_' . date('Y-m-d_H-i-s') . '.csv';
+        
+        $jobs = Job::with(['company', 'category', 'role', 'job_type', 'salary_type'])
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $csvData = [];
+        $csvData[] = [
+            'ID',
+            'Title',
+            'Company',
+            'Category',
+            'Role',
+            'Type',
+            'Salary Min',
+            'Salary Max',
+            'Salary Type',
+            'Status',
+            'Featured',
+            'Deadline',
+            'Created At',
+            'Updated At'
+        ];
+
+        foreach ($jobs as $job) {
+            // Handle deadline formatting safely
+            $deadlineFormatted = 'N/A';
+            if ($job->deadline) {
+                try {
+                    $deadlineFormatted = \Carbon\Carbon::parse($job->deadline)->format('Y-m-d');
+                } catch (\Exception $e) {
+                    $deadlineFormatted = $job->deadline; // fallback to original value
+                }
+            }
+            
+            $csvData[] = [
+                $job->id,
+                $job->title,
+                $job->company->user->name ?? 'N/A',
+                $job->category->name ?? 'N/A',
+                $job->role->name ?? 'N/A',
+                $job->job_type->name ?? 'N/A',
+                $job->min_salary,
+                $job->max_salary,
+                $job->salary_type->name ?? 'N/A',
+                ucfirst($job->status),
+                $job->featured ? 'Yes' : 'No',
+                $deadlineFormatted,
+                $job->created_at->format('Y-m-d H:i:s'),
+                $job->updated_at->format('Y-m-d H:i:s')
+            ];
+        }
+
+        $callback = function() use($csvData) {
+            $file = fopen('php://output', 'w');
+            foreach ($csvData as $row) {
+                fputcsv($file, $row);
+            }
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ]);
+    }
 }

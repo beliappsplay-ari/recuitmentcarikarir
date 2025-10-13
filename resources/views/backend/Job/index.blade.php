@@ -27,6 +27,10 @@
                                     class="fas fa-plus mr-1"></i>
                                 {{ __('bulk_import') }}
                             </button>
+                            <a href="{{ route('admin.job.export') }}" class="btn mx-md-1 my-1 my-md-0 bg-success"><i
+                                    class="fas fa-download mr-1"></i>
+                                {{ __('export_csv') }}
+                            </a>
                             {{-- <a href="{{ route('admin.job.bulk.index') }}" class="btn bg-info"><i class="fas fa-plus mr-1"></i>
                                 {{ __('bulk_import') }}
                             </a> --}}
@@ -136,6 +140,8 @@
                                         <th width="10%">{{ __('category') }}/{{ __('role') }}</th>
                                         <th width="10%">{{ __('salary') }}</th>
                                         <th width="10%">{{ __('deadline') }}</th>
+                                        <th width="8%">{{ __('created_at') }}</th>
+                                        <th width="8%">{{ __('updated_at') }}</th>
                                         <th width="10%">{{ __('status') }}</th>
                                         @if (userCan('job.update') || userCan('job.delete'))
                                             <th width="10%">{{ __('action') }}</th>
@@ -204,6 +210,18 @@
                                                     @else
                                                         {{ date('j F, Y', strtotime($job->deadline)) }}
                                                     @endif
+                                                </td>
+                                                <td tabindex="0">
+                                                    <div class="text-center">
+                                                        <small class="text-muted">{{ $job->created_at->format('d M Y') }}</small><br>
+                                                        <small class="text-muted">{{ $job->created_at->format('H:i') }}</small>
+                                                    </div>
+                                                </td>
+                                                <td tabindex="0">
+                                                    <div class="text-center">
+                                                        <small class="text-muted">{{ $job->updated_at->format('d M Y') }}</small><br>
+                                                        <small class="text-muted">{{ $job->updated_at->format('H:i') }}</small>
+                                                    </div>
                                                 </td>
                                                 @if (userCan('job.update'))
                                                     <td tabindex="0">

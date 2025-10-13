@@ -200,6 +200,101 @@
         @endif
     </div>
 
+    {{-- Featured Jobs Carousel Section --}}
+    @if(isset($featured_jobs) && count($featured_jobs) > 0)
+        <div class="featured-jobs-section py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center mb-4">
+                        <h2 class="text-primary-500 mb-2">{{ __('Featured Jobs') }}</h2>
+                        <p class="text-gray-600">{{ __('Discover our top featured job opportunities') }}</p>
+                    </div>
+                </div>
+                
+                @if(count($featured_jobs) > 1)
+                    {{-- Carousel for multiple jobs --}}
+                    <div id="featuredJobsCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            @foreach($featured_jobs->chunk(3) as $index => $jobChunk)
+                                <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                    <div class="row">
+                                        @foreach($jobChunk as $job)
+                                            <div class="col-md-4 mb-3">
+                                                <div class="featured-job-card">
+                                                    @if($job->image)
+                                                        <div class="featured-job-image">
+                                                            <img src="{{ asset($job->image) }}" alt="{{ $job->title }}">
+                                                            <div class="featured-job-overlay">
+                                                                <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                                                <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                                                <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                                                    {{ __('View Details') }}
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    @else
+                                                        <div class="featured-job-no-image">
+                                                            <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                                            <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                                            <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                                                {{ __('View Details') }}
+                                                            </a>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        
+                        {{-- Carousel Controls --}}
+                        @if(count($featured_jobs) > 3)
+                            <button class="carousel-control-prev" type="button" data-bs-target="#featuredJobsCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#featuredJobsCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        @endif
+                    </div>
+                @else
+                    {{-- Single job display --}}
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            @php $job = $featured_jobs->first(); @endphp
+                            <div class="featured-job-card">
+                                @if($job->image)
+                                    <div class="featured-job-image">
+                                        <img src="{{ asset($job->image) }}" alt="{{ $job->title }}">
+                                        <div class="featured-job-overlay">
+                                            <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                            <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                            <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                                {{ __('View Details') }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="featured-job-no-image">
+                                        <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                        <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                        <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                            {{ __('View Details') }}
+                                        </a>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </div>
+    @endif
+
     {{-- Apply job Modal --}}
     <div class="modal fade" id="cvModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
@@ -268,6 +363,141 @@
 
         .marginleft {
             margin-left: 10px !important;
+        }
+
+        /* Featured Jobs Carousel Styling */
+        .featured-jobs-section {
+            margin: 50px 0;
+        }
+
+        .featured-job-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #fff;
+            height: 300px;
+        }
+
+        .featured-job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .featured-job-image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .featured-job-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .featured-job-card:hover .featured-job-image img {
+            transform: scale(1.05);
+        }
+
+        .featured-job-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px 20px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .featured-job-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .featured-job-company {
+            font-size: 14px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .featured-job-no-image {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .featured-job-no-image .featured-job-title {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .featured-job-no-image .featured-job-company {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        /* Carousel Controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 123, 255, 0.8);
+            border-radius: 50%;
+            border: none;
+        }
+
+        .carousel-control-prev {
+            left: -25px;
+        }
+
+        .carousel-control-next {
+            right: -25px;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .featured-job-card {
+                height: 250px;
+                margin-bottom: 20px;
+            }
+
+            .featured-job-overlay {
+                padding: 20px 15px 15px;
+            }
+
+            .featured-job-title {
+                font-size: 16px;
+            }
+
+            .featured-job-company {
+                font-size: 13px;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                display: none;
+            }
         }
     </style>
 @endsection

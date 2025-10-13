@@ -96,8 +96,9 @@ Route::prefix('admin')->group(function () {
         Route::post('/job/category/bulk/import', [JobCategoryController::class, 'bulkImport'])->name('admin.job.category.bulk.import');
 
         //job Route resource
-        Route::resource('job', JobController::class);
+        Route::get('/job/export', [JobController::class, 'export'])->name('admin.job.export');
         Route::post('/job/bulk/import', [JobController::class, 'bulkImport'])->name('admin.job.bulk.import');
+        Route::resource('job', JobController::class);
         Route::put('job/change/status/{job}', [JobController::class, 'jobStatusChange'])->name('admin.job.status.change');
         Route::get('job/clone/{job:slug}', [JobController::class, 'clone'])->name('admin.job.clone');
         Route::get('edited/job/list', [JobController::class, 'editedJobList'])->name('admin.job.edited.index');
