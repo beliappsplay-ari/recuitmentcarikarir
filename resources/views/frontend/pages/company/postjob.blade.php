@@ -47,7 +47,7 @@
                                 
                                 <div class="row">
                                     <div class="col-lg-8 rt-mb-20">
-                                        <x-forms.label name="job_title" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="job_title" :required="false" class="tw-text-sm tw-mb-2" />
                                         <input value="{{ old('title') }}" name="title"
                                             class="form-control @error('title') is-invalid @enderror" type="text"
                                             placeholder="{{ __('job_title') }}" id="m">
@@ -56,7 +56,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 rt-mb-20 col-md-4">
-                                        <x-forms.label name="job_category" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="job_category" :required="false" class="tw-text-sm tw-mb-2" />
                                         <select
                                             class=" select2-taggable select2-search form-control @error('category_id') is-invalid @enderror"
                                             name="category_id">
@@ -88,7 +88,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 rt-mb-20 col-md-4">
-                                        <x-forms.label name="job_role" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="job_role" :required="false" class="tw-text-sm tw-mb-2" />
                                         <select
                                             class=" select2-taggable select2-search form-control @error('role_id') is-invalid @enderror"
                                             name="role_id">
@@ -124,7 +124,7 @@
 
                                 <div class="row">
                                     <div class="rt-mb-20 col-md-8 d-none" id="custom_salary_part">
-                                        <x-forms.label name="custom_salary" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="custom_salary" :required="false" class="tw-text-sm tw-mb-2" />
                                         <div class="position-relative">
                                             <input value="{{ old('custom_salary', 'Competitive') }}" name="custom_salary"
                                                 class="form-control @error('custom_salary') is-invalid @enderror"
@@ -161,7 +161,7 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-4 rt-mb-20 col-md-6">
-                                        <x-forms.label name="{{ __('salary_type') }}" :required="true"
+                                        <x-forms.label name="{{ __('salary_type') }}" :required="false"
                                             class="tw-text-sm tw-mb-2" />
                                         <select
                                             class="rt-selectactive form-control @error('salary_type') is-invalid @enderror "
@@ -185,7 +185,7 @@
                                 <h4 class="f-size-18 ft-wt-5 rt-mb-20 lh-1">{{ __('advance_information') }}</h4>
                                 <div class="row">
                                     <div class="col-lg-4 col-md-6 rt-mb-20">
-                                        <x-forms.label name="education" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="education" :required="false" class="tw-text-sm tw-mb-2" />
                                         <select
                                             class="select2-taggable form-control @error('education') is-invalid @enderror "
                                             name="education">
@@ -201,7 +201,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 col-md-6 rt-mb-20">
-                                        <x-forms.label name="experience" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="experience" :required="false" class="tw-text-sm tw-mb-2" />
                                         <select
                                             class="select2-taggable form-control @error('experience') is-invalid @enderror "
                                             name="experience">
@@ -217,7 +217,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 col-md-6 rt-mb-20">
-                                        <x-forms.label name="job_type" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="job_type" :required="false" class="tw-text-sm tw-mb-2" />
                                         <select
                                             class="rt-selectactive form-control @error('job_type') is-invalid @enderror "
                                             name="job_type">
@@ -250,7 +250,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 col-md-6 rt-mb-20">
-                                        <x-forms.label name="vacancies" :required="true" class="tw-text-sm tw-mb-2" />
+                                        <x-forms.label name="vacancies" :required="false" class="tw-text-sm tw-mb-2" />
                                         <input value="{{ old('vacancies', 1) }}" name="vacancies" type="text"
                                             placeholder="{{ __('vacancies') }}"
                                             class="form-control @error('vacancies') is-invalid @enderror" id="vacancies">
@@ -259,7 +259,7 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-4 col-md-6 rt-mb-20">
-                                        <x-forms.label name="deadline_expired" :required="true"
+                                        <x-forms.label name="deadline_expired" :required="false"
                                             class="tw-text-sm tw-mb-2" />
                                         <div class="fromGroup">
                                             <div class="form-control-icon date datepicker">
@@ -294,7 +294,7 @@
                                             <div class="row">
                                                 <div class="col-12">
                                                     <h2>
-                                                        {{ __('location') }} <span class="text-danger">*</span>
+                                                        {{ __('location') }}
                                                         <small class="h6">
                                                             ({{ __('click_to_add_a_pointer') }})
                                                         </small>
@@ -359,7 +359,7 @@
                                         </div>
                                     </div>
                                 @else
-                                    <x-forms.label name="location" :required="true" class="tw-text-sm tw-mb-2" />
+                                    <x-forms.label name="location" :required="false" class="tw-text-sm tw-mb-2" />
                                     <div class="card-body pt-0">
                                         <div>
                                             @livewire('country-state-city', ['row' => true])
@@ -427,7 +427,7 @@
                             <div class="post-job-item rt-mb-32 tw-w-full tw-overflow-hidden">
                                 <h4 class="f-size-18 ft-wt-5 tw-mb-3 lh-1">
                                     {{ __('job_description') }}
-                                    <span class="form-label-required text-danger">*</span>
+                                                                        {{ __('description') }}
                                 </h4>
                                 <div class="col-md-12">
                                     <textarea id="image_ckeditorx" class="form-control @error('description') is-invalid @enderror" name="description">{{ old('description') }}
@@ -577,7 +577,7 @@
                                             </div>
                                             <!-- apply_on end-->
                                             <div class="col-12 tw-mt-2 d-none" id="apply_on_custom_url">
-                                                <x-forms.label name="website_url" :required="true" />
+                                                <x-forms.label name="website_url" :required="false" />
                                                 <div class="fromGroup has-icon2">
                                                     <div class="form-control-icon">
                                                         <input value="{{ old('apply_url') }}" name="apply_url"
@@ -593,7 +593,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-12 tw-mt-2 d-none" id="apply_on_email">
-                                                <x-forms.label name="email_address" :required="true" />
+                                                <x-forms.label name="email_address" :required="false" />
                                                 <div class="fromGroup has-icon2">
                                                     <div class="form-control-icon">
                                                         <input value="{{ old('apply_email') }}" name="apply_email"
