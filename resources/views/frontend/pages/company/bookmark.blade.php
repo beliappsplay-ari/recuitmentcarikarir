@@ -212,7 +212,7 @@
           // candidate profile modal data by ajax
           function showCandidateProfileModal(username) {
             $.ajax({
-                url: "{{ route('candidate.application.profile.details') }}",
+                url: "{{ route('website.candidate.app.profile.details') }}",
                 type: "GET",
                 data: {
                     username: username,

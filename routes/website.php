@@ -81,7 +81,7 @@ Route::controller(WebsiteController::class)->name('website.')->group(function ()
     Route::get('/candidates', 'candidates')->name('candidate');
     Route::get('/candidates/{candidate:username}', 'candidateDetails')->name('candidate.details');
     Route::get('/candidate/profile/details', 'candidateProfileDetails')->name('candidate.profile.details');
-    Route::get('/candidate/application/profile/details', 'candidateApplicationProfileDetails')->name('candidate.application.profile.details');
+    Route::get('/candidate/application/profile/details', 'candidateApplicationProfileDetails')->name('candidate.app.profile.details');
     Route::get('/candidates/download/cv/{resume}', 'candidateDownloadCv')->name('candidate.download.cv');
     Route::get('/employers', 'employees')->name('company');
     Route::get('/employer/{user:username}', 'employersDetails')->name('employe.details');
