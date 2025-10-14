@@ -311,7 +311,9 @@
                             <div class="job-image-wrapper-centered">
                                 <img src="{{ asset($job->image) }}" 
                                      alt="{{ $job->title }}" 
-                                     class="job-detail-image-centered">
+                                     class="job-detail-image-centered"
+                                     style="cursor: pointer;"
+                                     onclick="openImagePreview('{{ asset($job->image) }}', '{{ $job->title }}')">
                             </div>
                         </div>
                     @endif
@@ -637,6 +639,21 @@
         <!-- Add resume modal -->
         <x-website.candidate.add-resume-modal />
     </div>
+
+    <!-- Image Preview Modal -->
+    <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content bg-dark border-0">
+                <div class="modal-header border-0 bg-transparent text-white position-absolute w-100" style="z-index: 1050;">
+                    <div></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 bg-dark d-flex align-items-center justify-content-center" style="height: 100vh; width: 100vw;">
+                    <img id="previewImage" src="" alt="" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('css')
@@ -671,6 +688,24 @@
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             background: #fff;
+            position: relative;
+        }
+
+        .job-image-wrapper-centered:hover::after {
+            content: '🔍 Click to enlarge';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            text-align: center;
+            padding: 20px 10px 10px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
 
         .job-detail-image-centered {
@@ -679,12 +714,13 @@
             max-height: 600px;
             object-fit: contain;
             object-position: center;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             border-radius: 12px;
         }
 
         .job-detail-image-centered:hover {
             transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
 
         @media (max-width: 768px) {
@@ -716,6 +752,40 @@
         }
         /* Sticky Job Details Title Heading End */
 
+        /* Image Preview Modal Centering */
+        #imagePreviewModal .modal-body {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        #imagePreviewModal .modal-dialog {
+            margin: 0 !important;
+            max-width: none !important;
+            width: 100vw !important;
+            height: 100vh !important;
+        }
+
+        #imagePreviewModal .modal-content {
+            height: 100vh !important;
+            width: 100vw !important;
+            border-radius: 0 !important;
+        }
+
+        #previewImage {
+            max-height: 90vh !important;
+            max-width: 90vw !important;
+            object-fit: contain !important;
+            border-radius: 8px;
+        }
+
     </style>
 @endsection
 
@@ -740,6 +810,30 @@
             copyToClipboard(value);
             alert('Copyied to clipboard')
         }
+
+        function openImagePreview(imageSrc, imageTitle) {
+            $('#previewImage').attr('src', imageSrc);
+            $('#previewImage').attr('alt', imageTitle);
+            $('#imagePreviewModal').modal('show');
+        }
+
+        // Close modal when clicking on the image area (but not the image itself)
+        $(document).ready(function() {
+            $('#previewImage').click(function(e) {
+                e.stopPropagation();
+            });
+            
+            $('#imagePreviewModal .modal-body').click(function() {
+                $('#imagePreviewModal').modal('hide');
+            });
+
+            // ESC key to close modal
+            $(document).keydown(function(e) {
+                if (e.key === "Escape" && $('#imagePreviewModal').hasClass('show')) {
+                    $('#imagePreviewModal').modal('hide');
+                }
+            });
+        });
     </script>
     {{-- Leaflet  --}}
     <x-map.leaflet.map_scripts />
