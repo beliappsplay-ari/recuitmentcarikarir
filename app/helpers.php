@@ -1348,6 +1348,23 @@ if (! function_exists('currentCompany')) {
 }
 
 /**
+ * Get the current company ID (more efficient than currentCompany()->id)
+ */
+if (! function_exists('currentCompanyId')) {
+    function currentCompanyId()
+    {
+        // If admin is logged in, return null as admins don't have companies
+        if (isAdmin()) {
+            return null;
+        }
+        
+        // For regular users, return their company_id directly
+        $user = authUser();
+        return $user ? $user->company_id : null;
+    }
+}
+
+/**
  * Authenticate user
  */
 if (! function_exists('authUser')) {

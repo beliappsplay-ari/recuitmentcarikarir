@@ -52,10 +52,10 @@ class Messenger extends Model
         return $query->select('id','from','to','body','created_at')->where(function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('from', auth()->id());
-                $q->where('to', $user->company->user_id);
+                $q->where('to', $user->company->users()->where('role', 'company')->first()->id ?? null);
             })->orWhere(function ($q) use ($user) {
                     $q->where('to', auth()->id());
-                    $q->where('from', $user->company->user_id);
+                    $q->where('from', $user->company->users()->where('role', 'company')->first()->id ?? null);
                 });
         });
     }

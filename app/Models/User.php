@@ -8,6 +8,7 @@ use App\Models\ApplicationGroup;
 use App\Models\VerificationCode;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -24,7 +25,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'sex', 'marital_status', 'religion', 'nationality', 'permanent_address',
         'permanent_city', 'correspondence_address', 'correspondence_city', 'telephone_no',
         'employee_form_completed', 'employee_form_completed_at', 'documents_uploaded',
-        'uploaded_documents', 'ready_for_assignment', 'project_id', 'assignment_date', 'assigned_by_company_id'
+        'uploaded_documents', 'ready_for_assignment', 'project_id', 'assignment_date', 
+        'assigned_by_company_id', 'company_id'
     ];
 
 
@@ -107,9 +109,9 @@ class User extends Authenticatable implements MustVerifyEmail
         return asset($this->image);
     }
 
-    public function company(): HasOne
+    public function company(): BelongsTo
     {
-        return $this->hasOne(Company::class);
+        return $this->belongsTo(Company::class);
     }
 
     public function candidate(): HasOne
@@ -134,7 +136,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function companyId()
     {
-        return $this->company->id;
+        return $this->company_id;
     }
 
     public function candidateId()

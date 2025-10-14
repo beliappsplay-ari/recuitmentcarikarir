@@ -541,7 +541,7 @@ class CompanyController extends Controller
                 ->with('profession')
                 ->paginate(12)
                 ->withQueryString();
-            $categories = CompanyBookmarkCategory::where('company_id', auth()->user()->company->id)->get();
+            $categories = CompanyBookmarkCategory::where('company_id', currentCompanyId())->get();
 
             return view('frontend.pages.company.bookmark', compact('bookmarks', 'categories'));
         } catch (\Exception $e) {
@@ -722,7 +722,7 @@ class CompanyController extends Controller
                                    ->findOrFail($request->application_id);
             
             // Check if application belongs to company
-            if ($application->job->company_id != auth()->user()->company->id) {
+            if ($application->job->company_id != currentCompanyId()) {
                 return response()->json([
                     'success' => false,
                     'message' => __('unauthorized_action')
@@ -1046,9 +1046,9 @@ class CompanyController extends Controller
     public function bookmarkCategories(Request $request)
     {
         try {
-            $query = CompanyBookmarkCategory::where('company_id', auth()->user()->company->id);
+            $query = CompanyBookmarkCategory::where('company_id', currentCompanyId());
             $categories = $query->simplePaginate(12);
-            $dataCount = CompanyBookmarkCategory::where('company_id', auth()->user()->company->id)->count();
+            $dataCount = CompanyBookmarkCategory::where('company_id', currentCompanyId())->count();
 
             if ($request->ajax) {
                 return response()->json($query->get());
@@ -1073,7 +1073,7 @@ class CompanyController extends Controller
             $request->validate(['name' => 'required| min:2']);
 
             CompanyBookmarkCategory::create([
-                'company_id' => auth()->user()->company->id,
+                'company_id' => currentCompanyId(),
                 'name' => $request->name,
             ]);
 
@@ -1095,8 +1095,8 @@ class CompanyController extends Controller
     public function bookmarkCategoriesEdit(CompanyBookmarkCategory $category)
     {
         try {
-            $categories = CompanyBookmarkCategory::where('company_id', auth()->user()->company->id)->simplePaginate(12);
-            $dataCount = CompanyBookmarkCategory::where('company_id', auth()->user()->company->id)->count();
+            $categories = CompanyBookmarkCategory::where('company_id', currentCompanyId())->simplePaginate(12);
+            $dataCount = CompanyBookmarkCategory::where('company_id', currentCompanyId())->count();
 
             return view('frontend.pages.company.bookmark-category', compact('categories', 'dataCount', 'category'));
         } catch (\Exception $e) {

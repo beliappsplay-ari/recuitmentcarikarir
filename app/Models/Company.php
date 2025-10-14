@@ -126,11 +126,19 @@ class Company extends Model implements HasMedia
     }
 
     /**
-     * Get the company user
+     * Get the company users
      */
-    public function user(): BelongsTo
+    public function users(): HasMany
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(User::class, 'company_id');
+    }
+
+    /**
+     * Get the primary company user (for backward compatibility)
+     */
+    public function user(): HasOne
+    {
+        return $this->hasOne(User::class)->oldest();
     }
 
     /**

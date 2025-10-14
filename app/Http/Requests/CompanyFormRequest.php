@@ -24,11 +24,15 @@ class CompanyFormRequest extends FormRequest
      */
     public function rules()
     {
-        $userid = Company::findOrFail($this->company);
+        $company = Company::findOrFail($this->company);
         if ($this->method() == 'PUT') {
+            // Get the primary user of this company for email validation
+            $primaryUser = $company->users()->where('role', 'company')->first();
+            $primaryUserId = $primaryUser ? $primaryUser->id : null;
+            
             return [
                 'name' => 'required',
-                'email' => 'email|unique:users,email,'.$userid->user_id,
+                'email' => 'email|unique:users,email,'.$primaryUserId,
                 'password' => 'nullable|max:35|min:8',
                 'image' => ['nullable', 'image', 'max:1024'],
                 'logo' => ['nullable', 'image', 'max:1024'],

@@ -14,8 +14,15 @@ class CompanyDetailsService
      */
     public function execute($user): array
     {
+        // Get company directly from user relationship
+        $company = $user->company;
+        
+        if (!$company) {
+            throw new \Exception('User does not belong to any company');
+        }
+        
         $companyDetails = Company::with('organization', 'industry', 'team_size:id,name')
-            ->where('user_id', $user->id)
+            ->where('id', $company->id)
             ->withCount([
                 'jobs as activejobs' => function ($q) {
                     $q->where('status', true);

@@ -56,7 +56,7 @@ class JobController extends Controller
             $job_categories = JobCategory::all()->sortBy('name');
             $experiences = Experience::all();
             $job_types = JobType::all();
-            $companies = Company::with('user:id,name')->get(['id', 'user_id']);
+            $companies = Company::with('users:id,name,company_id')->get(['id', 'name']);
             $edited_jobs = Job::edited()->count();
 
             return view('backend.Job.index', [
