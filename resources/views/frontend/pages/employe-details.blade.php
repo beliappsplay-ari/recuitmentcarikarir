@@ -292,7 +292,7 @@
                                     </div>
                                     <div class="iconbox-content">
                                         <div class="job-mini-title"><a
-                                                href="{{ route('website.job.details', $job->slug) }}">{{ $job->company->user->name }}</a>
+                                                href="{{ route('website.job.details', $job->slug) }}">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</a>
                                             @if ($job->featured)
                                                 <span
                                                     class="badge rounded-pill bg-danger-50 text-danger-500">{{ __('featured') }}</span>

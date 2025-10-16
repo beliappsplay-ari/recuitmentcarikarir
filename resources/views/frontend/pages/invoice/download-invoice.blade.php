@@ -285,7 +285,7 @@
 
                     <p style="margin-bottom: 15px;">
                         @if ($company_info->name)
-                            {{ $transaction->company->user->name }} <br>
+                            {{ $transaction->company->name }} <br>
                         @endif
                         @if ($company_info->contactInfo->address)
                             {{ $transaction->company->user->contactInfo->address }} <br>

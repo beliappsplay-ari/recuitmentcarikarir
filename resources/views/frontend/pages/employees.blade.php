@@ -197,7 +197,7 @@
                                                     <div class="iconbox-content">
                                                         <div class="">
                                                             <span
-                                                                class="tw-text-[#191F33] tw-text-lg tw-font-medium  tw-inline-block">{{ $company->user->name }}</span>
+                                                                class="tw-text-[#191F33] tw-text-lg tw-font-medium  tw-inline-block">{{ $company->name }}</span>
                                                         </div>
                                                         @isset($company->country)
                                                             <span class="loacton text-gray-400 ">
@@ -256,7 +256,7 @@
                                             <div class="iconbox-content">
                                                 <div class="post-info2">
                                                     <div class="post-main-title"> <a
-                                                            href="{{ route('website.employe.details', $company->user->username) }}">{{ $company->user->name }}</a>
+                                                            href="{{ route('website.employe.details', $company->user->username) }}">{{ $company->name }}</a>
                                                     </div>
                                                     <div class="body-font-4 text-gray-600 pt-2">
                                                         <span class="info-tools">

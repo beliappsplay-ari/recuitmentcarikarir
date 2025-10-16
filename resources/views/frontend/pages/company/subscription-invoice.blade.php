@@ -135,7 +135,7 @@
             <div class="invoiced-to">
                 <h4>Invoiced To</h4>
                 <p>
-                    {{ $transaction->company->user->name }} <br />
+                    {{ $transaction->company->name }} <br />
 
                     {{ $transaction->company->user->contactInfo->address }}
 

@@ -49,7 +49,7 @@
                                         {{ __('company') }}
                                     </label>
                                     <select class="form-control" id="company" disabled>
-                                        <option> {{ $job->company->user->name }}</option>
+                                        <option> {{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4">
@@ -252,7 +252,7 @@
                                         {{ __('company') }}
                                     </label>
                                     <select class="form-control" id="company" disabled>
-                                        <option> {{ $parent_job->company->user->name }}</option>
+                                        <option> {{ $parent_job->company_name ?? ($parent_job->company ? $parent_job->company->name : 'Unknown Company') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4">

@@ -163,7 +163,7 @@
                                                             <h2>{{ $job->title }}</h2>
                                                             <p>
 
-                                                                <span>{{ $job->company && $job->company->user ? $job->company->user->name : $job->company_name }}</span>
+                                                                <span>{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</span>
                                                                 <span>·</span>
                                                                 <span>{{ $job->job_type->name ?? '' }}</span>
                                                                 @if ($job->is_remote)
@@ -391,7 +391,7 @@
                                 <option value=""> {{ __('select') }} {{ __('company') }}</option>
                                 @foreach ($companies as $company)
                                     <option {{ $company->id == old('company') ? 'selected' : '' }}
-                                        value="{{ $company->id }}"> {{ $company->user->name ?? '' }}</option>
+                                        value="{{ $company->id }}"> {{ $company->name ?? 'Unknown Company' }}</option>
                                 @endforeach
                             </select>
                         </div>

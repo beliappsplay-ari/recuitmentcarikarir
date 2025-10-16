@@ -30,8 +30,8 @@
     "description" : "{!! $job->description !!}",
     "identifier": {
         "@type": "PropertyValue",
-        "name": "{{ optional(optional($job->company)->user)->name }}",
-        "value": "{{ optional(optional($job->company)->user)->id }}"
+        "name": "{{ $job->company_name ?? ($job->company ? $job->company->name : 'JobPilot') }}",
+        "value": "{{ $job->company ? $job->company->id : '' }}"
     },
     "datePosted" : "{{ $job->created_at }}",
     @if (!empty($job->deadline))
@@ -45,7 +45,7 @@
     @endif
     "hiringOrganization" : {
         "@type" : "Organization",
-        "name" : "{{ $job->company ? $job->company->user->name : 'JobPilot' }}",
+        "name" : "{{ $job->company_name ?? ($job->company ? $job->company->name : 'JobPilot') }}",
         "sameAs" : "https://www.google.com",
         "logo" : "{{ $job->company ? $job->company->logo_url : '' }}"
     },
@@ -153,7 +153,7 @@
 
                                                 @if ($job->company)
                                                     <p class="tw-mb-0 tw-whitespace-nowrap tw-text-lg tw-text-[#474C54]">at
-                                                        <span>{{ $job->company->user->name }}</span>
+                                                        <span>{{ $job->company_name ?? $job->company->name }}</span>
                                                     </p>
                                                 @else
                                                     <p class="tw-mb-0 tw-whitespace-nowrap tw-text-lg tw-text-[#474C54]">at

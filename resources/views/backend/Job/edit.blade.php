@@ -50,7 +50,7 @@
                                                 <option value=""> {{ __('Select One') }}</option>
                                                 @foreach ($companies as $company)
                                                     <option {{ $job->company_id == $company->id ? 'selected' : '' }}
-                                                        value="{{ $company->id }}"> {{ $company->user->name }}
+                                                        value="{{ $company->id }}"> {{ $company->name }}
                                                     </option>
                                                 @endforeach
                                             </select>

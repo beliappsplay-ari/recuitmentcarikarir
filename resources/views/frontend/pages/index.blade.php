@@ -226,7 +226,7 @@
                                                             <img src="{{ asset($job->image) }}" alt="{{ $job->title }}">
                                                             <div class="featured-job-overlay">
                                                                 <h5 class="featured-job-title">{{ $job->title }}</h5>
-                                                                <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                                                <p class="featured-job-company">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</p>
                                                                 <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
                                                                     {{ __('View Details') }}
                                                                 </a>
@@ -235,7 +235,7 @@
                                                     @else
                                                         <div class="featured-job-no-image">
                                                             <h5 class="featured-job-title">{{ $job->title }}</h5>
-                                                            <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
+                                                            <p class="featured-job-company">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</p>
                                                             <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
                                                                 {{ __('View Details') }}
                                                             </a>
@@ -270,19 +270,19 @@
                                 @if($job->image)
                                     <div class="featured-job-image">
                                         <img src="{{ asset($job->image) }}" alt="{{ $job->title }}">
-                                        <div class="featured-job-overlay">
-                                            <h5 class="featured-job-title">{{ $job->title }}</h5>
-                                            <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
-                                            <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                            <div class="featured-job-overlay">
+                                                <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                                <p class="featured-job-company">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</p>
+                                                <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
                                                 {{ __('View Details') }}
                                             </a>
                                         </div>
                                     </div>
                                 @else
-                                    <div class="featured-job-no-image">
-                                        <h5 class="featured-job-title">{{ $job->title }}</h5>
-                                        <p class="featured-job-company">{{ $job->company->user->name ?? 'Unknown Company' }}</p>
-                                        <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
+                                        <div class="featured-job-no-image">
+                                            <h5 class="featured-job-title">{{ $job->title }}</h5>
+                                            <p class="featured-job-company">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</p>
+                                            <a href="{{ route('website.job.details', $job->slug) }}" class="btn btn-primary btn-sm">
                                             {{ __('View Details') }}
                                         </a>
                                     </div>

@@ -27,7 +27,7 @@
                                             <div>
                                                 <h2>{{ $job->title }}</h2>
                                                 <p>
-                                                    <span>{{ $job->company ? $job->company->user->name : '' }}</span>
+                                                    <span>{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</span>
                                                     <span>·</span>
                                                     <span>{{ $job->job_type->name }}</span>
                                                     @if ($job->is_remote)

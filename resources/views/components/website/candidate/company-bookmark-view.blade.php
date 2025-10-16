@@ -9,7 +9,7 @@
                     <div class="iconbox-content !tw-m-0">
                         <div class="post-info2">
                             <div class="post-main-title">
-                                <a href="">{{ $company->user->name }}
+                                <a href="">{{ $company->name }}
                                 </a>
                             </div>
                             <span class="loacton text-gray-400 ">

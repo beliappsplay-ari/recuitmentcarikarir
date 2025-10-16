@@ -138,7 +138,7 @@
                                                                 <div class="post-main-title">
                                                                     <a
                                                                         href="{{ route('website.job.details', $job->slug) }}">
-                                                                        {{ $job->company->user->name }}
+                                                                        {{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}
                                                                     </a>
                                                                     <span
                                                                         class="badge rounded-pill bg-primary-50 text-primary-500">

@@ -42,7 +42,7 @@
                                                                         <div class="tw-flex tw-flex-col lg:tw-flex-row tw-gap-2 tw-items-start lg:tw-items-center">
                                                                             <a class="tw-text-[#18191C] tw-text-base tw-font-medium"
                                                                                 href="{{ route('website.job.details', $job->slug) }}">
-                                                                                {{ $job->company->user->name }}
+                                                                                {{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}
                                                                             </a>
                                                                             <span
                                                                                 class="tw-py-1 tw-inline-flex tw-px-3 tw-text-sm rounded-pill bg-primary-50 text-primary-500">

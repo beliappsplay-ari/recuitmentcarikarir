@@ -80,7 +80,7 @@
                                                 <td>
                                                     <strong>{{ $job->title }}</strong>
                                                 </td>
-                                                <td>{{ $job->company->user->name ?? 'N/A' }}</td>
+                                                <td>{{ $job->company_name ?? ($job->company ? $job->company->name : 'N/A') }}</td>
                                                 <td>
                                                     <span class="badge badge-info">{{ $job->applied_jobs_count ?? 0 }}</span>
                                                 </td>

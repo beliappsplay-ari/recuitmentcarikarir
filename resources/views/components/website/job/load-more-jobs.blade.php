@@ -52,7 +52,7 @@
                                     <div class="tw-mb-1 tw-inline-flex">
                                         @if ($job->company)
                                             <span
-                                                class="tw-text-base tw-font-medium tw-text-[#18191C] tw-card-title">{{ $job->company->user->name ?? '' }}</span>
+                                                class="tw-text-base tw-font-medium tw-text-[#18191C] tw-card-title">{{ $job->company_name ?? ($job->company ? $job->company->name : 'Unknown Company') }}</span>
                                         @else
                                             <span class="tw-text-base tw-font-medium tw-text-[#18191C] tw-card-title">
                                                 {{ $job->company_name ?? '' }}</span>

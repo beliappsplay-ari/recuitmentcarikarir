@@ -183,7 +183,7 @@
                     <h4>Company Information:</h4>
                 </div>
                 <div>
-                    <p>{{ $transaction->company->user->name ?? '' }}</p>
+                    <p>{{ $transaction->company->name ?? '' }}</p>
                     <p>{{ $transaction->company->user->email ?? '' }}</p>
                     <p>{{ $transaction->company->user->contactInfo->address ?? '' }}</p>
                 </div>
