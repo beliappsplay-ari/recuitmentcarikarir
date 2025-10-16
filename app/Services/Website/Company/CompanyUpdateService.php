@@ -94,6 +94,7 @@ class CompanyUpdateService
 
             // Handle image upload  
             $updateData = [
+                'company_name' => currentCompany()->name,
                 'category_id' => $job_category_id,
                 'role_id' => $job_role_id,
                 'education_id' => $request->education,
@@ -148,6 +149,7 @@ class CompanyUpdateService
                 }
 
                 $edited_exist->update([
+                    'company_name' => currentCompany()->name,
                     'category_id' => $job_category_id,
                     'role_id' => $job_role_id,
                     'education_id' => $request->education,
@@ -173,6 +175,7 @@ class CompanyUpdateService
             } else {
                 $main_job = Job::create([
                     'title' => $request->title,
+                    'company_name' => currentCompany()->name,
                     'category_id' => $job_category_id,
                     'role_id' => $job_role_id,
                     'education_id' => $request->education,

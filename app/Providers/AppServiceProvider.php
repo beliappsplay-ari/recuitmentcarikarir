@@ -4,8 +4,12 @@ namespace App\Providers;
 
 use App\Http\Traits\GetMenuTrait;
 use App\Models\Cms;
+use App\Models\Company;
 use App\Models\Cookies;
+use App\Models\Job;
 use App\Models\WebsiteSetting;
+use App\Observers\CompanyObserver;
+use App\Observers\JobObserver;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
@@ -36,6 +40,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Register Model Observers
+        Job::observe(JobObserver::class);
+        Company::observe(CompanyObserver::class);
+        
         // if($this->app->environment('production')) {
             // \URL::forceScheme('https');
         // }

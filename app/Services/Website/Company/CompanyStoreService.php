@@ -120,6 +120,7 @@ class CompanyStoreService
             'title' => $request->title,
             'image' => $imagePath,
             'company_id' => currentCompany()->id,
+            'company_name' => currentCompany()->name,
             'category_id' => $job_category_id,
             'role_id' => $job_role_id,
             'education_id' => $request->education,
