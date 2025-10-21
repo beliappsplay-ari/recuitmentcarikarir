@@ -387,7 +387,7 @@ function downloadCv(resumeId) {
 
 function showCandidateProfileModal(username) {
     $.ajax({
-        url: "{{ route('website.candidate.application.profile.details') }}",
+        url: "{{ route('website.candidate.app.profile.details') }}",
         type: "GET",
         data: { username: username },
         success: function(response) {
