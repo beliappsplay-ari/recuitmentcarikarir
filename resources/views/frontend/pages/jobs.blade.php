@@ -201,6 +201,54 @@
         .feature-job .slick-dots {
             display: none !important;
         }
+
+        /* Job Card Image Styling */
+        .job-card-image {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .job-card-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .job-card-image.loaded {
+            background-color: transparent;
+        }
+
+        /* Adjust card height when image is present */
+        .tw-card:has(.job-card-image) {
+            min-height: 280px;
+        }
+
+        /* Image overlay effect for better text readability */
+        .job-image-overlay {
+            position: relative;
+        }
+
+        .job-image-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 60%, rgba(0, 0, 0, 0.1));
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .job-card-image {
+                height: 120px;
+            }
+            
+            .tw-card:has(.job-card-image) {
+                min-height: 240px;
+            }
+        }
     </style>
 @endsection
 

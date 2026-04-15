@@ -187,8 +187,8 @@
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <select name="Sex" id="Sex" class="form-control">
                                         <option value="">Select Gender</option>
-                                        <option value="Male" {{ old('Sex', $user->sex ?? (isset($data['result']['Sex']) && $data['result']['Sex'] == 'Male' ? 'selected' : '')) == 'Male' ? 'selected' : '' }}>Male</option>
-                                        <option value="Female" {{ old('Sex', $user->sex ?? (isset($data['result']['Sex']) && $data['result']['Sex'] == 'Female' ? 'selected' : '')) == 'Female' ? 'selected' : '' }}>Female</option>
+                                        <option value="male" {{ old('Sex', $user->sex ?? (isset($data['result']['personalData']['sex']) ? $data['result']['personalData']['sex'] : '')) == 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="female" {{ old('Sex', $user->sex ?? (isset($data['result']['personalData']['sex']) ? $data['result']['personalData']['sex'] : '')) == 'female' ? 'selected' : '' }}>Female</option>
                                     </select>
                                 </div>
                                 <div class="col-lg-6 mb-3">
@@ -257,6 +257,156 @@
                                         value="{{ old('TelephoneNo', $user->telephone_no ?? (isset($data['result']['TelephoneNo']) ? $data['result']['TelephoneNo'] : '')) }}"
                                         id="TelephoneNo"
                                         placeholder="" class="" />
+                                </div>
+                                
+                                <!-- Additional Details Section -->
+                                <div class="col-12 mt-4 mb-3">
+                                    <h5 class="f-size-16 text-gray-900 rt-mb-16 border-bottom pb-2">Additional Details</h5>
+                                </div>
+                                
+                                <!-- First Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="First Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="first_name"
+                                        value="{{ old('first_name', explode(' ', $user->name)[0] ?? (isset($data['result']['personalData']['first_name']) ? $data['result']['personalData']['first_name'] : '')) }}"
+                                        id="first_name"
+                                        placeholder="Enter first name" class="" />
+                                </div>
+                                
+                                <!-- Last Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Last Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="last_name"
+                                        value="{{ old('last_name', implode(' ', array_slice(explode(' ', $user->name), 1)) ?? (isset($data['result']['personalData']['last_name']) ? $data['result']['personalData']['last_name'] : '')) }}"
+                                        id="last_name"
+                                        placeholder="Enter last name" class="" />
+                                </div>
+                                
+                                <!-- Mother's Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Mother's Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="mother_name"
+                                        value="{{ old('mother_name', isset($data['result']['additionalDetails']['mother_name']) ? $data['result']['additionalDetails']['mother_name'] : '') }}"
+                                        id="mother_name"
+                                        placeholder="Enter mother's name" class="" />
+                                </div>
+                                
+                                <!-- Blood Type -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Blood Type"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <select name="blood" id="blood" class="form-control">
+                                        <option value="">Select Blood Type</option>
+                                        <option value="A" {{ old('blood', isset($data['result']['additionalDetails']['blood']) ? $data['result']['additionalDetails']['blood'] : '') == 'A' ? 'selected' : '' }}>A</option>
+                                        <option value="B" {{ old('blood', isset($data['result']['additionalDetails']['blood']) ? $data['result']['additionalDetails']['blood'] : '') == 'B' ? 'selected' : '' }}>B</option>
+                                        <option value="AB" {{ old('blood', isset($data['result']['additionalDetails']['blood']) ? $data['result']['additionalDetails']['blood'] : '') == 'AB' ? 'selected' : '' }}>AB</option>
+                                        <option value="O" {{ old('blood', isset($data['result']['additionalDetails']['blood']) ? $data['result']['additionalDetails']['blood'] : '') == 'O' ? 'selected' : '' }}>O</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Weight -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Weight (kg)"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="weight"
+                                        value="{{ old('weight', isset($data['result']['additionalDetails']['weight']) ? $data['result']['additionalDetails']['weight'] : '') }}"
+                                        id="weight"
+                                        placeholder="Enter weight in kg" class="" />
+                                </div>
+                                
+                                <!-- Height -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Height (cm)"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="height"
+                                        value="{{ old('height', isset($data['result']['additionalDetails']['height']) ? $data['result']['additionalDetails']['height'] : '') }}"
+                                        id="height"
+                                        placeholder="Enter height in cm" class="" />
+                                </div>
+                                
+                                <!-- Ethnic -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Ethnic"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="ethnic"
+                                        value="{{ old('ethnic', isset($data['result']['additionalDetails']['ethnic']) ? $data['result']['additionalDetails']['ethnic'] : '') }}"
+                                        id="ethnic"
+                                        placeholder="Enter ethnic" class="" />
+                                </div>
+                                
+                                <!-- Passport -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Passport Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="passport"
+                                        value="{{ old('passport', isset($data['result']['personalData']['passport']) ? $data['result']['personalData']['passport'] : '') }}"
+                                        id="passport"
+                                        placeholder="Enter passport number" class="" />
+                                </div>
+                                
+                                <!-- Tax Number -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Tax Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="tax"
+                                        value="{{ old('tax', isset($data['result']['personalData']['tax']) ? $data['result']['personalData']['tax'] : '') }}"
+                                        id="tax"
+                                        placeholder="Enter tax number" class="" />
+                                </div>
+                                
+                                <!-- Bank Information Section -->
+                                <div class="col-12 mt-4 mb-3">
+                                    <h5 class="f-size-16 text-gray-900 rt-mb-16 border-bottom pb-2">Bank Information</h5>
+                                </div>
+                                
+                                <!-- Bank Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Bank Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_name"
+                                        value="{{ old('bank_name', isset($data['result']['bank']['bank_name']) ? $data['result']['bank']['bank_name'] : '') }}"
+                                        id="bank_name"
+                                        placeholder="Enter bank name" class="" />
+                                </div>
+                                
+                                <!-- Bank Account Number -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Account Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_account"
+                                        value="{{ old('bank_account', isset($data['result']['bank']['bank_account']) ? $data['result']['bank']['bank_account'] : '') }}"
+                                        id="bank_account"
+                                        placeholder="Enter account number" class="" />
+                                </div>
+                                
+                                <!-- Account Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Account Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="account_name"
+                                        value="{{ old('account_name', isset($data['result']['bank']['account_name']) ? $data['result']['bank']['account_name'] : '') }}"
+                                        id="account_name"
+                                        placeholder="Enter account name" class="" />
+                                </div>
+                                
+                                <!-- Bank Code -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Bank Code"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_code"
+                                        value="{{ old('bank_code', isset($data['result']['bank']['bank_code']) ? $data['result']['bank']['bank_code'] : '') }}"
+                                        id="bank_code"
+                                        placeholder="Enter bank code" class="" />
+                                </div>
+                                
+                                <!-- Bank Address -->
+                                <div class="col-lg-12 mb-3">
+                                    <x-forms.label :required="false" name="Bank Address"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <textarea name="bank_address" id="bank_address" rows="3" class="form-control" placeholder="Enter bank address">{{ old('bank_address', isset($data['result']['bank']['bank_address']) ? $data['result']['bank']['bank_address'] : '') }}</textarea>
                                 </div>
                                 
                                 <!-- Clear float and add separation -->

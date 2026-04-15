@@ -84,6 +84,18 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('company.job.create.image') }}" class="{{ linkActive('company.job.create.image') }}">
+                    <span class="button-content-wrapper tw-items-center">
+                        <span class="button-icon align-icon-left tw-flex tw-items-center">
+                            <i class="ph-image"></i>
+                        </span>
+                        <span class="button-text">
+                            {{ __('Post Job (Image)') }}
+                        </span>
+                    </span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('company.bookmark') }}"
                     class="{{ request()->routeIs('company.bookmark') || request()->routeIs('company.bookmark.category.index') ? 'active' : '' }} ">
                     <span class="button-content-wrapper tw-items-center">

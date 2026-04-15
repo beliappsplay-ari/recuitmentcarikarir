@@ -165,20 +165,57 @@ class CandidateController extends Controller
 
         $empno = $user->empno;
         if (!empty($empno)) {
-            $client = new Client();
-            $response = $client->request('POST', env('API_URL').'employee/get', [
-                'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
-                'form_params' => [
-                    'empno' => $empno
-                ]
-            ]);
-            $statusCode = $response->getStatusCode();
-            $body = $response->getBody()->getContents();
-
-            $data = json_decode($body, true);
-            
-            // Add uploaded documents info
+            // Get data from local database instead of API
             $uploadedDocuments = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+            
+            // Build data array from user model fields
+            $data = [
+                'success' => true,
+                'message' => 'Employee data loaded from database',
+                'result' => [
+                    'empno' => $user->empno,
+                    'employee_basic' => [
+                        'empno' => $user->empno,
+                        'image' => $uploadedDocuments['photo_file'] ?? null,
+                        'project' => $user->project ? $user->project->name : null,
+                    ],
+                    'personalData' => [
+                        'first_name' => $user->first_name,
+                        'last_name' => $user->last_name,
+                        'birthday' => $user->date_of_birth,
+                        'birthday_place' => $user->place_of_birth,
+                        'sex' => $user->sex,
+                        'religion' => $user->religion,
+                        'marital_status' => $user->marital_status,
+                        'nationality' => $user->nationality,
+                        'permanent_address' => $user->permanent_address,
+                        'permanent_city' => $user->permanent_city,
+                        'correspondence_address' => $user->correspondence_address,
+                        'correspondence_city' => $user->correspondence_city,
+                        'handphone' => $user->telephone_no,
+                        'ktp' => $user->ktp,
+                        'passport' => $user->passport,
+                        'npwp' => $user->npwp_no,
+                        'jamsostek' => $user->jamsostek_no,
+                        'tax' => $user->tax,
+                        'email' => $user->email,
+                    ],
+                    'additionalDetails' => [
+                        'mother_name' => $user->mother_name,
+                        'blood' => $user->blood,
+                        'weight' => $user->weight,
+                        'height' => $user->height,
+                        'ethnic' => $user->ethnic,
+                    ],
+                    'bank' => [
+                        'bank_name' => $user->bank_name,
+                        'bank_address' => $user->bank_address,
+                        'bank_account' => $user->bank_account,
+                        'account_name' => $user->account_name,
+                        'bank_code' => $user->bank_code,
+                    ]
+                ]
+            ];
             
             return view('frontend.pages.candidate.employeedetails',compact('user'), [
                 'data' => $data,
@@ -271,6 +308,8 @@ class CandidateController extends Controller
             'empno' => $request->empno,
             'name' => $user->name,
             'email' => $user->email,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'ktp' => $request->ktp,
             'npwp_no' => $request->NPWPNo,
             'jamsostek_no' => $request->JamsostekNo,
@@ -285,39 +324,26 @@ class CandidateController extends Controller
             'correspondence_address' => $request->CorrespondenceAddress,
             'correspondence_city' => $request->CorrespondenceCity,
             'telephone_no' => $request->TelephoneNo,
+            'mother_name' => $request->mother_name,
+            'blood' => $request->blood,
+            'weight' => $request->weight,
+            'height' => $request->height,
+            'ethnic' => $request->ethnic,
+            'passport' => $request->passport,
+            'tax' => $request->tax,
+            'bank_name' => $request->bank_name,
+            'bank_address' => $request->bank_address,
+            'bank_account' => $request->bank_account,
+            'account_name' => $request->account_name,
+            'bank_code' => $request->bank_code,
             'employee_form_completed' => true,
             'employee_form_completed_at' => now(),
             'documents_uploaded' => true,
             'uploaded_documents' => json_encode($uploadedFiles),
             'ready_for_assignment' => true,
         ]);
-        
-        // Send to external API
-        $client = new Client();
-        $response = $client->request('POST', env('API_URL').'employee/create', [
-            'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
-            'form_params' => [
-                'empno' => $request->empno,
-                'fullname' => $user->name,
-                'email' => $user->email,
-                'ktp' => $request->ktp,
-                'NPWPNo' => $request->NPWPNo,
-                'JamsostekNo' => $request->JamsostekNo,
-                'dateOfBirth' => $request->dateOfBirth,
-                'PlaceOfBirth' => $request->PlaceOfBirth,
-                'Sex' => $request->Sex,
-                'MaritalStatus' => $request->MaritalStatus,
-                'Religion' => $request->Religion,
-                'Nationality' => $request->Nationality,
-                'PermanentAddress' => $request->PermanentAddress,
-                'PermanentCity' => $request->PermanentCity,
-                'CorrespondenceAddress' => $request->CorrespondenceAddress,
-                'CorrespondenceCity' => $request->CorrespondenceCity,
-                'TelephoneNo' => $request->TelephoneNo
-            ],
-        ]);
 
-        return redirect()->route('candidate.employeedetails')->with('success', 'Employee form and documents submitted successfully! Please wait for company review.');
+        return redirect()->route('candidate.employeedetails')->with('success', 'Employee form and documents submitted successfully! Please wait for company assignment.');
     }
     public function employeedetailsupdate(Request $request)
     {
@@ -357,6 +383,8 @@ class CandidateController extends Controller
 
         // Update user with new data and documents
         $user->update([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'ktp' => $request->ktp,
             'npwp_no' => $request->NPWPNo,
             'jamsostek_no' => $request->JamsostekNo,
@@ -371,6 +399,18 @@ class CandidateController extends Controller
             'correspondence_address' => $request->CorrespondenceAddress,
             'correspondence_city' => $request->CorrespondenceCity,
             'telephone_no' => $request->TelephoneNo,
+            'mother_name' => $request->mother_name,
+            'blood' => $request->blood,
+            'weight' => $request->weight,
+            'height' => $request->height,
+            'ethnic' => $request->ethnic,
+            'passport' => $request->passport,
+            'tax' => $request->tax,
+            'bank_name' => $request->bank_name,
+            'bank_address' => $request->bank_address,
+            'bank_account' => $request->bank_account,
+            'account_name' => $request->account_name,
+            'bank_code' => $request->bank_code,
             'uploaded_documents' => json_encode($uploadedFiles),
         ]);
 
@@ -379,23 +419,45 @@ class CandidateController extends Controller
         $response = $client->request('POST', env('API_URL').'employee/update', [
             'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
             'form_params' => [
+                // Employee basic fields
                 'empno' => $user->empno,
-                'fullname' => $user->name,
-                'email' => $user->email,
+                'image' => $uploadedFiles['photo_file'] ?? null,
+                'project' => $request->project ?? null,
+                
+                // Personal data fields
+                'first_name' => $request->first_name ?? $user->name,
+                'last_name' => $request->last_name ?? '',
+                'birthday' => $request->dateOfBirth,
+                'birthday_place' => $request->PlaceOfBirth,
+                'sex' => $request->Sex ? strtolower($request->Sex) : null,
+                'religion' => $request->Religion,
+                'marital_status' => $request->MaritalStatus,
+                'nationality' => $request->Nationality,
+                'permanent_address' => $request->PermanentAddress,
+                'permanent_city' => $request->PermanentCity,
+                'correspondence_address' => $request->CorrespondenceAddress,
+                'correspondence_city' => $request->CorrespondenceCity,
+                'handphone' => $request->TelephoneNo,
                 'ktp' => $request->ktp,
-                'NPWPNo' => $request->NPWPNo,
-                'JamsostekNo' => $request->JamsostekNo,
-                'dateOfBirth' => $request->dateOfBirth,
-                'PlaceOfBirth' => $request->PlaceOfBirth,
-                'Sex' => $request->Sex,
-                'MaritalStatus' => $request->MaritalStatus,
-                'Religion' => $request->Religion,
-                'Nationality' => $request->Nationality,
-                'PermanentAddress' => $request->PermanentAddress,
-                'PermanentCity' => $request->PermanentCity,
-                'CorrespondenceAddress' => $request->CorrespondenceAddress,
-                'CorrespondenceCity' => $request->CorrespondenceCity,
-                'TelephoneNo' => $request->TelephoneNo
+                'passport' => $request->passport ?? '',
+                'npwp' => $request->NPWPNo,
+                'jamsostek' => $request->JamsostekNo,
+                'tax' => $request->tax ?? '',
+                'email' => $user->email,
+                
+                // Additional details fields
+                'mother_name' => $request->mother_name ?? '',
+                'blood' => $request->blood ?? '',
+                'weight' => $request->weight ?? '',
+                'height' => $request->height ?? '',
+                'ethnic' => $request->ethnic ?? '',
+                
+                // Bank fields
+                'bank_name' => $request->bank_name ?? '',
+                'bank_address' => $request->bank_address ?? '',
+                'bank_account' => $request->bank_account ?? '',
+                'account_name' => $request->account_name ?? '',
+                'bank_code' => $request->bank_code ?? '',
             ],
         ]);
 

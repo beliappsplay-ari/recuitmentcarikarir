@@ -21,9 +21,11 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $fillable = [
         'name', 'email', 'password', 'username', 'role', 'image', 'email_verified_at',
-        'empno', 'ktp', 'npwp_no', 'jamsostek_no', 'date_of_birth', 'place_of_birth',
+        'empno', 'first_name', 'last_name', 'ktp', 'npwp_no', 'jamsostek_no', 'date_of_birth', 'place_of_birth',
         'sex', 'marital_status', 'religion', 'nationality', 'permanent_address',
         'permanent_city', 'correspondence_address', 'correspondence_city', 'telephone_no',
+        'mother_name', 'blood', 'weight', 'height', 'ethnic', 'passport', 'tax',
+        'bank_name', 'bank_address', 'bank_account', 'account_name', 'bank_code',
         'employee_form_completed', 'employee_form_completed_at', 'documents_uploaded',
         'uploaded_documents', 'ready_for_assignment', 'project_id', 'assignment_date', 
         'assigned_by_company_id', 'company_id'
@@ -122,6 +124,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function contactInfo(): HasOne
     {
         return $this->hasOne(ContactInfo::class, 'user_id');
+    }
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class, 'project_id');
     }
 
     public function socialInfo(): HasMany

@@ -41,6 +41,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Modules\Currency\Entities\Currency;
 use Modules\Location\Entities\Country;
+use GuzzleHttp\Client;
 use PDF;
 
 class CompanyController extends Controller
@@ -407,6 +408,104 @@ class CompanyController extends Controller
     }
 
     /**
+     * Company create job image only
+     */
+    public function createJobImage()
+    {
+        try {
+            return view('frontend.pages.company.postjob-image');
+        } catch (\Exception $e) {
+            flashError('An error occurred: ' . $e->getMessage());
+
+            return back();
+        }
+    }
+
+    /**
+     * Company store job image only
+     */
+    public function storeJobImage(Request $request)
+    {
+        try {
+            // Validate only image
+            $request->validate([
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+            ]);
+
+            // Handle image upload
+            $imagePath = null;
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+                $imagePath = 'uploads/jobs/' . $imageName;
+                
+                // Create directory if it doesn't exist
+                $uploadPath = public_path('uploads/jobs');
+                if (!file_exists($uploadPath)) {
+                    mkdir($uploadPath, 0755, true);
+                }
+                
+                $image->move($uploadPath, $imageName);
+            }
+
+            // Get default IDs to ensure database constraints are met
+            $defaultCategory = \App\Models\JobCategory::first();
+            $defaultRole = \App\Models\JobRole::first();
+            $defaultEducation = \App\Models\Education::first();
+            $defaultExperience = \App\Models\Experience::first();
+            $defaultJobType = \App\Models\JobType::first();
+            $defaultSalaryType = \App\Models\SalaryType::first();
+
+            // Create job with minimal data
+            $jobCreated = Job::create([
+                'title' => 'Job Opportunity',
+                'image' => $imagePath,
+                'company_id' => currentCompany()->id,
+                'company_name' => currentCompany()->name,
+                'category_id' => $defaultCategory ? $defaultCategory->id : 1,
+                'role_id' => $defaultRole ? $defaultRole->id : 1,
+                'education_id' => $defaultEducation ? $defaultEducation->id : null,
+                'experience_id' => $defaultExperience ? $defaultExperience->id : null,
+                'job_type_id' => $defaultJobType ? $defaultJobType->id : null,
+                'salary_type_id' => $defaultSalaryType ? $defaultSalaryType->id : 1,
+                'salary_mode' => 'range',
+                'min_salary' => 50,
+                'max_salary' => 100,
+                'vacancies' => 1,
+                'deadline' => now()->addDays(setting('job_deadline_expiration_limit')),
+                'apply_on' => 'app',
+                'description' => 'Job description will be updated soon.',
+                'status' => setting('job_auto_approved') ? 'active' : 'pending',
+            ]);
+
+            // Update location data (country, address) - this is crucial for job filtering
+            updateMap($jobCreated);
+            
+            // If updateMap didn't set country (no session location), set default country from settings
+            if (empty($jobCreated->country)) {
+                $setting = loadSetting();
+                if ($setting->app_country_type == 'single_base' && $setting->app_country) {
+                    $country = Country::find($setting->app_country);
+                    if ($country) {
+                        $jobCreated->update([
+                            'country' => $country->name,
+                            'address' => \Illuminate\Support\Str::slug($country->name),
+                        ]);
+                    }
+                }
+            }
+
+            flashSuccess(__('job_created_successfully'));
+
+            return redirect()->route('company.myjob');
+        } catch (\Exception $e) {
+            flashError('An error occurred: ' . $e->getMessage());
+
+            return back();
+        }
+    }
+
+    /**
      * job edit
      *
      * @return Response
@@ -627,10 +726,10 @@ class CompanyController extends Controller
                 ]);
             }
             
+            // Update project_id if job has a project
             if ($job->project_id) {
                 \Log::info('Job has project, updating user project_id...');
                 
-                // Update project_id in users table from the job's project
                 $updated = $candidate->user->update(['project_id' => $job->project_id]);
                 
                 \Log::info('Update result:', ['updated' => $updated, 'new_project_id' => $job->project_id]);
@@ -662,38 +761,103 @@ class CompanyController extends Controller
                 } catch (\Exception $e) {
                     \Log::error('Notification/Email failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
                 }
+            }
+            
+            // Send employee data to external API (regardless of project assignment)
+            try {
+                \Log::info('Updating candidate employee status...');
                 
-                // Call employeedetailscreate function
-                try {
-                    \Log::info('Updating candidate employee status...');
-                    
-                    // Instead of calling employeedetailscreate (which overwrites data),
-                    // just update the ready_for_assignment and project assignment status
-                    $candidate->user->update([
-                        'project_id' => $job->project_id,
-                        'ready_for_assignment' => true,
-                        'assignment_date' => now(),
-                        'assigned_by_company_id' => auth()->id()
-                    ]);
-                    
-                    \Log::info('Candidate status updated successfully');
-                    
-                } catch (\Exception $e) {
-                    \Log::error('Candidate status update failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
-                    // Don't fail the whole assignment if status update fails
+                // Update assignment status
+                $candidate->user->update([
+                    'project_id' => $job->project_id ?? $candidate->user->project_id,
+                    'ready_for_assignment' => true,
+                    'assignment_date' => now(),
+                    'assigned_by_company_id' => auth()->id()
+                ]);
+                
+                \Log::info('Candidate status updated successfully');
+                
+                // Send employee data to external API
+                \Log::info('Sending employee data to external API...');
+                $user = $candidate->user->fresh();
+                
+                // Get uploaded documents
+                $uploadedFiles = $user->uploaded_documents ? json_decode($user->uploaded_documents, true) : [];
+                
+                // Get project name (from job or user's existing project)
+                $projectName = null;
+                if ($job->project_id && $job->project) {
+                    $projectName = $job->project->name;
+                } elseif ($user->project_id && $user->project) {
+                    $projectName = $user->project->name;
                 }
                 
-                return response()->json([
-                    'success' => true,
-                    'message' => "Candidate assigned successfully to project: {$job->project->name}. Notifications and emails sent."
+                $client = new \GuzzleHttp\Client();
+                $apiResponse = $client->request('POST', env('API_URL').'employee/create', [
+                    'headers' => ['X-Client' => '7324bsfdsdf*&Uhdj*435JgJHJJjhhdf&^!@'],
+                    'form_params' => [
+                        // Employee basic fields
+                        'empno' => $user->empno,
+                        'image' => $uploadedFiles['photo_file'] ?? null,
+                        'project' => $projectName,
+                        
+                        // Personal data fields
+                        'first_name' => $user->first_name ?? $user->name,
+                        'last_name' => $user->last_name ?? '',
+                        'birthday' => $user->date_of_birth,
+                        'birthday_place' => $user->place_of_birth,
+                        'sex' => $user->sex ? strtolower($user->sex) : null,
+                        'religion' => $user->religion,
+                        'marital_status' => $user->marital_status,
+                        'nationality' => $user->nationality,
+                        'permanent_address' => $user->permanent_address,
+                        'permanent_city' => $user->permanent_city,
+                        'correspondence_address' => $user->correspondence_address,
+                        'correspondence_city' => $user->correspondence_city,
+                        'handphone' => $user->telephone_no,
+                        'ktp' => $user->ktp,
+                        'passport' => $user->passport ?? '',
+                        'npwp' => $user->npwp_no,
+                        'jamsostek' => $user->jamsostek_no,
+                        'tax' => $user->tax ?? '',
+                        'email' => $user->email,
+                        
+                        // Additional details fields
+                        'mother_name' => $user->mother_name ?? '',
+                        'blood' => $user->blood ?? '',
+                        'weight' => $user->weight ?? '',
+                        'height' => $user->height ?? '',
+                        'ethnic' => $user->ethnic ?? '',
+                        
+                        // Bank fields
+                        'bank_name' => $user->bank_name ?? '',
+                        'bank_address' => $user->bank_address ?? '',
+                        'bank_account' => $user->bank_account ?? '',
+                        'account_name' => $user->account_name ?? '',
+                        'bank_code' => $user->bank_code ?? '',
+                    ],
                 ]);
-            } else {
-                \Log::info('Job has no project assigned');
+                
+                $apiResult = json_decode($apiResponse->getBody()->getContents(), true);
+                \Log::info('Employee data sent to API successfully', ['response' => $apiResult]);
+                
+            } catch (\Exception $e) {
+                \Log::error('Candidate status update or API call failed:', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
+                // Don't fail the whole assignment if status update or API fails
                 return response()->json([
-                    'success' => true,
-                    'message' => "Candidate processed successfully (no project assigned to this job)"
+                    'success' => false,
+                    'message' => 'Assignment failed: ' . $e->getMessage()
                 ]);
             }
+            
+            $message = $job->project_id 
+                ? "Candidate assigned successfully to project: {$job->project->name}. Data sent to external system."
+                : "Candidate processed successfully. Data sent to external system.";
+            
+            return response()->json([
+                'success' => true,
+                'message' => $message
+            ]);
             
         } catch (\Illuminate\Validation\ValidationException $e) {
             \Log::error('Validation error:', $e->errors());

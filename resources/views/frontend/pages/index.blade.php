@@ -91,15 +91,38 @@
                         </div>
                     </div>
                     <div class="col-xl-6 d-flex align-items-center">
-                        <div class="banner-mockup d-none d-xl-block w-100 text-right">
-                            <div class="addimg-1 position-parent video-btn-center">
-                                @if ($cms_setting->home_page_banner_image)
-                                    <img src="{{ asset($cms_setting->home_page_banner_image) }}" alt=""
-                                        draggable="false">
-                                @else
-                                    <x-banner-image2 />
-                                @endif
+                        <div class="banner-slider-container d-none d-xl-block" style="width: 499px; height: 390px; position: relative; margin: 0 auto;">
+                            <div class="swiper swiper-stats py-4 h-100">
+                                <div class="swiper-wrapper h-100 align-items-center">
+                                    <!-- Slide 1 -->
+                                    <div class="swiper-slide">
+                                        <div class="stat-card">
+                                            <div class="stat-icon-wrapper">
+                                                <!-- placeholder untuk logo 1 -->
+                                                <div class="stat-icon bg-primary text-white d-flex align-items-center justify-content-center">
+                                                    <i class="ph-users" style="font-size: 64px;"></i>
+                                                </div>
+                                            </div>
+                                            <div class="stat-text">167,000 Member</div>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 2 -->
+                                    <div class="swiper-slide">
+                                        <div class="stat-card">
+                                            <div class="stat-icon-wrapper">
+                                                <!-- placeholder untuk logo 2 -->
+                                                <div class="stat-icon bg-success text-white d-flex align-items-center justify-content-center">
+                                                    <i class="ph-buildings" style="font-size: 64px;"></i>
+                                                </div>
+                                            </div>
+                                            <div class="stat-text">100 Client</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                            <!-- Navigation -->
+                            <div class="swiper-button-prev-stats"><i class="ph-caret-left"></i></div>
+                            <div class="swiper-button-next-stats"><i class="ph-caret-right"></i></div>
                         </div>
                     </div>
                 </div>
@@ -347,12 +370,86 @@
 @endsection
 
 @section('css')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="{{ asset('backend') }}/plugins/fontawesome-free/css/all.min.css">
     @if(config('diangraha.map_show', false))
         <x-map.leaflet.autocomplete_links />
         @include('map::links')
     @endif
     <style>
+        /* Hero Stat Card Slider Styles */
+        .banner-slider-container {
+            border-radius: 12px;
+            overflow: visible;
+        }
+        .swiper-stats {
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        .swiper-stats .swiper-wrapper {
+            height: 100% !important;
+        }
+        .swiper-stats .swiper-slide {
+            height: 100% !important;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .stat-card {
+            background: #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 123, 255, 0.18);
+            border-color: #4285F4;
+        }
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin-bottom: 14px;
+        }
+        .stat-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+        .swiper-button-prev-stats, .swiper-button-next-stats {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 16px;
+            color: #333;
+            z-index: 10;
+        }
+        .swiper-button-prev-stats { left: -18px; }
+        .swiper-button-next-stats { right: -18px; }
+        .swiper-button-prev-stats:hover, .swiper-button-next-stats:hover {
+            background-color: #f8f9fa;
+        }
         span.select2-container--default .select2-selection--single {
             border: none !important;
         }
@@ -503,6 +600,24 @@
 @endsection
 
 @section('script')
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new Swiper('.swiper-stats', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next-stats',
+                    prevEl: '.swiper-button-prev-stats',
+                }
+            });
+        });
+    </script>
     @if(config('diangraha.map_show', false))
         <x-map.leaflet.autocomplete_scripts />
     @endif

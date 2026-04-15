@@ -168,7 +168,9 @@ Route::middleware('auth:user', 'verified')->group(function () {
             Route::get('create/pay-per-job', 'payPerJob')->name('job.payPerJobCreate');
             Route::post('/store/payper/job', 'storePayPerJob')->name('payperjob.store');
             Route::get('create/job', 'createJob')->name('job.create')->middleware('user_active');
+            Route::get('create/job-image', 'createJobImage')->name('job.create.image')->middleware('user_active');
             Route::post('/store/job', 'storeJob')->name('job.store');
+            Route::post('/store/job-image', 'storeJobImage')->name('job.store.image');
             // Payment route removed: payPerJobPayment
             Route::get('/promote/job/{job:slug}', 'showPromoteJob')->name('job.promote.show');
             Route::get('/promote/{job:slug}', 'jobPromote')->name('promote');

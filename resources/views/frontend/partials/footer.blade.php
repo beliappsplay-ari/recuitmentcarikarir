@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-lg-4 col-md-5 col-sm-6 rt-single-widget ">
                     <a href="#" class="footer-logo">
-                        <img src="{{ $setting->light_logo_url }}" alt="">
+                        <img src="{{ asset('uploads/app/logo/New Logo Biru-Kuning.png') }}" style="max-height: 150px; width: auto;" alt="">
                     </a>
                     <address>
                         <div class="body-font-2 text-gray-500">

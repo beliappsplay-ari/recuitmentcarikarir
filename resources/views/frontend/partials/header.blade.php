@@ -23,14 +23,58 @@
                     </div>
                 @endif
             @endauth
-            <div class="container tw-px-0">
+            
+            <style>
+                @media (min-width: 992px) {
+                    .n-header--bottom {
+                        position: absolute;
+                        top: 0;
+                        width: 100%;
+                        background: transparent !important;
+                        box-shadow: none !important;
+                        padding-top: 28px !important; /* Adjusted to keep buttons vertically aligned with taller navbar */
+                        pointer-events: none;
+                        z-index: 50;
+                    }
+                    .n-header--bottom__right {
+                        pointer-events: auto; /* Ensure buttons remain clickable */
+                    }
+                    .n-header--bottom__left {
+                        display: none !important; /* Hide empty left side */
+                    }
+                    .n-header--top {
+                        padding-top: 20px !important;
+                        padding-bottom: 40px !important; /* Memperbesar navbar agak kebawah */
+                        background-color: #fff !important; /* Force white background for all pages */
+                    }
+                    /* Ensure the header wrap itself is consistent */
+                    .header.rt-fixed-top {
+                        background-color: #fff !important;
+                        border-bottom: 1px solid #eef2f5;
+                    }
+                    .n-header--top__left.main-menu {
+                        padding-left: 250px; /* Space for the absolute logo */
+                    }
+                    ul.menu-active-classes {
+                        display: flex;
+                        gap: 30px; /* Ruang untuk home, dll agak diperbesar */
+                    }
+                }
+            </style>
+
+            <div class="container tw-px-0 position-relative">
+                <!-- Desktop Logo Positioned Far Left, but aligned with container edge -->
+                <a href="{{ route('website.home') }}" class="brand-logo position-absolute d-none d-lg-block" style="top: -10px; left: 0px; z-index: 100;">
+                    <img src="{{ asset('uploads/app/logo/New Logo Biru-Kuning.png') }}" style="max-height: 85px; width: auto;" alt="">
+                </a>
+                
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="n-header--top__left main-menu">
                         <div
                             class="mbl-top d-flex align-items-center justify-content-between container position-relative d-lg-none">
                             <div class="d-flex align-items-center">
                                 <a href="{{ route('website.home') }}" class="brand-logo">
-                                    <img src="{{ $setting->dark_logo_url }}" alt="">
+                                    <img src="{{ asset('uploads/app/logo/Logo Cari Karir 3.png') }}" style="max-height: 50px; width: auto;" alt="">
                                 </a>
                             </div>
 
@@ -221,9 +265,7 @@
             <div class="container position-relative">
                 <div class="d-flex tw-gap-3 tw-items-center">
                     <div class="n-header--bottom__left d-flex align-items-center">
-                        <a href="{{ route('website.home') }}" class="brand-logo">
-                            <img src="{{ $setting->dark_logo_url }}" alt="">
-                        </a>
+                        <!-- Desktop Logo is absolutely positioned above -->
                         <!--<form action="{{ route('website.job') }}" method="GET" id="search-form"
                             class="mx-width-300 d-lg-block d-none">
                             <div class="search-box form-item position-relative">

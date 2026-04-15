@@ -5,6 +5,18 @@
         <a href="{{ route('website.job.details', $job->slug) }}"
             class="tw-h-full card tw-card tw-block jobcardStyle1 {{ $job->highlight ? 'gradient-bg' : '' }}">
             <div class="tw-p-6 tw-h-full">
+                {{-- Job Image Display --}}
+                @if($job->image)
+                    <div class="tw-mb-4 job-image-overlay">
+                        <img class="tw-w-full tw-h-32 tw-object-cover tw-rounded-lg job-card-image" 
+                             src="{{ asset($job->image) }}" 
+                             alt="{{ $job->title }}" 
+                             draggable="false"
+                             onload="this.classList.add('loaded')"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
+                @endif
+                
                 <div class="tw-mb-5">
                     <div class="tw-mb-1.5">
                         <span class="tw-text-[#18191C] tw-text-lg tw-font-medium">

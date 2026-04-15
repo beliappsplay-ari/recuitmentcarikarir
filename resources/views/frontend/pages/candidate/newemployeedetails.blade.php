@@ -119,30 +119,56 @@
                             </div>
 
                             <div class="row">
+                                <!-- Employee Number (Auto-generated, readonly) -->
                                 <div class="col-lg-6 mb-3">
-                                    <x-forms.label :required="false" name="Employee Number"
+                                    <x-forms.label :required="true" name="Employee Number"
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <x-forms.input type="text" name="empno"
                                         value="{{$data['result']['empno']}}" id="empno"
                                         placeholder="" class="" readonly/>
                                 </div>
+                                
+                                <!-- Empty space for alignment -->
+                                <div class="col-lg-6 mb-3"></div>
+                                
+                                <!-- First Name (Required) -->
                                 <div class="col-lg-6 mb-3">
-                                </div>
-                                <div class="col-lg-6 mb-3">
-                                    <x-forms.label :required="false" name="name"
+                                    <x-forms.label :required="true" name="First Name"
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
-                                    <x-forms.input type="text" name="name"
-                                         value="{{$user->name}}" id="name"
-                                        placeholder="" class=""/>
+                                    <x-forms.input type="text" name="first_name"
+                                         value="{{ old('first_name', explode(' ', $user->name)[0] ?? '') }}" id="first_name"
+                                        placeholder="Enter first name" class=""/>
                                 </div>
+                                
+                                <!-- Last Name (Optional) -->
                                 <div class="col-lg-6 mb-3">
-                                    <x-forms.label :required="false" name="Email"
+                                    <x-forms.label :required="false" name="Last Name"
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
-                                    <x-forms.input type="text" name="email"
+                                    <x-forms.input type="text" name="last_name"
+                                         value="{{ old('last_name', implode(' ', array_slice(explode(' ', $user->name), 1)) ?? '') }}" id="last_name"
+                                        placeholder="Enter last name" class=""/>
+                                </div>
+                                
+                                <!-- Email (Readonly) -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="true" name="Email"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="email" name="email"
                                         value="{{$user->email}}" id="email"
                                         placeholder="" class="" readonly/>
                                 </div>
+                                
+                                <!-- Handphone -->
                                 <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Phone Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="TelephoneNo"
+                                        value="{{ old('TelephoneNo', $user->telephone_no ?? '') }}"
+                                        id="TelephoneNo"
+                                        placeholder="Enter phone number" class=""/>
+                                </div>
+                                
+                                <!-- KTP -->
                                     <x-forms.label :required="false" name="KTP"
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <x-forms.input type="text" name="ktp"
@@ -187,8 +213,8 @@
                                         class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
                                     <select name="Sex" id="Sex" class="form-control">
                                         <option value="">Select Gender</option>
-                                        <option value="Male" {{ old('Sex', $user->sex ?? '') == 'Male' ? 'selected' : '' }}>Male</option>
-                                        <option value="Female" {{ old('Sex', $user->sex ?? '') == 'Female' ? 'selected' : '' }}>Female</option>
+                                        <option value="male" {{ old('Sex', $user->sex ?? '') == 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="female" {{ old('Sex', $user->sex ?? '') == 'female' ? 'selected' : '' }}>Female</option>
                                     </select>
                                 </div>
                                                                 <div class="col-lg-6 mb-3">
@@ -256,6 +282,136 @@
                                         value="{{ old('TelephoneNo', $user->telephone_no ?? '') }}"
                                         id="TelephoneNo"
                                         placeholder="" class="" />
+                                </div>
+                                
+                                <!-- Additional Details Section -->
+                                <div class="col-12 mt-4 mb-3">
+                                    <h5 class="f-size-16 text-gray-900 rt-mb-16 border-bottom pb-2">Additional Details</h5>
+                                </div>
+                                
+                                <!-- Mother's Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Mother's Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="mother_name"
+                                        value="{{ old('mother_name') }}"
+                                        id="mother_name"
+                                        placeholder="Enter mother's name" class="" />
+                                </div>
+                                
+                                <!-- Blood Type -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Blood Type"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <select name="blood" id="blood" class="form-control">
+                                        <option value="">Select Blood Type</option>
+                                        <option value="A" {{ old('blood') == 'A' ? 'selected' : '' }}>A</option>
+                                        <option value="B" {{ old('blood') == 'B' ? 'selected' : '' }}>B</option>
+                                        <option value="AB" {{ old('blood') == 'AB' ? 'selected' : '' }}>AB</option>
+                                        <option value="O" {{ old('blood') == 'O' ? 'selected' : '' }}>O</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Weight -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Weight (kg)"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="weight"
+                                        value="{{ old('weight') }}"
+                                        id="weight"
+                                        placeholder="Enter weight in kg" class="" />
+                                </div>
+                                
+                                <!-- Height -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Height (cm)"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="height"
+                                        value="{{ old('height') }}"
+                                        id="height"
+                                        placeholder="Enter height in cm" class="" />
+                                </div>
+                                
+                                <!-- Ethnic -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Ethnic"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="ethnic"
+                                        value="{{ old('ethnic') }}"
+                                        id="ethnic"
+                                        placeholder="Enter ethnic" class="" />
+                                </div>
+                                
+                                <!-- Passport (Optional) -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Passport Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="passport"
+                                        value="{{ old('passport') }}"
+                                        id="passport"
+                                        placeholder="Enter passport number" class="" />
+                                </div>
+                                
+                                <!-- Tax Number (Optional) -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Tax Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="tax"
+                                        value="{{ old('tax') }}"
+                                        id="tax"
+                                        placeholder="Enter tax number" class="" />
+                                </div>
+                                
+                                <!-- Bank Information Section -->
+                                <div class="col-12 mt-4 mb-3">
+                                    <h5 class="f-size-16 text-gray-900 rt-mb-16 border-bottom pb-2">Bank Information</h5>
+                                </div>
+                                
+                                <!-- Bank Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Bank Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_name"
+                                        value="{{ old('bank_name') }}"
+                                        id="bank_name"
+                                        placeholder="Enter bank name" class="" />
+                                </div>
+                                
+                                <!-- Bank Account Number -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Account Number"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_account"
+                                        value="{{ old('bank_account') }}"
+                                        id="bank_account"
+                                        placeholder="Enter account number" class="" />
+                                </div>
+                                
+                                <!-- Account Name -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Account Name"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="account_name"
+                                        value="{{ old('account_name') }}"
+                                        id="account_name"
+                                        placeholder="Enter account name" class="" />
+                                </div>
+                                
+                                <!-- Bank Code -->
+                                <div class="col-lg-6 mb-3">
+                                    <x-forms.label :required="false" name="Bank Code"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <x-forms.input type="text" name="bank_code"
+                                        value="{{ old('bank_code') }}"
+                                        id="bank_code"
+                                        placeholder="Enter bank code" class="" />
+                                </div>
+                                
+                                <!-- Bank Address -->
+                                <div class="col-lg-12 mb-3">
+                                    <x-forms.label :required="false" name="Bank Address"
+                                        class="pointer body-font-4 d-block text-gray-900 rt-mb-8" />
+                                    <textarea name="bank_address" id="bank_address" rows="3" class="form-control" placeholder="Enter bank address">{{ old('bank_address') }}</textarea>
                                 </div>
                                 
                                 <!-- Document Upload Section -->
